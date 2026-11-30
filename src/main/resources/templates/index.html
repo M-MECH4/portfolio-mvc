@@ -120,6 +120,8 @@
 </head>
 <body>
     <div class="nf-cursor-glow" id="cur"></div>
+    <div class="custom-cursor-dot" id="cursor-dot"></div>
+    <div class="custom-cursor-ring" id="cursor-ring"><span class="custom-cursor-text"></span></div>
 
 
     <!-- ====================================================================
@@ -488,173 +490,194 @@
     <main class="nf-content-container">
 
         <!-- ROW 1: PROJECTS -->
-        <section id="projects" class="nf-row">
+                <!-- Projects Section (Layor Salami Inspired Work Grid) -->
+        <section id="projects" class="nf-row nf-work-section">
             <div class="nf-row-header">
                 <h2 class="nf-row-title">
-                    <span>Projects</span>
+                    <span>Selected Work</span>
                     <span class="nf-row-title-pill">▸</span>
                 </h2>
+                <div class="work-header-subtitle">PRODUCTION SYSTEMS &bull; ARCHITECTURE &bull; CASE STUDIES</div>
             </div>
-            <div class="nf-carousel-wrapper">
-                <button class="nf-slider-arrow nf-slider-prev" aria-label="Scroll Left">‹</button>
-                <div class="nf-carousel-track">
-                    
-                    <!-- Project 1: PeerPrints (Ongoing Project) -->
-                    <div class="nf-top10-item" data-netflix-project="peerprints">
-                        <div class="nf-rank-number">1</div>
-                        <div class="nf-top10-card">
-                            <div class="nf-card-media" th:style="'background: url(' + @{/images/peerprints-storyboard.svg} + ') center/cover no-repeat;'" style="background: url('src/main/resources/static/images/peerprints-storyboard.svg') center/cover no-repeat;">
-                                <span class="nf-card-tag" style="background: #a855f7;">ONGOING PROJECT</span>
-                                <div>
-                                    <div class="nf-card-title">PeerPrints (Campus P2P)</div>
-                                    <div class="nf-card-meta"><span>Marketplace / Web</span></div>
-                                </div>
+
+            <!-- Layor Salami Work Grid -->
+            <div class="work-grid">
+                
+                <!-- Project 1: PeerPrints -->
+                <div class="work-card-wrapper" data-netflix-project="peerprints">
+                    <div class="work-card work-card--link">
+                        <div class="work-card-preview">
+                            <img src="images/peerprints-storyboard.svg" alt="PeerPrints Campus P2P" class="work-card-img" />
+                            <div class="work-card-pill-tag">CAMPUS NETWORK</div>
+                        </div>
+                        <div class="work-card-body">
+                            <div class="work-card-title-row">
+                                <h3 class="work-card-title">PeerPrints</h3>
+                                <span class="work-card-ext" aria-hidden="true">↗</span>
+                                <span class="work-card-badge">Distributed Systems</span>
                             </div>
-                            <div class="nf-card-hover-info">
-                                <div class="nf-hover-actions">
-                                    <div class="nf-circle-btn play-btn" title="Explore Project">▶</div>
-                                    <div class="nf-circle-btn" title="More Info">ℹ</div>
-                                </div>
-                                <div class="nf-hover-desc">Decentralized campus peer-to-peer printing network & on-demand student marketplace.</div>
-                                <div class="nf-hover-tags">
-                                    <span class="nf-tag-pill">Full-Stack</span>
-                                    <span class="nf-tag-pill">P2P Network</span>
-                                    <span class="nf-tag-pill">UiTM</span>
-                                </div>
+                            <p class="work-card-meta">Full-Stack &bull; P2P Architecture &bull; 2024</p>
+                            <p class="work-card-desc">
+                                Decentralized on-demand peer-to-peer printing network connecting university students with campus host print nodes. Automated job queueing, real-time quote calculators, and distributed routing.
+                            </p>
+                            <div class="work-card-actions">
+                                <a href="https://github.com/M-MECH4/PeerPrints-Decentralized-Campus-P2P-Printing-Network" target="_blank" rel="noopener noreferrer" class="pill-link" onclick="event.stopPropagation()">
+                                    <span>View Source</span> <span class="arrow">↗</span>
+                                </a>
+                                <button type="button" class="pill-link pill-link--solid open-modal-btn" data-project="peerprints">
+                                    <span>Case Study</span> <span class="arrow">▸</span>
+                                </button>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Project 2: HearMeOut -->
-                    <div class="nf-top10-item" data-netflix-project="hearmeout">
-                        <div class="nf-rank-number">2</div>
-                        <div class="nf-top10-card">
-                            <div class="nf-card-media" th:style="'background: url(' + @{/images/hearmeout-storyboard.svg} + ') center/cover no-repeat;'" style="background: url('src/main/resources/static/images/hearmeout-storyboard.svg') center/cover no-repeat;">
-                                <span class="nf-card-tag">ASSISTIVE AI</span>
-                                <div>
-                                    <div class="nf-card-title">HearMeOut (MFD AI Kiosk)</div>
-                                    <div class="nf-card-meta"><span>AI / BIM</span></div>
-                                </div>
-                            </div>
-                            <div class="nf-card-hover-info">
-                                <div class="nf-hover-actions">
-                                    <div class="nf-circle-btn play-btn" title="Launch Demo">▶</div>
-                                    <div class="nf-circle-btn" title="More Info">ℹ</div>
-                                </div>
-                                <div class="nf-hover-desc">Accessible Counter Kiosk with MediaPipe BIM AI Sign Language & 3D Avatar.</div>
-                                <div class="nf-hover-tags">
-                                    <span class="nf-tag-pill">Python</span>
-                                    <span class="nf-tag-pill">MediaPipe</span>
-                                    <span class="nf-tag-pill">3D Avatar</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 3: MUSTANG Car AutoSpa -->
-                    <div class="nf-top10-item" data-netflix-project="mustang">
-                        <div class="nf-rank-number">3</div>
-                        <div class="nf-top10-card">
-                            <div class="nf-card-media" th:style="'background: url(' + @{/images/car-autospa-ui.jpg} + ') center/cover no-repeat;'" style="background: url('src/main/resources/static/images/car-autospa-ui.jpg') center/cover no-repeat;">
-                                <span class="nf-card-tag" style="background: #d97706;">CSC584 ENTERPRISE</span>
-                                <div>
-                                    <div class="nf-card-title">CSC584: Car AutoSpa System</div>
-                                    <div class="nf-card-meta"><span>Oracle / Heroku</span></div>
-                                </div>
-                            </div>
-                            <div class="nf-card-hover-info">
-                                <div class="nf-hover-actions">
-                                    <a href="https://github.com/M-MECH4/Car-Autospa-Booking-Management-System" target="_blank" rel="noopener noreferrer" class="nf-circle-btn play-btn" title="View GitHub Code" onclick="event.stopPropagation();">▶</a>
-                                    <div class="nf-circle-btn" title="More Info">ℹ</div>
-                                </div>
-                                <div class="nf-hover-desc">CSC584 Enterprise Car Detailing system: 7-table schema, PL/SQL triggers, & Heroku OTP.</div>
-                                <div class="nf-hover-tags">
-                                    <span class="nf-tag-pill">CSC584</span>
-                                    <span class="nf-tag-pill">Java Servlet</span>
-                                    <span class="nf-tag-pill">Oracle SQL</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 4: FitCore Gym Management System -->
-                    <div class="nf-top10-item" data-netflix-project="gym">
-                        <div class="nf-rank-number">4</div>
-                        <div class="nf-top10-card">
-                            <div class="nf-card-media" th:style="'background: url(' + @{/images/fitcore-gym-ui.jpg} + ') center/cover no-repeat;'" style="background: url('src/main/resources/static/images/fitcore-gym-ui.jpg') center/cover no-repeat;">
-                                <span class="nf-card-tag" style="background: #2563eb;">CSC584 ENTERPRISE</span>
-                                <div>
-                                    <div class="nf-card-title">FitCore: Gym Management</div>
-                                    <div class="nf-card-meta"><span>Java MVC / JSP</span></div>
-                                </div>
-                            </div>
-                            <div class="nf-card-hover-info">
-                                <div class="nf-hover-actions">
-                                    <a href="https://github.com/2024679988-sys/CSC584" target="_blank" rel="noopener noreferrer" class="nf-circle-btn play-btn" title="View GitHub Code" onclick="event.stopPropagation();">▶</a>
-                                    <div class="nf-circle-btn" title="More Info">ℹ</div>
-                                </div>
-                                <div class="nf-hover-desc">UiTM CSC584 Gym Management System: MVC architecture, member & equipment tracking, and billing.</div>
-                                <div class="nf-hover-tags">
-                                    <span class="nf-tag-pill">CSC584</span>
-                                    <span class="nf-tag-pill">Java Servlet</span>
-                                    <span class="nf-tag-pill">JSP & DAO</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 5: AI: The Artist of the Future -->
-                    <div class="nf-top10-item" data-netflix-project="ai-artist">
-                        <div class="nf-rank-number">5</div>
-                        <div class="nf-top10-card">
-                            <div class="nf-card-media" th:style="'background: url(' + @{/images/ai-artist-future.jpg} + ') center/cover no-repeat;'" style="background: url('src/main/resources/static/images/ai-artist-future.jpg') center/cover no-repeat;">
-                                <span class="nf-card-tag" style="background: #ec4899;">CREATIVE AI</span>
-                                <div>
-                                    <div class="nf-card-title">AI: The Artist of the Future</div>
-                                    <div class="nf-card-meta"><span>Photoshop / Concept Art</span></div>
-                                </div>
-                            </div>
-                            <div class="nf-card-hover-info">
-                                <div class="nf-hover-actions">
-                                    <a href="docs/AI_The_Artist_of_the_Future_Artwork.pdf" download="AI_The_Artist_of_the_Future_Artwork.pdf" class="nf-circle-btn play-btn" title="Download Artwork (PDF)" onclick="event.stopPropagation();"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
-                                    <div class="nf-circle-btn" title="More Info">ℹ</div>
-                                </div>
-                                <div class="nf-hover-desc">Visual concept design & digital compositing exploring the symbiosis of AI and human art.</div>
-                                <div class="nf-hover-tags">
-                                    <span class="nf-tag-pill">Photoshop PSD</span>
-                                    <span class="nf-tag-pill">Creative AI</span>
-                                    <span class="nf-tag-pill">Concept Design</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 6: FigCraft & VectorCraft -->
-                    <div class="nf-top10-item" data-netflix-project="figcraft">
-                        <div class="nf-rank-number">6</div>
-                        <div class="nf-top10-card">
-                            <div class="nf-card-media" th:style="'background: url(' + @{/images/figcraft-storyboard.svg} + ') center/cover no-repeat;'" style="background: url('src/main/resources/static/images/figcraft-storyboard.svg') center/cover no-repeat;">
-                                <span class="nf-card-tag">DEV TOOLING</span>
-                                <div>
-                                    <div class="nf-card-title">FigCraft & VectorCraft</div>
-                                    <div class="nf-card-meta"><span>SVG / Web Tools</span></div>
-                                </div>
-                            </div>
-                            <div class="nf-card-hover-info">
-                                <div class="nf-circle-btn play-btn" title="View Suite">▶</div>
-                                <div class="nf-circle-btn" title="More Info">ℹ</div>
-                            </div>
-                            <div class="nf-hover-desc">Typography and vector graphic transformation pipeline for modern web apps.</div>
-                            <div class="nf-hover-tags">
-                                <span class="nf-tag-pill">JavaScript</span>
-                                <span class="nf-tag-pill">SVG</span>
-                                <span class="nf-tag-pill">Fonts</span>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
-                <button class="nf-slider-arrow nf-slider-next" aria-label="Scroll Right">›</button>
+
+                <!-- Project 2: HearMeOut AI Kiosk -->
+                <div class="work-card-wrapper" data-netflix-project="hearmeout">
+                    <div class="work-card work-card--link">
+                        <div class="work-card-preview">
+                            <img src="images/hearmeout-system.svg" alt="HearMeOut AI Kiosk" class="work-card-img" />
+                            <div class="work-card-pill-tag">ACCESSIBLE AI</div>
+                        </div>
+                        <div class="work-card-body">
+                            <div class="work-card-title-row">
+                                <h3 class="work-card-title">HearMeOut Kiosk</h3>
+                                <span class="work-card-ext" aria-hidden="true">↗</span>
+                                <span class="work-card-badge">Applied AI & Edge</span>
+                            </div>
+                            <p class="work-card-meta">AI Hardware &amp; Speech &bull; Prototype &bull; 2024</p>
+                            <p class="work-card-desc">
+                                Multi-Functional Display (MFD) accessible counter kiosk enabling barrier-free public service communication for individuals with hearing, speech, and mobility impairments through speech-to-text.
+                            </p>
+                            <div class="work-card-actions">
+                                <a href="https://github.com/M-MECH4/hearmeout-counter-system" target="_blank" rel="noopener noreferrer" class="pill-link" onclick="event.stopPropagation()">
+                                    <span>View Source</span> <span class="arrow">↗</span>
+                                </a>
+                                <button type="button" class="pill-link pill-link--solid open-modal-btn" data-project="hearmeout">
+                                    <span>Case Study</span> <span class="arrow">▸</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: MUSTANG Car AutoSpa -->
+                <div class="work-card-wrapper" data-netflix-project="mustang">
+                    <div class="work-card work-card--link">
+                        <div class="work-card-preview">
+                            <img src="images/mustang-preview.jpg" alt="MUSTANG Car AutoSpa" class="work-card-img" />
+                            <div class="work-card-pill-tag">ENTERPRISE DB</div>
+                        </div>
+                        <div class="work-card-body">
+                            <div class="work-card-title-row">
+                                <h3 class="work-card-title">MUSTANG AutoSpa</h3>
+                                <span class="work-card-ext" aria-hidden="true">↗</span>
+                                <span class="work-card-badge">Oracle PL/SQL</span>
+                            </div>
+                            <p class="work-card-meta">Database Architecture &bull; CSC584 &bull; 2024</p>
+                            <p class="work-card-desc">
+                                Enterprise vehicle detailing and workshop reservation engine. Built on a 7-entity relational schema in Oracle SQL with custom PL/SQL sequence triggers and business analytics.
+                            </p>
+                            <div class="work-card-actions">
+                                <a href="https://github.com/M-MECH4/Car-AutoSpa-Booking-Management-System-MUSTANG-CSC584-" target="_blank" rel="noopener noreferrer" class="pill-link" onclick="event.stopPropagation()">
+                                    <span>View Source</span> <span class="arrow">↗</span>
+                                </a>
+                                <button type="button" class="pill-link pill-link--solid open-modal-btn" data-project="mustang">
+                                    <span>Case Study</span> <span class="arrow">▸</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: FitCore Gym System -->
+                <div class="work-card-wrapper" data-netflix-project="gym">
+                    <div class="work-card work-card--link">
+                        <div class="work-card-preview">
+                            <img src="images/fitcore-preview.jpg" alt="FitCore Gym System" class="work-card-img" />
+                            <div class="work-card-pill-tag">MANAGEMENT SYSTEM</div>
+                        </div>
+                        <div class="work-card-body">
+                            <div class="work-card-title-row">
+                                <h3 class="work-card-title">FitCore Gym</h3>
+                                <span class="work-card-ext" aria-hidden="true">↗</span>
+                                <span class="work-card-badge">Software Engineering</span>
+                            </div>
+                            <p class="work-card-meta">Desktop &amp; Web &bull; Architecture &bull; 2024</p>
+                            <p class="work-card-desc">
+                                Full-lifecycle fitness club membership and trainer allocation system. Features automated subscription tracking, tier management, biometric check-in integration, and audit logs.
+                            </p>
+                            <div class="work-card-actions">
+                                <a href="https://github.com/M-MECH4/Gym-Management-System-FITCORE-" target="_blank" rel="noopener noreferrer" class="pill-link" onclick="event.stopPropagation()">
+                                    <span>View Source</span> <span class="arrow">↗</span>
+                                </a>
+                                <button type="button" class="pill-link pill-link--solid open-modal-btn" data-project="gym">
+                                    <span>Case Study</span> <span class="arrow">▸</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: AI: The Artist of the Future -->
+                <div class="work-card-wrapper" data-netflix-project="ai-artist">
+                    <div class="work-card work-card--link">
+                        <div class="work-card-preview">
+                            <img src="images/ai-artist-preview.jpg" alt="AI: The Artist of the Future" class="work-card-img" />
+                            <div class="work-card-pill-tag">DIGITAL ARTWORK</div>
+                        </div>
+                        <div class="work-card-body">
+                            <div class="work-card-title-row">
+                                <h3 class="work-card-title">AI: The Artist of the Future</h3>
+                                <span class="work-card-ext" aria-hidden="true">↓</span>
+                                <span class="work-card-badge">Photoshop Masterpiece</span>
+                            </div>
+                            <p class="work-card-meta">Adobe Photoshop &bull; Digital Composition &bull; 2024</p>
+                            <p class="work-card-desc">
+                                Complex digital composition exploring the philosophical intersection between biological human creativity and artificial intelligence. Multi-layered lightning blending and spatial depth.
+                            </p>
+                            <div class="work-card-actions">
+                                <a href="docs/AI_The_Artist_of_the_Future_Artwork.pdf" download="AI_The_Artist_of_the_Future_Artwork.pdf" class="pill-link pill-link--solid" onclick="event.stopPropagation()" title="Download High-Res Artwork (PDF)">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                                    <span>Download PDF</span>
+                                </a>
+                                <button type="button" class="pill-link open-modal-btn" data-project="ai-artist">
+                                    <span>Details</span> <span class="arrow">▸</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: FigCraft & VectorCraft -->
+                <div class="work-card-wrapper" data-netflix-project="figcraft">
+                    <div class="work-card work-card--link">
+                        <div class="work-card-preview">
+                            <img src="images/figcraft-preview.svg" alt="FigCraft UI/UX Design System" class="work-card-img" />
+                            <div class="work-card-pill-tag">UI/UX SYSTEM</div>
+                        </div>
+                        <div class="work-card-body">
+                            <div class="work-card-title-row">
+                                <h3 class="work-card-title">FigCraft &amp; VectorCraft</h3>
+                                <span class="work-card-ext" aria-hidden="true">↗</span>
+                                <span class="work-card-badge">Design Engineering</span>
+                            </div>
+                            <p class="work-card-meta">Figma &amp; Illustrator &bull; Component Library &bull; 2024</p>
+                            <p class="work-card-desc">
+                                Production-ready Figma tokens and scalable vector asset framework. Complete with auto-layout atomic components, accessibility contrast ratios, and dark/light design guidelines.
+                            </p>
+                            <div class="work-card-actions">
+                                <a href="https://github.com/M-MECH4" target="_blank" rel="noopener noreferrer" class="pill-link" onclick="event.stopPropagation()">
+                                    <span>Live Demo</span> <span class="arrow">↗</span>
+                                </a>
+                                <button type="button" class="pill-link pill-link--solid open-modal-btn" data-project="figcraft">
+                                    <span>Case Study</span> <span class="arrow">▸</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -839,8 +862,7 @@
                             </p>
                             <div class="nf-journey-tags">
                                 <span class="nf-bubble-badge">CS266</span>
-                                <span class="nf-bubble-badge" style="border-color: #10b981; color: #10b981; background: rgba(16, 185, 129, 0.1);">CGPA 3.65</span>
-                                <span class="nf-bubble-badge" style="border-color: #38bdf8; color: #38bdf8; background: rgba(56, 189, 248, 0.1);">Dean's List Awardee</span>
+                                <span class="nf-bubble-badge">Information Systems</span>
                             </div>
                         </div>
 

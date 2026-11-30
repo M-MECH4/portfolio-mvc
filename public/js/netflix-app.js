@@ -14,6 +14,7 @@ function initAllNetflixApp() {
     initPlanetParallax();
     initMobileNav();
     initAmbientCursorGlow();
+    initLayorCursor();
 }
 
 if (document.readyState === 'loading') {
@@ -224,6 +225,7 @@ function initNetflixModal() {
     // Attach trigger listeners
     document.querySelectorAll('[data-netflix-project]').forEach(trigger => {
         trigger.addEventListener('click', (e) => {
+            if (e.target.closest('a[href]')) return;
             e.preventDefault();
             const projectKey = trigger.getAttribute('data-netflix-project');
             openProjectModal(projectKey);
@@ -1002,4 +1004,87 @@ function initAmbientCursorGlow() {
             cur.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
         }, { passive: true });
     }
+}
+
+
+/**
+ * 10. Layor Salami Dual-State Custom Cursor & Refined Ambient Glow
+ */
+function initLayorCursor() {
+    const curGlow = document.getElementById('cur') || document.querySelector('.nf-cursor-glow');
+    const curDot = document.getElementById('cursor-dot');
+    const curRing = document.getElementById('cursor-ring');
+    const curText = curRing ? curRing.querySelector('.custom-cursor-text') : null;
+
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (!curDot || !curRing) return;
+
+    let mouseX = -100, mouseY = -100;
+    let ringX = -100, ringY = -100;
+    let isHovering = false;
+    let isCard = false;
+    let isVisible = false;
+
+    window.addEventListener('pointermove', (e) => {
+        if (!isVisible) {
+            isVisible = true;
+            document.documentElement.classList.add('custom-cursor-active');
+            curDot.style.opacity = '1';
+            curRing.style.opacity = '1';
+            if (curGlow) curGlow.style.opacity = '0.9';
+        }
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        // Direct position for dot and ambient backlight
+        curDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+        if (curGlow) curGlow.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+
+        // Check hover target
+        const target = e.target;
+        const cardTarget = target.closest('.work-card, .work-card-wrapper, .nf-top10-item, .media-scroll');
+        const linkTarget = target.closest('a, button, input, textarea, .nf-nav-item, .pill-link, [role="button"]');
+
+        if (cardTarget && !linkTarget) {
+            if (!isCard) {
+                isCard = true;
+                isHovering = false;
+                curRing.classList.add('cursor-card');
+                curRing.classList.remove('cursor-hover');
+                if (curText) curText.textContent = 'VIEW';
+            }
+        } else if (linkTarget) {
+            if (!isHovering || isCard) {
+                isHovering = true;
+                isCard = false;
+                curRing.classList.add('cursor-hover');
+                curRing.classList.remove('cursor-card');
+                if (curText) curText.textContent = '';
+            }
+        } else {
+            if (isHovering || isCard) {
+                isHovering = false;
+                isCard = false;
+                curRing.classList.remove('cursor-hover', 'cursor-card');
+                if (curText) curText.textContent = '';
+            }
+        }
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+        isVisible = false;
+        document.documentElement.classList.remove('custom-cursor-active');
+        curDot.style.opacity = '0';
+        curRing.style.opacity = '0';
+        if (curGlow) curGlow.style.opacity = '0';
+    });
+
+    // Smooth spring/lerp frame loop for the follower ring
+    function renderLoop() {
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        curRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+        requestAnimationFrame(renderLoop);
+    }
+    requestAnimationFrame(renderLoop);
 }

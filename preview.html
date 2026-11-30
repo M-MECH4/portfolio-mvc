@@ -12,8 +12,189 @@
 
     <!-- Netflix Design System Stylesheet -->
     <link rel="stylesheet" href="src/main/resources/static/css/netflix-theme.css?v=3">
+
+    <style>
+    /* =====================================================================
+       MECHAA LOADING SCREEN
+       ===================================================================== */
+    #mechaa-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: #000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    #mechaa-loader.loader-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    /* Big M logo draws itself */
+    .loader-logo-wrap {
+        position: relative;
+        width: 120px;
+        height: 136px;
+        margin-bottom: 36px;
+    }
+    .loader-logo-wrap svg {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 0 32px rgba(229,9,20,0.6));
+    }
+    .loader-logo-path {
+        stroke-dasharray: 600;
+        stroke-dashoffset: 600;
+        animation: draw-m 1.1s cubic-bezier(0.6, 0, 0.4, 1) forwards 0.2s;
+    }
+    @keyframes draw-m {
+        to { stroke-dashoffset: 0; }
+    }
+    /* Fill fades in after draw */
+    .loader-logo-fill {
+        opacity: 0;
+        animation: fill-in 0.5s ease forwards 1.1s;
+    }
+    @keyframes fill-in {
+        to { opacity: 1; }
+    }
+
+    /* Name text */
+    .loader-name {
+        font-family: 'Bebas Neue', 'Inter', sans-serif;
+        font-size: clamp(2rem, 8vw, 3.5rem);
+        font-weight: 400;
+        letter-spacing: 0.25em;
+        color: #fff;
+        opacity: 0;
+        transform: translateY(10px);
+        animation: fade-up 0.6s ease forwards 1.3s;
+        margin-bottom: 8px;
+    }
+    .loader-name span {
+        color: #e50914;
+    }
+
+    /* Subtitle */
+    .loader-subtitle {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #666;
+        opacity: 0;
+        animation: fade-up 0.6s ease forwards 1.55s;
+        margin-bottom: 48px;
+    }
+
+    @keyframes fade-up {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Progress bar */
+    .loader-bar-track {
+        width: min(260px, 60vw);
+        height: 2px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 2px;
+        overflow: hidden;
+        opacity: 0;
+        animation: fade-up 0.4s ease forwards 1.6s;
+    }
+    .loader-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: #e50914;
+        border-radius: 2px;
+        animation: load-bar 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards 1.65s;
+    }
+    @keyframes load-bar {
+        0%   { width: 0%; }
+        40%  { width: 55%; }
+        70%  { width: 78%; }
+        100% { width: 100%; }
+    }
+
+    /* Red flash curtain wipe out */
+    .loader-wipe {
+        position: absolute;
+        inset: 0;
+        background: #e50914;
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: wipe-out 0.45s cubic-bezier(0.76, 0, 0.24, 1) forwards 3.0s;
+    }
+    @keyframes wipe-out {
+        0%   { transform: scaleX(0); transform-origin: left; }
+        50%  { transform: scaleX(1); transform-origin: left; }
+        50.01% { transform-origin: right; }
+        100% { transform: scaleX(0); transform-origin: right; }
+    }
+    </style>
 </head>
 <body>
+
+    <!-- ====================================================================
+         MECHAA LOADING SCREEN
+         ==================================================================== -->
+    <div id="mechaa-loader" role="status" aria-label="Loading MECHAA Portfolio">
+        <!-- Animated M Logo -->
+        <div class="loader-logo-wrap">
+            <svg viewBox="0 0 120 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="lg-stem1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#8a0810"/>
+                        <stop offset="60%" stop-color="#b50c15"/>
+                        <stop offset="100%" stop-color="#73050b"/>
+                    </linearGradient>
+                    <linearGradient id="lg-front" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ff333f"/>
+                        <stop offset="50%" stop-color="#e50914"/>
+                        <stop offset="100%" stop-color="#99060e"/>
+                    </linearGradient>
+                </defs>
+                <!-- Filled paths (fade in after draw) -->
+                <g class="loader-logo-fill">
+                    <rect x="0" y="0" width="22" height="136" fill="url(#lg-stem1)" rx="2"/>
+                    <rect x="98" y="0" width="22" height="136" fill="url(#lg-stem1)" rx="2"/>
+                    <polygon points="0,0 22,0 60,70 98,0 120,0 60,116" fill="url(#lg-front)" opacity="0.95"/>
+                </g>
+                <!-- Stroke path that draws itself -->
+                <path class="loader-logo-path"
+                    d="M2 2 L2 134 M2 2 L60 108 L118 2 M118 2 L118 134"
+                    stroke="#e50914" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"
+                    fill="none"/>
+            </svg>
+        </div>
+
+        <div class="loader-name">M<span>ECHAA</span></div>
+        <div class="loader-subtitle">Developer Portfolio</div>
+        <div class="loader-bar-track">
+            <div class="loader-bar-fill"></div>
+        </div>
+
+        <!-- Red curtain wipe -->
+        <div class="loader-wipe"></div>
+    </div>
+
+    <script>
+    (function(){
+        // Dismiss loader after wipe animation completes (~3.5s total)
+        var loader = document.getElementById('mechaa-loader');
+        var dismissAt = 3500;
+        setTimeout(function(){
+            loader.classList.add('loader-hidden');
+            // Remove from DOM after fade out
+            setTimeout(function(){ loader.remove(); }, 800);
+        }, dismissAt);
+    })();
+    </script>
 
     <!-- ====================================================================
          1. NETFLIX NAVBAR

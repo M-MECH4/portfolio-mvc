@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hm-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c121e"/>
+      <stop offset="100%" stop-color="#141c2e"/>
+    </linearGradient>
+    <linearGradient id="ai-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#hm-bg)"/>
+
+  <!-- Top Bar -->
+  <rect x="20" y="20" width="760" height="42" rx="8" fill="#132037" stroke="#1e3a8a" stroke-width="1"/>
+  <circle cx="42" cy="41" r="5" fill="#ef4444"/>
+  <circle cx="58" cy="41" r="5" fill="#f59e0b"/>
+  <circle cx="74" cy="41" r="5" fill="#10b981"/>
+  <text x="100" y="46" font-family="'Inter', sans-serif" font-size="14" font-weight="800" fill="#38bdf8" letter-spacing="1">HEARMEOUT AI</text>
+  <rect x="220" y="32" width="125" height="18" rx="3" fill="#0284c7"/>
+  <text x="228" y="45" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#ffffff">PASUKAN GENGAR • MFD</text>
+  <text x="680" y="45" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#46d369">● Dual-Station Active</text>
+
+  <!-- Left: Customer Kiosk with AI MediaPipe & 3D Avatar -->
+  <rect x="20" y="75" width="410" height="395" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="36" y="102" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#ffffff">STATION 1: CUSTOMER SCREEN (KIOSK)</text>
+  <text x="36" y="118" font-family="'Inter', sans-serif" font-size="10" fill="#64748b">Facing Deaf Patient/Customer (MediaPipe BIM &amp; 3D Avatar)</text>
+
+  <!-- Camera AI Feed Mockup -->
+  <rect x="36" y="132" width="220" height="160" rx="6" fill="#020617" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="46" y="152" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#38bdf8">AI CAMERA FEED (MediaPipe)</text>
+  
+  <!-- Hand Landmark Skeleton Simulation -->
+  <circle cx="146" cy="210" r="4" fill="#38bdf8"/>
+  <circle cx="130" cy="190" r="3" fill="#22c55e"/>
+  <circle cx="125" cy="170" r="3" fill="#22c55e"/>
+  <circle cx="145" cy="165" r="3" fill="#22c55e"/>
+  <circle cx="165" cy="170" r="3" fill="#22c55e"/>
+  <circle cx="160" cy="190" r="3" fill="#22c55e"/>
+  <line x1="146" y1="210" x2="130" y2="190" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="130" y1="190" x2="125" y2="170" stroke="#22c55e" stroke-width="1.5"/>
+  <line x1="146" y1="210" x2="145" y2="165" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="146" y1="210" x2="160" y2="190" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="160" y1="190" x2="165" y2="170" stroke="#22c55e" stroke-width="1.5"/>
+  
+  <rect x="44" y="260" width="204" height="24" rx="4" fill="rgba(14, 165, 233, 0.25)"/>
+  <text x="146" y="276" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" font-weight="800" fill="#38bdf8">GESTURE: "TERIMA KASIH" (98.4%)</text>
+
+  <!-- 3D Avatar Display Box -->
+  <rect x="268" y="132" width="145" height="160" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="278" y="152" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#cbd5e1">3D BIM AVATAR</text>
+  <circle cx="340" cy="190" r="22" fill="#38bdf8" opacity="0.3"/>
+  <circle cx="340" cy="190" r="16" fill="#38bdf8" opacity="0.6"/>
+  <rect x="325" y="215" width="30" height="40" rx="6" fill="#38bdf8" opacity="0.4"/>
+  <text x="340" y="280" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#94a3b8">BIM Sign Animation</text>
+
+  <!-- Live Subtitle Box -->
+  <rect x="36" y="304" width="377" height="60" rx="6" fill="#020617" stroke="#1e293b" stroke-width="1"/>
+  <text x="48" y="322" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#64748b">LIVE BILINGUAL SUBTITLES (BM &amp; ENGLISH):</text>
+  <text x="48" y="344" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#f8fafc">"Selamat pagi, sila nyatakan keperluan atau simptom anda."</text>
+
+  <!-- Medical Triage Strip -->
+  <rect x="36" y="375" width="377" height="80" rx="6" fill="#131d31" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="48" y="395" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#60a5fa">🏥 Self-Service Triage: Wong-Baker Pain Scale &amp; Body Map</text>
+  <text x="48" y="415" font-family="'Inter', sans-serif" font-size="10" fill="#94a3b8">Interactive SVG body touch map triggers instant triage ticket printing</text>
+  <text x="48" y="435" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#ef4444">🚨 1-Tap SOS Emergency Dispatch with GPS payload configured</text>
+
+  <!-- Right: Staff Console View -->
+  <rect x="445" y="75" width="335" height="395" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="462" y="102" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#ffffff">STATION 2: STAFF WORKSTATION</text>
+  <text x="462" y="118" font-family="'Inter', sans-serif" font-size="10" fill="#64748b">Counter Officer Interface (Real-Time WebSocket Sync)</text>
+
+  <!-- Speech to Text Engine -->
+  <rect x="462" y="135" width="300" height="95" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="474" y="155" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#38bdf8">🎙️ SPEECH-TO-TEXT DICTATION</text>
+  <text x="474" y="175" font-family="'Inter', sans-serif" font-size="11" fill="#e2e8f0">Staff Voice: "Bilik rawatan 3 telah bersedia."</text>
+  <text x="474" y="200" font-family="'Inter', sans-serif" font-size="9" fill="#22c55e">✓ Translated instantly to 3D Avatar sign sequence on Station 1</text>
+
+  <!-- Incoming Alert Card -->
+  <rect x="462" y="245" width="300" height="90" rx="6" fill="#1a1c30" stroke="#6366f1" stroke-width="1"/>
+  <text x="474" y="265" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#a5b4fc">INCOMING DEAF PATIENT TRIAGE</text>
+  <text x="474" y="285" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#ffffff">Queue Ticket #104 — Pain Level: 4 (Moderate)</text>
+  <text x="474" y="303" font-family="'Inter', sans-serif" font-size="10" fill="#94a3b8">Location: Dada &amp; Kepala (SVG Map Selected)</text>
+  <text x="474" y="322" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#f59e0b">VRI Interpreter Call Ready</text>
+
+  <!-- Console Controls -->
+  <rect x="462" y="350" width="142" height="38" rx="4" fill="#0284c7"/>
+  <text x="533" y="374" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#ffffff">Panggil Giliran</text>
+  <rect x="620" y="350" width="142" height="38" rx="4" fill="#334155"/>
+  <text x="691" y="374" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#ffffff">Jurubahasa VRI</text>
+
+  <rect x="462" y="405" width="300" height="50" rx="6" fill="#0b1329" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="474" y="425" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#38bdf8">ARCHITECTURE: MULTI-PAGE &amp; REALTIME</text>
+  <text x="474" y="442" font-family="'Inter', sans-serif" font-size="9" fill="#94a3b8">Independent stations communicate via WebSocket server &amp; SQLite</text>
+</svg>

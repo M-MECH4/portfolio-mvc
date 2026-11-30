@@ -400,15 +400,9 @@
                 </div>
 
                 <!-- Card Assembly with idle sway, drag physics & 3D flip -->
-                <div class="nf-id-card-assembly" id="id-card-assembly" title="Click to Flip Card • Drag to Swing Lanyard">
+                <div class="nf-id-card-assembly" id="id-card-assembly" title="Drag to Swing Lanyard">
                     <!-- Control Pills Container -->
                     <div class="nf-id-pills-row">
-                        <!-- Click to Flip Pill Button -->
-                        <button type="button" class="nf-id-flip-pill" id="id-card-flip-btn" aria-label="Flip Identification Card">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                            <span>Click to Flip</span>
-                        </button>
-
                         <!-- Download Resume Pill Button -->
                         <a th:href="@{/docs/Muhamad_Amsyar_Irfan_Resume.pdf}" href="src/main/resources/static/docs/Muhamad_Amsyar_Irfan_Resume.pdf" download="Muhamad_Amsyar_Irfan_Resume.pdf" class="nf-id-cv-pill" id="id-card-cv-btn" title="Download Official FlowCV Resume (PDF)">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -480,81 +474,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- BACK FACE -->
-                    <div class="nf-id-card-face nf-id-card-back">
-                        <div class="nf-id-card-holder">
-                            <div class="nf-id-card-slot"></div>
-                            
-                            <!-- Identification Card Back -->
-                            <div class="nf-id-card-inner nf-id-back-inner">
-                                <!-- Magnetic Stripe -->
-                                <div class="nf-id-magstripe">
-                                    <div class="nf-id-magstripe-sheen"></div>
-                                </div>
-
-                                <!-- Official Institutional Notice -->
-                                <div class="nf-id-back-notice">
-                                    <div class="nf-id-back-emblem-row">
-                                        <span class="nf-id-back-logo">UiTM</span>
-                                        <span class="nf-id-back-campus">CAWANGAN MELAKA • KAMPUS JASIN</span>
-                                    </div>
-                                    <p class="nf-id-back-text">
-                                        Kad ini adalah hak milik Universiti Teknologi MARA (UiTM). Kad ini tidak boleh dipindah milik dan hendaklah ditunjukkan apabila diminta oleh pihak berkuasa universiti.
-                                    </p>
-                                    <div class="nf-id-back-return">
-                                        <span>Sekiranya dijumpai, sila kembalikan kepada:</span>
-                                        <strong>Bahagian Hal Ehwal Pelajar (HEP)</strong>
-                                        <span>UiTM Kampus Jasin, 77300 Merlimau, Melaka.</span>
-                                    </div>
-                                </div>
-
-                                <!-- Authorized Signature Strip -->
-                                <div class="nf-id-sig-container">
-                                    <span class="nf-id-sig-label">TANDATANGAN PEMEGANG / AUTHORIZED SIGNATURE</span>
-                                    <div class="nf-id-sig-strip">
-                                        <span class="nf-id-signature">M. Amsyar Irfan</span>
-                                        <span class="nf-id-sig-code">SEC-2026-CS266</span>
-                                    </div>
-                                </div>
-
-                                <!-- Back Security & QR -->
-                                <div class="nf-id-back-security">
-                                    <div class="nf-id-qr-box" title="Student Validation QR">
-                                        <svg viewBox="0 0 44 44" width="42" height="42">
-                                            <rect width="44" height="44" fill="#121215"/>
-                                            <rect x="4" y="4" width="12" height="12" fill="#e50914"/>
-                                            <rect x="6" y="6" width="8" height="8" fill="#121215"/>
-                                            <rect x="8" y="8" width="4" height="4" fill="#e50914"/>
-                                            <rect x="28" y="4" width="12" height="12" fill="#e50914"/>
-                                            <rect x="30" y="6" width="8" height="8" fill="#121215"/>
-                                            <rect x="32" y="8" width="4" height="4" fill="#e50914"/>
-                                            <rect x="4" y="28" width="12" height="12" fill="#e50914"/>
-                                            <rect x="6" y="30" width="8" height="8" fill="#121215"/>
-                                            <rect x="8" y="32" width="4" height="4" fill="#e50914"/>
-                                            <rect x="20" y="8" width="4" height="4" fill="#fff"/>
-                                            <rect x="20" y="16" width="4" height="4" fill="#fff"/>
-                                            <rect x="28" y="20" width="8" height="4" fill="#fff"/>
-                                            <rect x="20" y="28" width="4" height="8" fill="#fff"/>
-                                            <rect x="28" y="28" width="12" height="4" fill="#fff"/>
-                                            <rect x="32" y="36" width="8" height="4" fill="#fff"/>
-                                        </svg>
-                                    </div>
-                                    <div class="nf-id-back-meta">
-                                        <div>PROGRAMME: <strong>CS266</strong></div>
-                                        <div>SMART CHIP: <strong>MIFARE DESFire EV3</strong></div>
-                                    </div>
-                                </div>
-
-                                <div class="nf-id-back-footer">
-                                    <span>CONTACTLESS NFC • ISO/IEC 14443</span>
-                                    <a th:href="@{/docs/Muhamad_Amsyar_Irfan_Resume.pdf}" href="src/main/resources/static/docs/Muhamad_Amsyar_Irfan_Resume.pdf" download="Muhamad_Amsyar_Irfan_Resume.pdf" class="nf-id-back-download" title="Download Official Resume (PDF)">⬇ Download Resume</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    </div></div>
             </div>
             </div> <!-- Closes #lanyard-pendulum -->
         </div>
@@ -694,7 +614,7 @@
                             </div>
                             <div class="nf-card-hover-info">
                                 <div class="nf-hover-actions">
-                                    <a href="https://instagram.com/m.mecha._" target="_blank" rel="noopener noreferrer" class="nf-circle-btn play-btn" title="View Design" onclick="event.stopPropagation();">▶</a>
+                                    <a href="docs/AI_The_Artist_of_the_Future_Artwork.pdf" download="AI_The_Artist_of_the_Future_Artwork.pdf" class="nf-circle-btn play-btn" title="Download Artwork (PDF)" onclick="event.stopPropagation();"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
                                     <div class="nf-circle-btn" title="More Info">ℹ</div>
                                 </div>
                                 <div class="nf-hover-desc">Visual concept design & digital compositing exploring the symbiosis of AI and human art.</div>
@@ -909,7 +829,6 @@
                             <li>Programme: <strong>CS266 (Information Systems Engineering)</strong>.</li>
                             <li>Specializing in Enterprise Relational Databases, Software Engineering, and AI.</li>
                             <li>Architected the MUSTANG Car AutoSpa Booking Management System (Oracle PL/SQL & Heroku).</li>
-                            <li>Lead AI developer for HearMeOut accessible counter kiosk system.</li>
                         </ul>
                     </div>
 

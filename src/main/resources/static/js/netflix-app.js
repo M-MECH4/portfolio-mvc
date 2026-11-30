@@ -86,7 +86,7 @@ const projectData = {
         ],
         technologies: ["Full-Stack", "JavaScript / TypeScript", "REST APIs", "Cloud Services", "Mobile-First"],
         githubUrl: "https://github.com/M-MECH4",
-        liveUrl: "https://github.com/M-MECH4",
+        liveUrl: null,
         bgGradient: "linear-gradient(135deg, #2b0e3d, #140721, #141414)"
     },
     "hearmeout": {
@@ -106,7 +106,7 @@ const projectData = {
         ],
         technologies: ["Python", "MediaPipe AI", "WebSockets", "JavaScript (ES6)", "HTML5 / CSS3", "BIM"],
         githubUrl: "https://github.com/M-MECH4",
-        liveUrl: "http://localhost:8080/index.html",
+        liveUrl: null,
         bgGradient: "linear-gradient(135deg, #3b0d11, #1a080a, #141414)"
     },
     "mustang": {
@@ -127,7 +127,7 @@ const projectData = {
         ],
         technologies: ["Java Servlet", "JSP", "Oracle SQL", "PL/SQL Triggers", "PostgreSQL", "Heroku", "Tomcat"],
         githubUrl: "https://github.com/M-MECH4/Car-Autospa-Booking-Management-System",
-        liveUrl: "https://github.com/M-MECH4/Car-Autospa-Booking-Management-System",
+        liveUrl: null,
         bgGradient: "linear-gradient(135deg, #0d2238, #0a131c, #141414)"
     },
     "gym": {
@@ -148,7 +148,7 @@ const projectData = {
         ],
         technologies: ["Java Servlet", "JSP", "DAO Pattern", "MVC Architecture", "PostgreSQL / MySQL", "Apache Tomcat"],
         githubUrl: "https://github.com/2024679988-sys/CSC584",
-        liveUrl: "https://github.com/2024679988-sys/CSC584",
+        liveUrl: null,
         bgGradient: "linear-gradient(135deg, #0b1a30, #081220, #141414)"
     },
     "flutter": {
@@ -169,7 +169,7 @@ const projectData = {
         ],
         technologies: ["Java Servlet", "JSP", "DAO Pattern", "MVC Architecture", "PostgreSQL / MySQL", "Apache Tomcat"],
         githubUrl: "https://github.com/2024679988-sys/CSC584",
-        liveUrl: "https://github.com/2024679988-sys/CSC584",
+        liveUrl: null,
         bgGradient: "linear-gradient(135deg, #0b1a30, #081220, #141414)"
     },
     "ai-artist": {
@@ -188,8 +188,10 @@ const projectData = {
             "Showcasing creative direction and digital design capabilities alongside technical software engineering."
         ],
         technologies: ["Adobe Photoshop (PSD)", "Digital Compositing", "Creative AI", "Generative Art", "Visual Design", "Typography"],
-        githubUrl: "https://github.com/M-MECH4",
-        liveUrl: "https://instagram.com/m.mecha._",
+        githubUrl: null,
+        liveUrl: null,
+        pdfUrl: (window.location.pathname.includes('preview.html') ? "src/main/resources/static/docs/AI_The_Artist_of_the_Future_Artwork.pdf" : "docs/AI_The_Artist_of_the_Future_Artwork.pdf"),
+        pdfDownloadName: "AI_The_Artist_of_the_Future_Artwork.pdf",
         bgGradient: "linear-gradient(135deg, #380d28, #1c0614, #141414)"
     },
     "figcraft": {
@@ -207,7 +209,7 @@ const projectData = {
         ],
         technologies: ["JavaScript", "SVG", "Web APIs", "Typography", "Tooling"],
         githubUrl: "https://github.com/M-MECH4",
-        liveUrl: "https://github.com/M-MECH4",
+        liveUrl: null,
         bgGradient: "linear-gradient(135deg, #0d381c, #091a0f, #141414)"
     }
 };
@@ -278,14 +280,53 @@ function initNetflixModal() {
             });
         }
 
-        // Action links
-        if (playBtn) {
-            playBtn.href = data.liveUrl;
-            playBtn.target = "_blank";
-        }
-        if (githubBtn) {
-            githubBtn.href = data.githubUrl;
-            githubBtn.target = "_blank";
+        // Action links - dynamically render based on what the project actually has
+        const actionsContainer = modalBackdrop.querySelector('.nf-modal-actions');
+        if (actionsContainer) {
+            actionsContainer.innerHTML = '';
+
+            if (data.pdfUrl) {
+                // Photoshop artwork downloadable as PDF
+                const pdfBtn = document.createElement('a');
+                pdfBtn.href = data.pdfUrl;
+                pdfBtn.download = data.pdfDownloadName || 'AI_The_Artist_of_the_Future_Artwork.pdf';
+                pdfBtn.className = 'nf-btn nf-btn-play nf-modal-pdf-btn';
+                pdfBtn.innerHTML = `
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    <span>Download Artwork (PDF)</span>
+                `;
+                actionsContainer.appendChild(pdfBtn);
+            } else {
+                // Only put Live Demo if project actually has a live demo
+                if (data.liveUrl) {
+                    const playBtn = document.createElement('a');
+                    playBtn.href = data.liveUrl;
+                    playBtn.target = "_blank";
+                    playBtn.rel = "noopener noreferrer";
+                    playBtn.className = 'nf-btn nf-btn-play nf-modal-play-btn';
+                    playBtn.innerHTML = `
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <span>Live Demo</span>
+                    `;
+                    actionsContainer.appendChild(playBtn);
+                }
+
+                // Only put View Source if project actually has a repository
+                if (data.githubUrl) {
+                    const ghBtn = document.createElement('a');
+                    ghBtn.href = data.githubUrl;
+                    ghBtn.target = "_blank";
+                    ghBtn.rel = "noopener noreferrer";
+                    ghBtn.className = 'nf-btn nf-btn-info nf-modal-github-btn';
+                    ghBtn.innerHTML = `
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        <span>View Source</span>
+                    `;
+                    actionsContainer.appendChild(ghBtn);
+                }
+            }
         }
 
         modalBackdrop.classList.add('active');
@@ -322,8 +363,7 @@ function initHangingIdCard() {
     const pendulum = document.getElementById('lanyard-pendulum');
     const assembly = document.getElementById('id-card-assembly');
     const flipper = document.getElementById('id-card-flipper');
-    const flipBtn = document.getElementById('id-card-flip-btn');
-    const shimmer = document.getElementById('id-card-shimmer');
+        const shimmer = document.getElementById('id-card-shimmer');
     if (!wrapper || !pendulum || !assembly || !flipper) return;
 
     // Start with natural idle breeze sway
@@ -338,20 +378,6 @@ function initHangingIdCard() {
     let anchorX = 0;
     let anchorY = 0;
 
-    // Flip toggle helper
-    function toggleCardFlip(e) {
-        if (e) {
-            e.preventDefault();
-            e.stopPropagation();
-        }
-        flipper.classList.toggle('flipped');
-    }
-
-    if (flipBtn) {
-        flipBtn.addEventListener('click', toggleCardFlip);
-        flipBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
-    }
-
     const cvBtn = document.getElementById('id-card-cv-btn');
     if (cvBtn) {
         cvBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -359,7 +385,7 @@ function initHangingIdCard() {
 
     // Pointer Down (Mouse click or touch start on card)
     function onPointerDown(e) {
-        if (e.target.closest('#id-card-flip-btn') || e.target.closest('#id-card-cv-btn') || e.target.closest('.nf-id-back-download')) return;
+        if (e.target.closest('#id-card-cv-btn') || e.target.closest('.nf-id-back-download')) return;
 
         isDragging = true;
         downX = e.clientX;
@@ -434,10 +460,8 @@ function initHangingIdCard() {
             // pointer capture may have lapsed
         }
 
-        // 1. Distinguish Click/Tap from Drag:
-        // If movement was minimal (< 6px), user tapped/clicked to flip!
+        // 1. Release to idle sway on tap/release
         if (dragDistance < 6 && Math.hypot(e.clientX - downX, e.clientY - downY) < 6) {
-            toggleCardFlip();
             pendulum.style.transform = '';
             assembly.style.transform = '';
             pendulum.classList.add('nf-idle-sway');

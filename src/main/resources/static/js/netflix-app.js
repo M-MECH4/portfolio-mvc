@@ -13,6 +13,7 @@ function initAllNetflixApp() {
     initStarfieldAndComets();
     initPlanetParallax();
     initMobileNav();
+    initAmbientCursorGlow();
 }
 
 if (document.readyState === 'loading') {
@@ -986,4 +987,19 @@ function initMobileNav() {
             }
         });
     }, { passive: true });
+}
+
+
+/**
+ * 10. Ambient Cursor Radial Glow (Fikri-Ilham Inspired)
+ */
+function initAmbientCursorGlow() {
+    const cur = document.getElementById('cur') || document.querySelector('.nf-cursor-glow');
+    if (!cur) return;
+
+    if (window.matchMedia('(hover: hover)').matches) {
+        window.addEventListener('pointermove', (e) => {
+            cur.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        }, { passive: true });
+    }
 }

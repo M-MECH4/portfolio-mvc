@@ -119,6 +119,8 @@
     </style>
 </head>
 <body>
+    <div class="nf-cursor-glow" id="cur"></div>
+
 
     <!-- ====================================================================
          MECHAA LOADING SCREEN
@@ -806,66 +808,117 @@
         </section>
 
         <!-- ROW 4: STUDY BACKGROUND (LATEST FIRST) -->
-        <section id="study" class="nf-row">
+                <!-- Journey & Study Background Section (Fikri-Ilham Inspired Two-Column Timeline) -->
+        <section id="study" class="nf-row nf-journey-section">
             <div class="nf-row-header">
                 <h2 class="nf-row-title">
-                    <span>Study Background</span>
+                    <span>Journey & Background</span>
                     <span class="nf-row-title-pill">▸</span>
                 </h2>
             </div>
-            <div class="nf-carousel-wrapper">
-                <button class="nf-slider-arrow nf-slider-prev" aria-label="Scroll Left">‹</button>
-                <div class="nf-carousel-track">
 
-                    <!-- Latest: UiTM Kampus Jasin -->
-                    <div class="nf-episode-card">
-                        <div class="nf-episode-top-bar">
-                            <span class="nf-season-badge" style="color: #10b981;">2023 - PRESENT • DEGREE (CURRENT)</span>
-                            <span class="nf-bubble-badge">CS266</span>
+            <div class="nf-journey-container">
+                <!-- Left Column: Education -->
+                <div class="nf-journey-col">
+                    <h3 class="nf-journey-col-header">
+                        <span class="nf-journey-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                        </span>
+                        <span>Education</span>
+                    </h3>
+                    
+                    <div class="nf-journey-timeline">
+                        <!-- Education Item 1: UiTM Jasin -->
+                        <div class="nf-journey-item">
+                            <div class="nf-journey-dot"></div>
+                            <small class="nf-journey-date">2023 – Present • Degree (Current)</small>
+                            <b class="nf-journey-title">Universiti Teknologi MARA (UiTM) Kampus Jasin</b>
+                            <div class="nf-journey-sub">Bachelor of Information Systems Engineering (Hons.) CS266</div>
+                            <p class="nf-journey-desc">
+                                Specializing in Enterprise Systems, Database Architecture, and Software Engineering. Architected the MUSTANG Car AutoSpa Management System (Oracle PL/SQL & Spring Boot).
+                            </p>
+                            <div class="nf-journey-tags">
+                                <span class="nf-bubble-badge">CS266</span>
+                                <span class="nf-bubble-badge" style="border-color: #10b981; color: #10b981; background: rgba(16, 185, 129, 0.1);">CGPA 3.65</span>
+                                <span class="nf-bubble-badge" style="border-color: #38bdf8; color: #38bdf8; background: rgba(56, 189, 248, 0.1);">Dean's List Awardee</span>
+                            </div>
                         </div>
-                        <div class="nf-episode-title">UiTM Kampus Jasin</div>
-                        <div class="nf-episode-company">Jasin, Melaka • Bachelor of Information Systems Engineering (CS266)</div>
-                        <ul class="nf-episode-bullets">
-                            <li>Programme: <strong>CS266 (Information Systems Engineering)</strong>.</li>
-                            <li>Specializing in Enterprise Relational Databases, Software Engineering, and AI.</li>
-                            <li>Architected the MUSTANG Car AutoSpa Booking Management System (Oracle PL/SQL & Heroku).</li>
-                        </ul>
-                    </div>
 
-                    <!-- Kolej Matrikulasi Kejuruteraan Pahang -->
-                    <div class="nf-episode-card">
-                        <div class="nf-episode-top-bar">
-                            <span class="nf-season-badge" style="color: #38bdf8;">2022 - 2023 • PRE-U ENGINEERING</span>
-                            <span class="nf-bubble-badge">CGPA 3.50</span>
+                        <!-- Education Item 2: KMKP -->
+                        <div class="nf-journey-item">
+                            <div class="nf-journey-dot"></div>
+                            <small class="nf-journey-date">2022 – 2023 • Pre-U Engineering</small>
+                            <b class="nf-journey-title">Kolej Matrikulasi Kejuruteraan Pahang (KMKP)</b>
+                            <div class="nf-journey-sub">Program Matrikulasi Kejuruteraan KPM</div>
+                            <p class="nf-journey-desc">
+                                Rigorous foundation in Advanced Mathematics, Engineering Physics, and Computational Problem Solving. Completed matriculation with high standing to pursue CS266.
+                            </p>
+                            <div class="nf-journey-tags">
+                                <span class="nf-bubble-badge" style="border-color: #38bdf8; color: #38bdf8; background: rgba(56, 189, 248, 0.1);">CGPA 3.50</span>
+                                <span class="nf-bubble-badge">Engineering Foundation</span>
+                            </div>
                         </div>
-                        <div class="nf-episode-title">Kolej Matrikulasi Kejuruteraan Pahang</div>
-                        <div class="nf-episode-company">Jengka, Pahang • Program Matrikulasi Kejuruteraan KPM</div>
-                        <ul class="nf-episode-bullets">
-                            <li>Intensive engineering curriculum: Advanced Mathematics, Physics, and Engineering Sciences.</li>
-                            <li>Built rigorous computational, problem-solving, and technical thinking capabilities.</li>
-                            <li>Completed matriculation with high standing to pursue CS266 at UiTM.</li>
-                        </ul>
-                    </div>
 
-                    <!-- Maahad Muhammadi Pasir Mas -->
-                    <div class="nf-episode-card">
-                        <div class="nf-episode-top-bar">
-                            <span class="nf-season-badge">2018 - 2022 • SECONDARY EDUCATION</span>
-                            <div class="nf-bubble-group">
+                        <!-- Education Item 3: Maahad Muhammadi -->
+                        <div class="nf-journey-item">
+                            <div class="nf-journey-dot"></div>
+                            <small class="nf-journey-date">2018 – 2022 • Secondary Education</small>
+                            <b class="nf-journey-title">Maahad Muhammadi Pasir Mas</b>
+                            <div class="nf-journey-sub">Sijil Pelajaran Malaysia (SPM) & SMU</div>
+                            <p class="nf-journey-desc">
+                                Strong academic foundation in STEM, leadership, and scholastic excellence with active participation in student societies and technology clubs.
+                            </p>
+                            <div class="nf-journey-tags">
                                 <span class="nf-bubble-badge">SPM 4A 3B 2C 2D</span>
                                 <span class="nf-bubble-badge">SMU Jayyid</span>
                             </div>
                         </div>
-                        <div class="nf-episode-title">Maahad Muhammadi Pasir Mas</div>
-                        <div class="nf-episode-company">Pasir Mas, Kelantan • Islamic Secondary Education</div>
-                        <ul class="nf-episode-bullets">
-                            <li>Strong academic foundations in discipline, leadership, and analytical problem solving.</li>
-                            <li>Active involvement in student leadership and scholastic excellence.</li>
-                        </ul>
                     </div>
-
                 </div>
-                <button class="nf-slider-arrow nf-slider-next" aria-label="Scroll Right">›</button>
+
+                <!-- Right Column: Experience -->
+                <div class="nf-journey-col">
+                    <h3 class="nf-journey-col-header">
+                        <span class="nf-journey-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+                        </span>
+                        <span>Experience</span>
+                    </h3>
+                    
+                    <div class="nf-journey-timeline">
+                        <!-- Experience Item 1: Jentayu Stesen -->
+                        <div class="nf-journey-item">
+                            <div class="nf-journey-dot"></div>
+                            <small class="nf-journey-date">Feb 2024 – Mar 2024 • Semester Break</small>
+                            <b class="nf-journey-title">Jentayu Stesen Restaurant</b>
+                            <div class="nf-journey-sub">Restaurant Operations & Customer Service (Part-Time)</div>
+                            <p class="nf-journey-desc">
+                                Delivered welcoming front-of-house customer service, table order fulfillment, dining area hygiene maintenance, inventory restocking, and team operations during university semester break.
+                            </p>
+                            <div class="nf-journey-tags">
+                                <span class="nf-bubble-badge">Customer Service</span>
+                                <span class="nf-bubble-badge">Operations Workflow</span>
+                                <span class="nf-bubble-badge">Inventory Restocking</span>
+                            </div>
+                        </div>
+
+                        <!-- Experience Item 2: NTS Printing -->
+                        <div class="nf-journey-item">
+                            <div class="nf-journey-dot"></div>
+                            <small class="nf-journey-date">Aug 2023 – Sep 2023 • Pre-University</small>
+                            <b class="nf-journey-title">NTS Printing</b>
+                            <div class="nf-journey-sub">Print Production & Operations Assistant (Part-Time)</div>
+                            <p class="nf-journey-desc">
+                                Assisted in high-volume digital printing, document formatting, wide-format finishing, client consultations, order review, and daily production maintenance under tight deadlines.
+                            </p>
+                            <div class="nf-journey-tags">
+                                <span class="nf-bubble-badge">Digital Printing</span>
+                                <span class="nf-bubble-badge">Print Finishing</span>
+                                <span class="nf-bubble-badge">Client Support</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 

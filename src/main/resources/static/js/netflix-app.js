@@ -12,6 +12,7 @@ function initAllNetflixApp() {
     initHeroMusicPlayer();
     initStarfieldAndComets();
     initPlanetParallax();
+    initMobileNav();
 }
 
 if (document.readyState === 'loading') {
@@ -926,4 +927,39 @@ function initPlanetParallax() {
     hero.addEventListener('mouseleave', () => {
         planet.style.transform = '';
     });
+}
+
+/**
+ * 9. Mobile Bottom Navigation Active Scroll Spy
+ */
+function initMobileNav() {
+    const mobileNavItems = document.querySelectorAll('.nf-mobile-nav-item');
+    if (!mobileNavItems.length) return;
+
+    const sections = [
+        { id: 'contact', nav: 'contact' },
+        { id: 'study', nav: 'study' },
+        { id: 'certificates', nav: 'certs' },
+        { id: 'projects', nav: 'projects' },
+        { id: 'hero-billboard', nav: 'home' }
+    ];
+
+    window.addEventListener('scroll', () => {
+        const scrollPos = window.scrollY + 220;
+        let current = 'home';
+        for (const sec of sections) {
+            const el = document.getElementById(sec.id);
+            if (el && scrollPos >= el.offsetTop) {
+                current = sec.nav;
+                break;
+            }
+        }
+        mobileNavItems.forEach(item => {
+            if (item.getAttribute('data-nav') === current) {
+                item.classList.add('active');
+            } else {
+                item.classList.remove('active');
+            }
+        });
+    }, { passive: true });
 }

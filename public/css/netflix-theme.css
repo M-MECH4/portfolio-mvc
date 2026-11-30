@@ -2473,3 +2473,585 @@ a {
     height: 140px;
   }
 }
+
+/* ==========================================================================
+   NETFLIX MOBILE RESPONSIVE ENGINE (320px - 768px)
+   Engineered for Mobile Devices, Touch Interaction & Safe Areas
+   ========================================================================== */
+
+/* 1. Global Mobile Reset & Overflow Protection */
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+  width: 100% !important;
+}
+
+/* 2. Responsive Navbar */
+@media (max-width: 768px) {
+  .nf-navbar {
+    height: 58px;
+    padding: 0 14px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.85) 75%, transparent 100%);
+  }
+  .nf-nav-left {
+    gap: 12px;
+  }
+  .nf-logo {
+    gap: 6px;
+  }
+  .nf-logo-symbol {
+    width: 26px;
+    height: 30px;
+  }
+  .nf-logo-text {
+    font-size: 1.45rem;
+    letter-spacing: 1.5px;
+  }
+  .nf-nav-links {
+    display: none !important;
+  }
+  .nf-nav-right {
+    gap: 8px;
+  }
+  #bell-btn {
+    display: none !important;
+  }
+  .nf-nav-resume-btn {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    gap: 5px;
+    border-radius: 14px;
+  }
+  .nf-nav-resume-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+  .nf-profile-pill {
+    padding: 2px 4px 2px 2px;
+    gap: 3px;
+  }
+  .nf-avatar {
+    width: 26px;
+    height: 26px;
+  }
+  .nf-caret {
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nf-navbar {
+    height: 54px;
+    padding: 0 10px;
+  }
+  .nf-logo-symbol {
+    width: 22px;
+    height: 26px;
+  }
+  .nf-logo-text {
+    font-size: 1.25rem;
+    letter-spacing: 1.2px;
+  }
+  .nf-nav-icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+  .nf-nav-resume-btn {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+}
+
+/* 3. Hero Section & Billboard */
+@media (max-width: 768px) {
+  .nf-billboard {
+    min-height: auto;
+    padding: 74px 14px 36px;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: hidden;
+  }
+  .nf-billboard-content {
+    max-width: 100%;
+    width: 100%;
+    z-index: 10;
+  }
+  .nf-hero-intro {
+    width: 100%;
+  }
+  .nf-hero-greeting {
+    margin-bottom: 8px;
+  }
+  .nf-hero-title {
+    font-size: clamp(1.75rem, 7vw, 2.35rem);
+    line-height: 1.15;
+    margin-bottom: 12px;
+    word-break: break-word;
+  }
+  .nf-hero-title-accent {
+    font-size: 0.82em;
+    display: block;
+    margin-top: 4px;
+  }
+  .nf-hero-profile-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .nf-hero-avatar-wrap {
+    width: 74px;
+    height: 74px;
+    flex: 0 0 74px;
+  }
+  .nf-hero-profile-meta {
+    width: 100%;
+  }
+  .nf-hero-profile-name {
+    font-size: clamp(1.15rem, 4.6vw, 1.4rem);
+    line-height: 1.25;
+    word-break: break-word;
+  }
+  .nf-hero-meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .nf-meta-pill {
+    font-size: 0.7rem;
+    padding: 2px 7px;
+  }
+  .nf-hero-summary-bio {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    color: #b3b3b3;
+  }
+  .nf-hero-tech-row {
+    gap: 8px;
+    margin-bottom: 16px;
+    width: 100%;
+  }
+  .nf-tech-tile {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+  }
+  .nf-tech-tile img,
+  .nf-tech-tile svg,
+  .nf-tech-icon-img {
+    width: 22px;
+    height: 22px;
+  }
+  .nf-hero-actions-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin: 10px 0 16px;
+  }
+  .nf-hero-actions-row .nf-btn {
+    flex: 1 1 calc(50% - 6px);
+    min-width: 130px;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.88rem;
+    justify-content: center;
+    border-radius: 6px;
+  }
+  .nf-hero-actions-row .nf-btn-contact {
+    flex: 1 1 100%;
+  }
+  .nf-hero-music-wrap {
+    max-width: 100%;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .nf-hero-music-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+  .nf-hero-planet-wrap {
+    width: 180px;
+    opacity: 0.16;
+    right: -25px;
+    top: 8%;
+    pointer-events: none;
+  }
+}
+
+/* 4. Hanging ID Card on Mobile */
+@media (max-width: 768px) {
+  .nf-hanging-id-wrapper {
+    align-self: center;
+    margin: 20px auto 0 auto;
+    width: 100%;
+    max-width: 295px;
+    flex: 0 0 auto;
+    perspective: 1000px;
+  }
+  .nf-lanyard-ceiling-anchor {
+    width: 72px;
+    height: 12px;
+  }
+  .nf-lanyard-strap-full {
+    height: 70px;
+  }
+  .nf-id-card-assembly {
+    width: min(285px, 86vw);
+    margin: 0 auto;
+    touch-action: pan-y;
+  }
+  .nf-id-card-holder {
+    padding: 14px 12px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .nf-id-card-face {
+    overflow: hidden;
+  }
+  .nf-id-card-slot {
+    width: 46px;
+    height: 9px;
+    margin-bottom: 8px;
+  }
+  .nf-id-photo-container {
+    width: 86px;
+    height: 118px;
+    flex: 0 0 86px;
+  }
+  .nf-id-photo-img {
+    width: 100%;
+    height: 100%;
+  }
+  .nf-id-name {
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+  .nf-id-role {
+    font-size: 0.65rem;
+  }
+  .nf-id-details-col {
+    gap: 4px;
+  }
+  .nf-id-meta-item {
+    font-size: 0.68rem;
+  }
+  .nf-id-pills-row {
+    top: -30px;
+    right: 0;
+  }
+  .nf-id-pill-btn {
+    padding: 4px 9px;
+    font-size: 0.7rem;
+  }
+  .nf-id-magstripe {
+    width: 100% !important;
+    margin-left: 0 !important;
+    overflow: hidden !important;
+  }
+  .nf-id-magstripe-sheen {
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+}
+
+/* 5. Carousel Rows, Cards & Slider Controls */
+@media (max-width: 768px) {
+  .nf-row {
+    padding: 0 14px;
+    margin-bottom: 22px;
+  }
+  .nf-row-header {
+    margin-bottom: 8px;
+  }
+  .nf-row-title {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+  }
+  .nf-row-title-pill {
+    font-size: 1.05rem;
+  }
+  /* Hide desktop slider arrows on mobile — native swipe is superior */
+  .nf-slider-arrow {
+    display: none !important;
+  }
+  .nf-carousel-track {
+    gap: 10px;
+    padding: 8px 0 14px;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 14px;
+  }
+  /* Top 10 Project Cards */
+  .nf-top10-item {
+    scroll-snap-align: start;
+  }
+  .nf-top10-card {
+    width: 180px;
+    height: 115px;
+    border-radius: 6px;
+  }
+  .nf-rank-number {
+    font-size: 4.5rem;
+    margin-right: -10px;
+    line-height: 0.8;
+  }
+  .nf-card-media {
+    padding: 9px;
+  }
+  .nf-card-title {
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+  .nf-card-meta {
+    font-size: 0.68rem;
+    gap: 5px;
+  }
+  .nf-card-tag {
+    font-size: 0.56rem;
+    padding: 2px 4px;
+  }
+  /* Disable scale transform on touch devices to avoid jitter */
+  .nf-top10-item:hover .nf-top10-card,
+  .nf-standard-card:hover,
+  .nf-episode-card:hover {
+    transform: none !important;
+  }
+  /* Standard / Social Media Cards */
+  .nf-standard-card {
+    width: 190px;
+    height: 120px;
+    scroll-snap-align: start;
+  }
+  .nf-social-card {
+    padding: 12px;
+  }
+  .nf-social-platform {
+    font-size: 0.9rem;
+  }
+  .nf-social-handle {
+    font-size: 0.72rem;
+  }
+  .nf-social-desc {
+    font-size: 0.7rem;
+  }
+  /* Study / Experience Cards */
+  .nf-episode-card {
+    width: min(280px, 78vw);
+    padding: 13px;
+    scroll-snap-align: start;
+  }
+  .nf-episode-title {
+    font-size: 0.95rem;
+  }
+  .nf-episode-company {
+    font-size: 0.78rem;
+    margin-bottom: 6px;
+  }
+  .nf-episode-bullets {
+    font-size: 0.76rem;
+    gap: 4px;
+  }
+  .nf-bubble-badge {
+    font-size: 0.7rem;
+    padding: 3px 9px;
+    border-radius: 10px;
+  }
+  .nf-season-badge {
+    font-size: 0.68rem;
+  }
+}
+
+/* 6. Certificates Showcase */
+@media (max-width: 768px) {
+  .nf-cert-showcase {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px 14px;
+    gap: 14px;
+    border-radius: 12px;
+  }
+  .nf-cert-showcase-insignia {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  .nf-cert-showcase-insignia img {
+    max-width: 125px;
+    border-radius: 8px;
+  }
+  .nf-cert-title {
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+  .nf-cert-issuer {
+    font-size: 0.78rem;
+  }
+  .nf-cert-desc {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  .nf-cert-showcase-content .nf-btn {
+    width: 100%;
+    max-width: 270px;
+    margin: 6px auto 0 auto;
+    justify-content: center;
+    padding: 0.65rem 1.2rem;
+    font-size: 0.88rem;
+  }
+}
+
+/* 7. Contact Section on Mobile */
+@media (max-width: 768px) {
+  #contact {
+    margin-top: 20px !important;
+    margin-bottom: 76px !important;
+  }
+  #contact > div {
+    padding: 20px 14px !important;
+    border-radius: 12px !important;
+  }
+  #contact .nf-billboard-title {
+    font-size: 1.6rem !important;
+  }
+  #contact p {
+    font-size: 0.86rem !important;
+    line-height: 1.5 !important;
+  }
+  #contact form div[style*="grid-template-columns"] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  #contact input,
+  #contact textarea {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: 16px !important; /* 16px eliminates iOS zoom on input tap */
+    padding: 10px 12px !important;
+  }
+  #contact button[type="submit"] {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 0.7rem 1.2rem !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+/* 8. Netflix Mobile Modal (Bottom-Sheet Experience) */
+@media (max-width: 768px) {
+  .nf-modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .nf-modal-dialog {
+    max-width: 100%;
+    width: 100%;
+    max-height: 88vh;
+    border-radius: 20px 20px 0 0;
+    margin: 0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: none;
+    animation: modal-slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes modal-slide-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .nf-modal-banner {
+    height: 170px;
+    padding: 14px;
+  }
+  .nf-modal-close-btn {
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .nf-modal-title {
+    font-size: 1.7rem;
+    margin-bottom: 6px;
+  }
+  .nf-modal-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nf-modal-play-btn,
+  .nf-modal-github-btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.82rem;
+  }
+  .nf-modal-body {
+    padding: 14px;
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+  .nf-modal-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+}
+
+/* 9. Netflix Mobile Bottom Navigation Bar */
+.nf-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nf-mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: rgba(14, 14, 14, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1500;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 4px calc(env(safe-area-inset-bottom, 0px));
+  }
+  .nf-mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #8c8c8c;
+    text-decoration: none;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 6px 12px;
+    transition: color 0.2s ease, transform 0.2s ease;
+    border-radius: 8px;
+    min-width: 52px;
+  }
+  .nf-mobile-nav-item svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    transition: transform 0.2s ease;
+  }
+  .nf-mobile-nav-item.active,
+  .nf-mobile-nav-item:hover {
+    color: #ffffff;
+  }
+  .nf-mobile-nav-item.active svg {
+    fill: #e50914;
+    transform: scale(1.1);
+  }
+  .nf-mobile-nav-item.active span {
+    color: #ffffff;
+  }
+  .nf-footer {
+    padding-bottom: 76px;
+  }
+}

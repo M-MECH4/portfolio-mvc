@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 54" width="48" height="54" fill="none">
+  <!-- =====================================================================
+       VectorCraft Precision SVG: MECHAA Monogram Ribbon "M"
+       Designed for Netflix-style cinematic developer branding
+       ===================================================================== -->
+  <defs>
+    <!-- Left Stem Gradient (Deeper crimson foundation) -->
+    <linearGradient id="nf-m-stem1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a0810"/>
+      <stop offset="60%" stop-color="#b50c15"/>
+      <stop offset="100%" stop-color="#73050b"/>
+    </linearGradient>
+
+    <!-- Recessed Right Diagonal Fold -->
+    <linearGradient id="nf-m-diag-recessed" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#540206"/>
+      <stop offset="45%" stop-color="#8a0810"/>
+      <stop offset="100%" stop-color="#c90d18"/>
+    </linearGradient>
+
+    <!-- Dominant Left Diagonal Fold (Vibrant Netflix Red) -->
+    <linearGradient id="nf-m-diag-front" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff333f"/>
+      <stop offset="50%" stop-color="#e50914"/>
+      <stop offset="100%" stop-color="#99060e"/>
+    </linearGradient>
+
+    <!-- Right Stem Gradient (Surface pillar with specular finish) -->
+    <linearGradient id="nf-m-stem2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b80c16"/>
+      <stop offset="50%" stop-color="#e50914"/>
+      <stop offset="100%" stop-color="#ff3844"/>
+    </linearGradient>
+
+    <!-- Drop Shadow for 3D Ribbon Overlap -->
+    <filter id="nf-ribbon-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-1.5" dy="1.5" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.85"/>
+    </filter>
+
+    <filter id="nf-glow-subtle" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#nf-glow-subtle)">
+    <!-- 1. Left Upright Ribbon Pillar with subtle Netflix bottom curve -->
+    <path d="M 4 4 L 14 4 L 14 49 Q 9 50.5 4 49.2 Z" fill="url(#nf-m-stem1)"/>
+
+    <!-- 2. Right Upright Ribbon Pillar with subtle Netflix bottom curve -->
+    <path d="M 34 4 L 44 4 L 44 49.2 Q 39 50.5 34 49 Z" fill="url(#nf-m-stem2)"/>
+
+    <!-- 3. Recessed Right Inward Diagonal Fold -->
+    <path d="M 34 4 L 44 4 L 26.5 43.5 L 20.5 43.5 Z" fill="url(#nf-m-diag-recessed)"/>
+
+    <!-- 4. Dominant Left Inward Diagonal Fold (Overlapping 3D Ribbon) -->
+    <path d="M 4 4 L 14 4 L 29.5 43.5 L 23.5 43.5 Z" fill="url(#nf-m-diag-front)" filter="url(#nf-ribbon-shadow)"/>
+
+    <!-- 5. Mecha Chamfer / Specular Highlights on Apexes -->
+    <polygon points="4,4 14,4 8,11" fill="#ffffff" opacity="0.22"/>
+    <polygon points="34,4 44,4 40,11" fill="#ffffff" opacity="0.28"/>
+    <polygon points="23.5,43.5 29.5,43.5 26.5,39" fill="#ffffff" opacity="0.18"/>
+  </g>
+</svg>

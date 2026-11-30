@@ -1013,6 +1013,9 @@ function initAmbientCursorGlow() {
 /**
  * 10. Layor Salami Dual-State Custom Cursor & Anonymous Collaborative Pointer
  */
+/**
+ * 10. Layor Salami Dual-State Custom Cursor & Anonymous Collaborative Pointer
+ */
 function initLayorCursor() {
     const curGlow = document.getElementById('cur') || document.querySelector('.nf-cursor-glow');
     const curDot = document.getElementById('cursor-dot');
@@ -1025,8 +1028,6 @@ function initLayorCursor() {
 
     let mouseX = -100, mouseY = -100;
     let ringX = -100, ringY = -100;
-    let isHovering = false;
-    let isCard = false;
     let isVisible = false;
 
     window.addEventListener('pointermove', (e) => {
@@ -1072,32 +1073,30 @@ function initLayorCursor() {
 
             // Check hover target
             const target = e.target;
-            const cardTarget = target.closest('.work-card, .work-card-wrapper, .nf-top10-item, .media-scroll');
+            const certTarget = target.closest('#certificates .nf-cert-showcase, #certificates .nf-cert-card, #certificates a');
+            const socialTarget = target.closest('#socials .nf-standard-card, #socials .nf-social-card, #socials a, #socials .nf-hanging-id-card');
+            const workTarget = target.closest('.work-card, .work-card-wrapper, .nf-top10-item, .media-scroll');
             const linkTarget = target.closest('a, button, input, textarea, .nf-nav-item, .pill-link, [role="button"]');
 
-            if (cardTarget && !linkTarget) {
-                if (!isCard) {
-                    isCard = true;
-                    isHovering = false;
-                    curRing.classList.add('cursor-card');
-                    curRing.classList.remove('cursor-hover');
-                    if (curText) curText.textContent = 'VIEW';
-                }
+            if (certTarget) {
+                // Certificates: show VERIFY
+                curRing.classList.add('cursor-verify');
+                curRing.classList.remove('cursor-card', 'cursor-hover');
+                if (curText) curText.textContent = 'VERIFY';
+            } else if (socialTarget || workTarget) {
+                // Social Media or Selected Work: show VIEW
+                curRing.classList.add('cursor-card');
+                curRing.classList.remove('cursor-verify', 'cursor-hover');
+                if (curText) curText.textContent = 'VIEW';
             } else if (linkTarget) {
-                if (!isHovering || isCard) {
-                    isHovering = true;
-                    isCard = false;
-                    curRing.classList.add('cursor-hover');
-                    curRing.classList.remove('cursor-card');
-                    if (curText) curText.textContent = '';
-                }
+                // Regular interactive element
+                curRing.classList.add('cursor-hover');
+                curRing.classList.remove('cursor-card', 'cursor-verify');
+                if (curText) curText.textContent = '';
             } else {
-                if (isHovering || isCard) {
-                    isHovering = false;
-                    isCard = false;
-                    curRing.classList.remove('cursor-hover', 'cursor-card');
-                    if (curText) curText.textContent = '';
-                }
+                // Default small follower
+                curRing.classList.remove('cursor-hover', 'cursor-card', 'cursor-verify');
+                if (curText) curText.textContent = '';
             }
         }
     }, { passive: true });

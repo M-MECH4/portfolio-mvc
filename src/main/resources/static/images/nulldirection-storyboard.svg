@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="nd-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09131f"/>
+      <stop offset="100%" stop-color="#101f33"/>
+    </linearGradient>
+    <linearGradient id="nd-teal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5a4"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <filter id="nd-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="500" fill="url(#nd-bg)"/>
+
+  <!-- Map Grid -->
+  <g stroke="#38bdf8" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="70" x2="800" y2="70"/>
+    <line x1="0" y1="140" x2="800" y2="140"/>
+    <line x1="0" y1="210" x2="800" y2="210"/>
+    <line x1="0" y1="280" x2="800" y2="280"/>
+    <line x1="0" y1="350" x2="800" y2="350"/>
+    <line x1="0" y1="420" x2="800" y2="420"/>
+    <line x1="160" y1="0" x2="160" y2="500"/>
+    <line x1="320" y1="0" x2="320" y2="500"/>
+    <line x1="480" y1="0" x2="480" y2="500"/>
+    <line x1="640" y1="0" x2="640" y2="500"/>
+  </g>
+
+  <!-- Top Bar -->
+  <rect x="20" y="20" width="760" height="44" rx="8" fill="#0f1d30" stroke="#1e3a5f" stroke-width="1"/>
+  <circle cx="42" cy="42" r="5" fill="#ef4444"/>
+  <circle cx="58" cy="42" r="5" fill="#f59e0b"/>
+  <circle cx="74" cy="42" r="5" fill="#14b8a6"/>
+  <text x="98" y="47" font-family="'Inter', sans-serif" font-size="14" font-weight="800" fill="#14b8a6" letter-spacing="1.2">NULLDIRECTION</text>
+  <rect x="234" y="33" width="96" height="18" rx="4" fill="#0ea5a4" fill-opacity="0.2" stroke="#14b8a6" stroke-width="1"/>
+  <text x="243" y="46" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#5eead4">ICT602 • CS266</text>
+  <circle cx="622" cy="42" r="4" fill="#22c55e"/>
+  <text x="633" y="46" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#cbd5e1">nulldirectiondb.web.app</text>
+
+  <!-- Left Panel: Flutter Mobile App & OpenStreetMap -->
+  <rect x="20" y="78" width="445" height="400" rx="10" fill="#0c1828" stroke="#1e3a5f" stroke-width="1" filter="url(#nd-shadow)"/>
+  <text x="38" y="106" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#ffffff">Flutter OpenStreetMap Hazard Radar</text>
+  <text x="38" y="123" font-family="'Inter', sans-serif" font-size="10" fill="#94a3b8">Live GPS telemetry (30s interval) &amp; crowdsourced road hazard markers</text>
+
+  <!-- Map Viewport -->
+  <rect x="38" y="138" width="409" height="250" rx="8" fill="#091320" stroke="#1e3a5f" stroke-width="1"/>
+  <!-- Road Vectors -->
+  <path d="M 38 230 Q 170 205 270 250 T 447 215" fill="none" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 38 230 Q 170 205 270 250 T 447 215" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M 190 138 Q 210 250 185 388" fill="none" stroke="#1e3a5f" stroke-width="10"/>
+
+  <!-- Hazard Markers -->
+  <!-- Pothole / Warning -->
+  <circle cx="135" cy="218" r="14" fill="#f59e0b" fill-opacity="0.22"/>
+  <circle cx="135" cy="218" r="7" fill="#f59e0b"/>
+  <text x="135" y="242" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#fcd34d">Pothole</text>
+
+  <!-- Flood -->
+  <circle cx="348" cy="232" r="14" fill="#38bdf8" fill-opacity="0.22"/>
+  <circle cx="348" cy="232" r="7" fill="#38bdf8"/>
+  <text x="348" y="256" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#bae6fd">Flood Zone</text>
+
+  <!-- Accident -->
+  <circle cx="268" cy="312" r="14" fill="#ef4444" fill-opacity="0.24"/>
+  <circle cx="268" cy="312" r="7" fill="#ef4444"/>
+  <text x="268" y="336" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#fca5a5">Incident</text>
+
+  <!-- Compass Emblem (NullDirection motif) -->
+  <g transform="translate(215, 195)">
+    <circle cx="0" cy="0" r="24" fill="#0b1422" stroke="#14b8a6" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="15" fill="none" stroke="#bae6fd" stroke-width="1.5"/>
+    <polygon points="9,-13 2,3 -9,13 -2,-3" fill="#f59e0b"/>
+    <polygon points="-9,13 -2,-3 2,3" fill="#14b8a6"/>
+    <circle cx="0" cy="0" r="3.5" fill="#ffffff"/>
+  </g>
+
+  <!-- Filter Chips -->
+  <rect x="38" y="404" width="84" height="26" rx="13" fill="url(#nd-teal)"/>
+  <text x="80" y="421" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#062022">All Hazards</text>
+  <rect x="132" y="404" width="84" height="26" rx="13" fill="#13263d" stroke="#1e3a5f"/>
+  <text x="174" y="421" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#cbd5e1">Detect GPS</text>
+  <rect x="226" y="404" width="84" height="26" rx="13" fill="#13263d" stroke="#1e3a5f"/>
+  <text x="268" y="421" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#cbd5e1">Quick-Fill</text>
+  <rect x="320" y="404" width="127" height="26" rx="13" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b"/>
+  <text x="383" y="421" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#fbbf24">+ Report Hazard</text>
+
+  <text x="38" y="458" font-family="'Inter', sans-serif" font-size="10" fill="#64748b">Geolocator • Nominatim Reverse Geocoding • Firebase Auth</text>
+
+  <!-- Right Panel: Cloud Firestore & Web Operations Console -->
+  <rect x="480" y="78" width="300" height="400" rx="10" fill="#0c1828" stroke="#1e3a5f" stroke-width="1" filter="url(#nd-shadow)"/>
+  <text x="498" y="106" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#ffffff">Firestore Cloud Console</text>
+  <text x="498" y="123" font-family="'Inter', sans-serif" font-size="10" fill="#94a3b8">nulldirection-db (asia-southeast1)</text>
+
+  <!-- Collection Card 1 -->
+  <rect x="498" y="140" width="264" height="86" rx="8" fill="#112238" stroke="#1e3a5f"/>
+  <text x="514" y="162" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#14b8a6">user_positions</text>
+  <text x="514" y="180" font-family="'Inter', sans-serif" font-size="10" fill="#e2e8f0">Auto-synced GPS &amp; device telemetry</text>
+  <text x="514" y="198" font-family="'Inter', sans-serif" font-size="9.5" fill="#94a3b8">UiTM Kampus Jasin • 2.221° N, 102.453° E</text>
+  <rect x="514" y="206" width="80" height="10" rx="3" fill="#14b8a6" fill-opacity="0.25"/>
+
+  <!-- Collection Card 2 -->
+  <rect x="498" y="238" width="264" height="86" rx="8" fill="#112238" stroke="#1e3a5f"/>
+  <text x="514" y="260" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#f59e0b">hazards</text>
+  <text x="514" y="278" font-family="'Inter', sans-serif" font-size="10" fill="#e2e8f0">Verified marker pins &amp; reporter info</text>
+  <text x="514" y="296" font-family="'Inter', sans-serif" font-size="9.5" fill="#94a3b8">Category • Timestamp • Delete Guard</text>
+  <rect x="514" y="304" width="110" height="10" rx="3" fill="#f59e0b" fill-opacity="0.25"/>
+
+  <!-- Collection Card 3 -->
+  <rect x="498" y="336" width="264" height="86" rx="8" fill="#112238" stroke="#1e3a5f"/>
+  <text x="514" y="358" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#38bdf8">news</text>
+  <text x="514" y="376" font-family="'Inter', sans-serif" font-size="10" fill="#e2e8f0">Real-time safety advisories feed</text>
+  <text x="514" y="394" font-family="'Inter', sans-serif" font-size="9.5" fill="#94a3b8">Published via Web Operations Console</text>
+  <rect x="514" y="402" width="95" height="10" rx="3" fill="#38bdf8" fill-opacity="0.25"/>
+
+  <!-- Bottom CTA bar -->
+  <rect x="498" y="434" width="264" height="28" rx="6" fill="url(#nd-teal)"/>
+  <text x="630" y="452" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#062022">REAL-TIME MOBILE ↔ CLOUD SYNC</text>
+</svg>

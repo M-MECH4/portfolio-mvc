@@ -93,14 +93,14 @@ public class PortfolioService {
 
         projects.add(new Project(
                 6L,
-                "FigCraft & VectorCraft Tooling Ecosystem",
-                "Dev & Design Systems",
-                "Design asset transformation tools and developer utilities for font and vector manipulation.",
-                "Tooling suite designed to streamline font handling, vector asset compilation, and UI design workflows. Integrates web APIs and SVG manipulation pipelines for modern front-end design systems.",
-                Arrays.asList("JavaScript", "SVG", "Web APIs", "Typography", "Tooling"),
-                "https://github.com/M-MECH4",
-                "https://github.com/M-MECH4",
-                "TOP 10 #5",
+                "NullDirection - Road Hazard Map & GPS Telemetry Platform",
+                "Mobile & Cloud Systems",
+                "Crowdsourced road hazard reporting Android app and Firebase Web Operations Console built with Flutter and OpenStreetMap.",
+                "ICT602 Mobile Technology Group Project (Group NULL): Built with Flutter, Firebase Authentication, Cloud Firestore, and OpenStreetMap (flutter_map) featuring 30-second GPS telemetry, reverse geocoding, quick-fill location tagging, and a live Firebase Hosting console.",
+                Arrays.asList("Flutter", "Dart", "Firebase Auth", "Cloud Firestore", "OpenStreetMap", "Geolocator GPS"),
+                "https://github.com/M-MECH4/NullDirection",
+                "https://nulldirectiondb.web.app",
+                "ICT602",
                 true
         ));
 
@@ -182,16 +182,16 @@ public class PortfolioService {
         ));
 
         experiences.add(new Experience(
-                "Open Source & Design Tooling Developer",
-                "Independent & Community Projects",
+                "Mobile & Cloud Systems Developer",
+                "ICT602 & Independent Projects",
                 "GitHub",
                 "2024 - Present",
-                "Building developer tools, font managers, and cross-platform mobile experiments.",
+                "Building cross-platform Flutter apps, Firebase consoles, and full-stack web tools.",
                 Arrays.asList(
-                        "Created FigCraft and VectorCraft utilities for streamlined UI design workflows.",
+                        "Engineered NullDirection mobile telemetry and OpenStreetMap hazard mapping with Cloud Firestore.",
                         "Published open-source mobile prototypes and database blueprints for community use."
                 ),
-                "Open Source"
+                "Mobile & Cloud"
         ));
 
         // --- Education (Background Study: Latest First) ---

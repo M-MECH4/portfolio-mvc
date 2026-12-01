@@ -197,23 +197,25 @@ const projectData = {
         pdfDownloadName: "AI_The_Artist_of_the_Future_Artwork.pdf",
         bgGradient: "linear-gradient(135deg, #380d28, #1c0614, #141414)"
     },
-    "figcraft": {
-        title: "FigCraft & VectorCraft Tooling Ecosystem",
-        badge: "TOP 10 #4",
-        year: "2025",
-        rating: "Developer Tools",
-        duration: "Web Tooling Suite",
-        category: "Dev & Design Systems",
-        imageUrl: imgPrefix + "figcraft-storyboard.svg",
-        description: "Tooling suite designed to streamline font handling, vector asset compilation, and UI design workflows. Integrates web APIs and SVG manipulation pipelines for modern front-end design systems.",
+    "nulldirection": {
+        title: "NullDirection - Road Hazard Map & GPS Telemetry Platform",
+        badge: "ICT602 MOBILE & CLOUD PROJECT",
+        year: "2026",
+        rating: "UiTM ICT602 • CS266",
+        duration: "Android + Web Ops",
+        category: "Flutter Mobile Architecture & Cloud Firestore",
+        imageUrl: imgPrefix + "nulldirection-storyboard.svg",
+        description: "ICT602 Mobile Technology Group Project (Group NULL): Crowdsourced road hazard reporting Android application paired with a Firebase Web Operations Console. Built with Flutter, Firebase Authentication, Cloud Firestore, and OpenStreetMap (flutter_map) for real-time GPS telemetry, reverse-geocoded location tracking, and live safety advisories.",
         features: [
-            "Streamlined typography font manipulation and export pipeline.",
-            "Vector graphic compilation and SVG optimization for high-density displays."
+            "Flutter & OpenStreetMap (flutter_map) interactive hazard map with category filters, reporter metadata, and marker deletion.",
+            "Automatic 30-second GPS telemetry & reverse geocoding (Geolocator + Nominatim fallback) synced to Cloud Firestore user_positions.",
+            "Quick-Fill location chips and Fill GPS coordinate resolution when reporting new road hazards.",
+            "Firebase Web Operations Console (nulldirectiondb.web.app) displaying real-time hazards, live positions, and safety news advisories."
         ],
-        technologies: ["JavaScript", "SVG", "Web APIs", "Typography", "Tooling"],
-        githubUrl: "https://github.com/M-MECH4",
-        liveUrl: null,
-        bgGradient: "linear-gradient(135deg, #0d381c, #091a0f, #141414)"
+        technologies: ["Flutter", "Dart", "Firebase Auth", "Cloud Firestore", "OpenStreetMap", "Geolocator GPS", "Firebase Hosting"],
+        githubUrl: "https://github.com/M-MECH4/NullDirection",
+        liveUrl: "https://nulldirectiondb.web.app",
+        bgGradient: "linear-gradient(135deg, #0a2533, #09131f, #141414)"
     }
 };
 

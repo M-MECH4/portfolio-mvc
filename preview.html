@@ -993,15 +993,20 @@
                 <p style="color: var(--nf-gray-mid); margin-bottom: 24px; font-size: 0.95rem;">
                     Have an opportunity, collaboration, or software project? Drop a direct dispatch below:
                 </p>
-                <form onsubmit="event.preventDefault(); alert('Message dispatched! Thank you for reaching out to Amsyar Irfan.');" style="display: flex; flex-direction: column; gap: 14px;">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-                        <input type="text" name="name" placeholder="Your Name" required style="background: #222; border: 1px solid #333; padding: 12px; color: #fff; border-radius: 4px; font-family: inherit;">
-                        <input type="email" name="email" placeholder="Your Email" required style="background: #222; border: 1px solid #333; padding: 12px; color: #fff; border-radius: 4px; font-family: inherit;">
+                <form id="contact-form" style="display: flex; flex-direction: column; gap: 14px; position: relative;">
+                    <div class="nf-honeypot-field" aria-hidden="true">
+                        <label for="contact-website">Website</label>
+                        <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
                     </div>
-                    <input type="text" name="subject" placeholder="Subject" required style="background: #222; border: 1px solid #333; padding: 12px; color: #fff; border-radius: 4px; font-family: inherit;">
-                    <textarea name="message" rows="4" placeholder="Your Message" required style="background: #222; border: 1px solid #333; padding: 12px; color: #fff; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
-                    <button type="submit" class="nf-btn" style="background-color: var(--nf-red); color: #fff; align-self: flex-start;">
-                        <span>Transmit Message</span>
+                    <div class="nf-contact-grid">
+                        <input type="text" name="name" placeholder="Your Name" minlength="2" maxlength="100" autocomplete="name" required class="nf-contact-input">
+                        <input type="email" name="email" placeholder="Your Email" maxlength="150" autocomplete="email" required class="nf-contact-input">
+                    </div>
+                    <input type="text" name="subject" placeholder="Subject" minlength="2" maxlength="150" required class="nf-contact-input">
+                    <textarea name="message" rows="4" placeholder="Your Message" minlength="5" maxlength="3000" required class="nf-contact-input" style="resize: vertical;"></textarea>
+                    <div id="contact-status" class="nf-contact-status" role="status" aria-live="polite"></div>
+                    <button type="submit" id="contact-submit-btn" class="nf-btn nf-contact-submit" style="background-color: var(--nf-red); color: #fff; align-self: flex-start;">
+                        <span class="nf-contact-submit-label">Transmit Message</span>
                         <span>✈</span>
                     </button>
                 </form>

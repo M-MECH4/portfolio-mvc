@@ -3884,3 +3884,81 @@ html.custom-cursor-active * {
 .custom-cursor-ring.cursor-hover + .custom-cursor-dot {
   opacity: 0 !important;
 }
+
+/* ==========================================================================
+   SECURE CONTACT FORM STYLES
+   ========================================================================== */
+
+.nf-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .nf-contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nf-contact-input {
+  background: #222;
+  border: 1px solid #333;
+  padding: 12px 14px;
+  color: #fff;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nf-contact-input:focus {
+  outline: none;
+  border-color: var(--nf-red);
+  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.22);
+}
+
+.nf-honeypot-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nf-contact-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.nf-contact-status {
+  display: none;
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.nf-contact-status.is-visible {
+  display: block;
+}
+
+.nf-contact-status.is-success {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+.nf-contact-status.is-error {
+  background: rgba(229, 9, 20, 0.14);
+  border: 1px solid rgba(229, 9, 20, 0.5);
+  color: #fca5a5;
+}
+
+.nf-contact-status a {
+  color: #fff;
+  text-decoration: underline;
+}

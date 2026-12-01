@@ -15,6 +15,7 @@ function initAllNetflixApp() {
     initMobileNav();
     initAmbientCursorGlow();
     initLayorCursor();
+    initContactForm();
 }
 
 if (document.readyState === 'loading') {
@@ -1118,4 +1119,81 @@ function initLayorCursor() {
         requestAnimationFrame(renderLoop);
     }
     requestAnimationFrame(renderLoop);
+}
+
+/**
+ * 11. Secure Contact Form Submission (/api/contact)
+ */
+function initContactForm() {
+    const form = document.getElementById('contact-form');
+    const statusEl = document.getElementById('contact-status');
+    const submitBtn = document.getElementById('contact-submit-btn');
+    if (!form || !statusEl || !submitBtn) return;
+
+    const btnTextEl = submitBtn.querySelector('.nf-contact-submit-label');
+    const loadedAt = Date.now();
+    let isSubmitting = false;
+
+    function showStatus(type, message) {
+        statusEl.textContent = message;
+        statusEl.className = `nf-contact-status is-visible ${type === 'success' ? 'is-success' : 'is-error'}`;
+    }
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const formData = new FormData(form);
+        const payload = {
+            name: String(formData.get('name') || '').trim(),
+            email: String(formData.get('email') || '').trim(),
+            subject: String(formData.get('subject') || '').trim(),
+            message: String(formData.get('message') || '').trim(),
+            website: String(formData.get('website') || ''),
+            _loadedAt: loadedAt,
+        };
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        if (btnTextEl) btnTextEl.textContent = 'Transmitting...';
+        statusEl.className = 'nf-contact-status';
+        statusEl.textContent = '';
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                showStatus(
+                    'error',
+                    data.error || 'Could not send message. Please email amsyarirfan2005@gmail.com directly.'
+                );
+                return;
+            }
+
+            showStatus(
+                'success',
+                data.message || 'Message dispatched! Thank you for reaching out to Amsyar Irfan.'
+            );
+            form.reset();
+        } catch {
+            showStatus(
+                'error',
+                'Network error while sending. Please check your connection or email amsyarirfan2005@gmail.com.'
+            );
+        } finally {
+            isSubmitting = false;
+            submitBtn.disabled = false;
+            if (btnTextEl) btnTextEl.textContent = 'Transmit Message';
+        }
+    });
 }

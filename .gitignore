@@ -47,3 +47,9 @@ out/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Environment & Vercel secrets
+.env
+.env.local
+.env.*.local
+.vercel/

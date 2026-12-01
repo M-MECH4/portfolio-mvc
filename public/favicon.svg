@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="m-stem1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a0810"/>
+      <stop offset="60%" stop-color="#b50c15"/>
+      <stop offset="100%" stop-color="#73050b"/>
+    </linearGradient>
+    <linearGradient id="m-diag-recessed" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#540206"/>
+      <stop offset="45%" stop-color="#8a0810"/>
+      <stop offset="100%" stop-color="#c90d18"/>
+    </linearGradient>
+    <linearGradient id="m-diag-front" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff333f"/>
+      <stop offset="50%" stop-color="#e50914"/>
+      <stop offset="100%" stop-color="#99060e"/>
+    </linearGradient>
+    <linearGradient id="m-stem2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b80c16"/>
+      <stop offset="50%" stop-color="#e50914"/>
+      <stop offset="100%" stop-color="#ff3844"/>
+    </linearGradient>
+    <filter id="m-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-1.2" dy="1.4" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+
+  <!-- Dark cinema badge background -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0a0a0a" stroke="#262626" stroke-width="2"/>
+
+  <!-- Centered MECHAA crimson M ribbon -->
+  <g transform="translate(8, 5.5)">
+    <path d="M 4 4 L 14 4 L 14 49 Q 9 50.5 4 49.2 Z" fill="url(#m-stem1)"/>
+    <path d="M 34 4 L 44 4 L 44 49.2 Q 39 50.5 34 49 Z" fill="url(#m-stem2)"/>
+    <path d="M 34 4 L 44 4 L 26.5 43.5 L 20.5 43.5 Z" fill="url(#m-diag-recessed)"/>
+    <path d="M 4 4 L 14 4 L 29.5 43.5 L 23.5 43.5 Z" fill="url(#m-diag-front)" filter="url(#m-shadow)"/>
+    <polygon points="4,4 14,4 8,11" fill="#ffffff" opacity="0.22"/>
+    <polygon points="34,4 44,4 40,11" fill="#ffffff" opacity="0.28"/>
+  </g>
+</svg>

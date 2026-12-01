@@ -204,7 +204,7 @@ const projectData = {
         rating: "UiTM ICT602 • CS266",
         duration: "Android + Web Ops",
         category: "Flutter Mobile Architecture & Cloud Firestore",
-        imageUrl: imgPrefix + "nulldirection-storyboard.svg",
+        imageUrl: imgPrefix + "nulldirection-ui.jpg",
         description: "ICT602 Mobile Technology Group Project (Group NULL): Crowdsourced road hazard reporting Android application paired with a Firebase Web Operations Console. Built with Flutter, Firebase Authentication, Cloud Firestore, and OpenStreetMap (flutter_map) for real-time GPS telemetry, reverse-geocoded location tracking, and live safety advisories.",
         features: [
             "Flutter & OpenStreetMap (flutter_map) interactive hazard map with category filters, reporter metadata, and marker deletion.",

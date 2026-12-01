@@ -1,110 +1,101 @@
-# 🚀 Modern Spring Boot MVC Portfolio
+# MECHAA — Developer Portfolio (Spring Boot MVC + Vercel)
 
-A clean, responsive, dark-mode personal portfolio web application built with **Spring Boot 3 (Spring MVC)**, **Thymeleaf**, and **Modern Glassmorphism UI**. Designed specifically to import and run seamlessly in **Eclipse IDE** (or IntelliJ IDEA / VS Code / Terminal).
+A Netflix-inspired personal developer portfolio for **Muhamad Amsyar Irfan (MECHAA)** — built to run both as a **Spring Boot 3 MVC** application with Thymeleaf and as a **Vercel static site with serverless contact delivery**.
 
 ---
 
-## 🏗️ Architecture Overview (Model-View-Controller)
+## ✨ Features
 
-This project strictly adheres to the standard enterprise **MVC** pattern:
+- **Netflix-Inspired Streaming UI**: Custom animated `M` loader, intro audio support, hero showcase, Top-10 project carousel, and interactive project detail modals.
+- **Dual Runtime Architecture**:
+  - **Spring Boot MVC (`src/`)**: Java 17 + Spring Boot 3.2.5 + Thymeleaf server-rendered templates with Jakarta Bean Validation (`@Valid`) and `/resume` redirect endpoint.
+  - **Vercel Static + Serverless (`public/` + `api/contact.mjs`)**: Zero-build static deployment paired with an Edge/Node serverless contact handler powered by the [Resend](https://resend.com/) API.
+- **Anti-Spam Contact Relay**: `api/contact.mjs` includes origin validation, JSON payload size limits, honeypot field filtering, minimum form fill-time checks, and HTML-escaped email formatting.
+- **Interactive Resume & Project Showcases**: Includes printable/downloadable resume (`docs/Muhamad_Amsyar_Irfan_Resume.pdf`, `docs/resume.html`) and visual storyboards for featured engineering and creative AI projects.
 
-```
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend (MVC)** | Java 17, Spring Boot 3.2.5 (Web, Thymeleaf, Validation, DevTools) |
+| **Serverless API** | Node.js ESM (`api/contact.mjs`), Resend REST API |
+| **Frontend** | HTML5, CSS3 (`netflix-theme.css`), Vanilla JavaScript (`netflix-app.js`), Bebas Neue & Inter |
+| **Deployment** | Vercel (`vercel.json`) / Embedded Tomcat (`mvn spring-boot:run`) |
+
+---
+
+## 📁 Project Structure
+
+```text
 portfolio-mvc/
-├── pom.xml                                     # Maven dependencies & build configuration
+├── api/
+│   └── contact.mjs                         # Vercel serverless contact endpoint (Resend API)
+├── public/                                 # Static site root for Vercel deployment
+│   ├── index.html                          # Netflix-themed portfolio page
+│   ├── css/netflix-theme.css               # Custom dark streaming UI styles
+│   ├── js/netflix-app.js                   # Carousel, modal, audio & form interactions
+│   ├── docs/                               # Resume PDF, HTML resume & artwork PDF
+│   ├── audio/                              # Intro audio tracks (.m4a / .webm)
+│   └── images/                             # Project previews, storyboards & tech icons
 ├── src/main/java/com/portfolio/
-│   ├── PortfolioApplication.java               # Spring Boot entry point (Run As -> Java Application)
+│   ├── PortfolioApplication.java           # Spring Boot entry point
 │   ├── controller/
-│   │   ├── PortfolioController.java            # Maps GET / and supplies page data to view
-│   │   └── ContactController.java              # Handles POST /contact with Bean Validation
-│   ├── model/
-│   │   ├── Project.java                        # Model for projects and GitHub links
-│   │   ├── Skill.java                          # Model for technical skills and proficiency
-│   │   ├── Experience.java                     # Model for internships and work history
-│   │   ├── Education.java                      # Model for degrees, coursework, and honors
-│   │   └── ContactMessage.java                 # Form binding model with validation rules
+│   │   ├── PortfolioController.java        # Serves GET / and /resume (/download-resume)
+│   │   └── ContactController.java          # Handles POST /contact with Bean Validation
+│   ├── model/                              # Project, Skill, Experience, Education, ContactMessage
 │   └── service/
-│       └── PortfolioService.java               # Business logic and in-memory mock data
-└── src/main/resources/
-    ├── application.properties                  # App settings & personal metadata
-    ├── static/
-    │   ├── css/style.css                       # Glassmorphism dark mode styles
-    │   └── js/main.js                          # Dynamic typewriter effect & project filters
-    └── templates/
-        └── index.html                          # Thymeleaf MVC View template
+│       └── PortfolioService.java           # Portfolio catalog, skills & message store
+├── src/main/resources/
+│   ├── application.properties              # Server port, Thymeleaf & owner metadata
+│   ├── static/                             # Spring Boot static assets
+│   └── templates/index.html                # Thymeleaf view template
+├── .env.example                            # Environment variable template for Vercel
+├── pom.xml                                 # Maven build configuration
+└── vercel.json                             # Vercel output directory & security headers
 ```
 
 ---
 
-## 💻 How to Open and Run in Eclipse IDE
+## 🚀 Getting Started
 
-### Step 1: Open Eclipse
-1. Launch **Eclipse IDE for Java Developers** (or Eclipse for Enterprise Java / Spring Tool Suite).
+### Option 1: Run with Vercel CLI (Static + Contact API)
 
-### Step 2: Import the Project
-1. In the top menu, go to **File** ➔ **Import...**
-2. In the import wizard, expand the **Maven** folder and select **Existing Maven Projects**, then click **Next**.
-3. Click **Browse...** next to *Root Directory* and choose:
+1. Copy `.env.example` to `.env.local` and configure your Resend API key:
+   ```env
+   RESEND_API_KEY=re_xxxxxxxxx
+   CONTACT_TO_EMAIL=amsyarirfan2005@gmail.com
+   CONTACT_FROM_EMAIL=MECHAA Portfolio <onboarding@resend.dev>
    ```
-   C:\Users\ASUS TUF GAMING\portfolio-mvc
-   ```
-4. Check the box next to `/pom.xml` and click **Finish**.
-5. Eclipse will automatically resolve dependencies and build the project workspace.
-
-### Step 3: Run the Application
-1. In the **Project Explorer** (left panel), navigate to:
-   `src/main/java` ➔ `com.portfolio` ➔ `PortfolioApplication.java`.
-2. Right-click `PortfolioApplication.java`.
-3. Select **Run As** ➔ **Java Application** (or **Spring Boot App** if using STS).
-4. Watch the Eclipse **Console** at the bottom. You will see the Spring Boot banner and:
-   ```
-   =================================================
-   🚀 Portfolio MVC Application running successfully!
-   🌐 Open in your browser: http://localhost:8080
-   =================================================
+2. Start the local Vercel dev server:
+   ```bash
+   vercel dev
    ```
 
-### Step 4: View in Your Browser
-Open any web browser and go to:
-👉 **[http://localhost:8080](http://localhost:8080)**
+### Option 2: Run with Spring Boot (Java 17 + Maven)
 
----
-
-## ⚡ Alternative: Running from Command Prompt / PowerShell
-
-If you have Maven or Java installed on your system, you can also run it directly:
-
-```powershell
-cd "C:\Users\ASUS TUF GAMING\portfolio-mvc"
+```bash
 mvn spring-boot:run
 ```
 
----
+Then open **[http://localhost:8080](http://localhost:8080)** in your browser.
 
-## 🎨 Features & Highlights
-
-- **Sleek Modern Dark Mode**: Custom neon accents, ambient glow orbs, and glassmorphism cards.
-- **Dynamic Subtitle Typewriter**: Interactive typing effect highlighting your strengths.
-- **Category Filterable Projects**: Filter between *Web Apps*, *AI & Data*, and *Systems & Tools*.
-- **Interactive Technical Skill Bars**: Visual progress tracks grouped into logical categories.
-- **Experience & Education Timeline**: Dual-column layout for internships, leadership, and university credentials.
-- **Working MVC Contact Form**: Validates inputs with Jakarta Bean Validation (`@NotBlank`, `@Email`, `@Size`) and displays flash messages.
-- **Zero External Dependencies to Install**: Uses embedded Tomcat server provided by Spring Boot.
+> **Eclipse / STS / IntelliJ:** Import as an **Existing Maven Project** (`pom.xml`) and run `com.portfolio.PortfolioApplication`.
 
 ---
 
-## 🛠️ How to Customize Your Information
+## ⚙️ Customization
 
-1. **Your Name & Social Links**:
-   Open [`src/main/resources/application.properties`](file:///C:/Users/ASUS%20TUF%20GAMING/portfolio-mvc/src/main/resources/application.properties) and update:
-   - `portfolio.owner.name`
-   - `portfolio.owner.title`
-   - `portfolio.owner.email`
-   - `portfolio.owner.github`
-   - `portfolio.owner.linkedin`
+- **Owner Metadata**: Update `portfolio.brand.name`, `portfolio.owner.*` properties in `src/main/resources/application.properties`.
+- **Projects, Skills & Experience**: Edit `src/main/java/com/portfolio/service/PortfolioService.java` (for Spring MVC) and `public/index.html` / `public/js/netflix-app.js` (for the static Vercel build).
+- **HTTP Headers & Caching**: Configured in `vercel.json` for PDF inline viewing, immutable audio caching, and `X-Content-Type-Options: nosniff`.
 
-2. **Projects, Skills, and Experience**:
-   Open [`src/main/java/com/portfolio/service/PortfolioService.java`](file:///C:/Users/ASUS%20TUF%20GAMING/portfolio-mvc/src/main/java/com/portfolio/service/PortfolioService.java) to add or edit any projects, skills, job history, or education details.
+---
 
-3. **Styling & Layout**:
-   - Styling: [`src/main/resources/static/css/style.css`](file:///C:/Users/ASUS%20TUF%20GAMING/portfolio-mvc/src/main/resources/static/css/style.css)
-   - HTML Layout: [`src/main/resources/templates/index.html`](file:///C:/Users/ASUS%20TUF%20GAMING/portfolio-mvc/src/main/resources/templates/index.html)
+## 📬 Contact
+
+- **Author:** Muhamad Amsyar Irfan Bin Mohd Azmi
+- **GitHub:** [@M-MECH4](https://github.com/M-MECH4)
+- **LinkedIn:** [linkedin.com/in/mechaa](https://linkedin.com/in/mechaa)
+- **Email:** amsyarirfan2005@gmail.com

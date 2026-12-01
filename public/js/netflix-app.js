@@ -16,6 +16,7 @@ function initAllNetflixApp() {
     initAmbientCursorGlow();
     initLayorCursor();
     initContactForm();
+    initTechMarquee();
 }
 
 if (document.readyState === 'loading') {
@@ -1199,3 +1200,28 @@ function initContactForm() {
         }
     });
 }
+
+/**
+ * 12. Hero Tech Stack Move-and-Stop Marquee (Fikri-Ilham Brand Strip Style)
+ */
+function initTechMarquee() {
+    const row = document.querySelector('.nf-hero-tech-row');
+    const track = row ? row.querySelector('.nf-tech-marquee-track') : null;
+    if (!row || !track || track.dataset.cloned === '1') return;
+
+    const tiles = Array.from(track.children);
+    tiles.forEach((tile) => {
+        const clone = tile.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        track.appendChild(clone);
+    });
+    track.dataset.cloned = '1';
+
+    // Touch devices: tap to pause/resume movement; desktop pauses automatically via CSS :hover
+    row.addEventListener('click', (e) => {
+        if (window.matchMedia('(hover: none)').matches || e.pointerType === 'touch') {
+            row.classList.toggle('is-paused');
+        }
+    });
+}
+

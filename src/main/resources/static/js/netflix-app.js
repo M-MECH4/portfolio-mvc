@@ -4,8 +4,14 @@
  */
 
 function initAllNetflixApp() {
+    const loader = document.getElementById('mechaa-loader');
+    if (!loader || loader.classList.contains('loader-hidden')) {
+        document.documentElement.classList.add('nf-hero-entered');
+    }
+    initThemeSwitcher();
     initNavbarScroll();
     initCarousels();
+    initSectionAccordions();
     initNetflixModal();
     initKeyboardShortcuts();
     initHeroMusicPlayer();
@@ -14,6 +20,8 @@ function initAllNetflixApp() {
     initMobileNav();
     initDesktopNavSpy();
     initLayorCursor();
+    initScrollReveals();
+    initHoverImagePreview();
     initContactForm();
     initTechMarquee();
 }
@@ -45,6 +53,7 @@ function initNavbarScroll() {
  */
 function initCarousels() {
     const carousels = document.querySelectorAll('.nf-carousel-wrapper');
+    const updaters = [];
 
     carousels.forEach(carousel => {
         const track = carousel.querySelector('.nf-carousel-track');
@@ -112,8 +121,13 @@ function initCarousels() {
 
         track.addEventListener('scroll', updateControls, { passive: true });
         window.addEventListener('resize', updateControls, { passive: true });
+        updaters.push(updateControls);
         updateControls();
     });
+
+    window.__refreshCarousels = () => {
+        updaters.forEach(fn => fn());
+    };
 }
 
 /**
@@ -249,20 +263,187 @@ const projectData = {
     }
 };
 
+const detailData = {
+    'ireb-cpre': {
+        category: 'CREDENTIAL // IREB GLOBAL',
+        title: 'Certified Professional for Requirements Engineering (CPRE)',
+        year: '23.09.2026',
+        rating: 'ID #20033',
+        duration: 'Foundation Level',
+        roleLabel: 'Candidate',
+        roleValue: 'Muhamad Amsyar Irfan Bin Mohd Azmi',
+        affiliationLabel: 'Issuing Board',
+        affiliationValue: 'International Requirements Engineering Board (IREB)',
+        stackLabel: 'Competencies Mastered',
+        listHeading: 'Certified Syllabus Domains & Outcomes:',
+        imageUrl: imgPrefix + 'cpre-insignia.webp',
+        fallbackImageUrl: imgPrefix + 'cpre-insignia.jpg',
+        description: 'Certificate ID MY-CPREFL-2026-00056. Internationally recognized certification validating systematic requirements elicitation, conflict resolution, natural-language & model-based specification, traceability, and quality validation across enterprise software lifecycles.',
+        technologies: ['Requirements Elicitation', 'IREB Standards', 'UML Modeling', 'SRS Documentation', 'Conflict Resolution', 'Verification & Validation'],
+        features: [
+            'Stakeholder discovery, interviewing, workshops, and contextual requirements elicitation techniques.',
+            'Structured requirements documentation using standardized natural-language templates & quality criteria.',
+            'Model-based requirements specification via UML use-case, activity, class, and state machine diagrams.',
+            'Requirements negotiation, prioritization, conflict resolution, and end-to-end change traceability.'
+        ],
+        primaryAction: {
+            label: 'Verify on Official IREB Registry',
+            url: 'https://cpre.ireb.org/service/cpre-registry-list/20033'
+        }
+    },
+    'uitm-cs266': {
+        category: 'EDUCATION // DEGREE',
+        title: 'Universiti Teknologi MARA (UiTM) Kampus Jasin',
+        year: '2023 – Present',
+        rating: 'CS266',
+        duration: 'B.Sc. (Hons.) Info Systems',
+        roleLabel: 'Degree Program',
+        roleValue: 'Bachelor of Information Systems Engineering (Hons.)',
+        affiliationLabel: 'Campus',
+        affiliationValue: 'UiTM Cawangan Melaka, Kampus Jasin',
+        stackLabel: 'Core Coursework & Stack',
+        listHeading: 'Key Academic Projects & Technical Focus:',
+        imageUrl: imgPrefix + 'previews/uitm-jasin.webp',
+        fallbackImageUrl: imgPrefix + 'previews/uitm-jasin.jpg',
+        description: 'Comprehensive honours program focused on enterprise software architecture, relational database engineering, human-computer interaction, and formal requirements engineering within full-stack systems.',
+        technologies: ['Java', 'Spring Boot', 'Oracle PL/SQL', 'PostgreSQL', 'Python', 'Flutter', 'Dart', 'Firebase', 'UML'],
+        features: [
+            'Architected MUSTANG Car AutoSpa Management System with Oracle PL/SQL normalized schemas and Spring Boot MVC.',
+            'Built PeerPrints Decentralized Campus P2P Printing Network connecting university students with campus print hosts.',
+            'Designed NullDirection real-time crowdsourced road & flood hazard telemetry map with Flutter & Firebase.',
+            'Earned international IREB CPRE Foundation Level certification alongside university systems coursework.'
+        ],
+        primaryAction: {
+            label: 'Explore Built Projects',
+            url: '#projects',
+            isInternalHash: true
+        }
+    },
+    'kmkp': {
+        category: 'EDUCATION // PRE-UNIVERSITY',
+        title: 'Kolej Matrikulasi Kejuruteraan Pahang (KMKP)',
+        year: '2022 – 2023',
+        rating: 'CGPA 3.50',
+        duration: 'Engineering Matriculation',
+        roleLabel: 'Stream',
+        roleValue: 'Program Matrikulasi Kejuruteraan (KPM)',
+        affiliationLabel: 'Institution',
+        affiliationValue: 'Kolej Matrikulasi Kejuruteraan Pahang, Jengka',
+        stackLabel: 'Foundational Disciplines',
+        listHeading: 'Academic Standing & Core Modules:',
+        imageUrl: imgPrefix + 'previews/kmkp.webp',
+        fallbackImageUrl: imgPrefix + 'previews/kmkp.jpg',
+        description: 'Fast-paced intensive pre-university engineering track under the Ministry of Education Malaysia (KPM), building strong quantitative reasoning in calculus, linear algebra, engineering physics, and algorithmic problem solving.',
+        technologies: ['Engineering Mathematics', 'Engineering Physics', 'Chemistry', 'Structured Problem Solving', 'Technical Computing'],
+        features: [
+            'Graduated with a strong CGPA of 3.50 in the technical engineering matriculation curriculum.',
+            'Completed intensive quantitative labs covering vectors, differential calculus, mechanics, and electromagnetism.',
+            'Built foundational logic and scientific analytical habits preparing directly for UiTM CS266 Honours.'
+        ]
+    },
+    'maahad': {
+        category: 'EDUCATION // SECONDARY',
+        title: 'Maahad Muhammadi Pasir Mas',
+        year: '2018 – 2022',
+        rating: 'SPM 4A 3B',
+        duration: 'SMU Jayyid',
+        roleLabel: 'Qualifications',
+        roleValue: 'SPM (4A 3B 2C 2D) & SMU (Jayyid)',
+        affiliationLabel: 'Institution',
+        affiliationValue: 'Yayasan Islam Kelantan (YIK) — Pasir Mas',
+        stackLabel: 'Academic & Co-Curricular Pillars',
+        listHeading: 'Formative Achievements & Leadership:',
+        imageUrl: imgPrefix + 'previews/maahad-muhammadi.webp',
+        fallbackImageUrl: imgPrefix + 'previews/maahad-muhammadi.jpg',
+        description: 'Secondary STEM and integrated Arabic-Islamic curriculum balancing pure sciences, mathematics, teamwork, and disciplined leadership inside YIK Pasir Mas.',
+        technologies: ['STEM Sciences', 'Additional Mathematics', 'Arabic Language', 'Student Leadership', 'Technology Clubs'],
+        features: [
+            'Achieved SPM 4A 3B 2C 2D alongside Sijil Menengah Ugama (SMU) Jayyid standing.',
+            'Active participation in school technology societies, academic competitions, and collaborative student programs.',
+            'Developed strong written communication across Malay, English, and foundational Arabic.'
+        ]
+    },
+    'jentayu': {
+        category: 'EXPERIENCE // OPERATIONS',
+        title: 'Jentayu Stesen Restaurant',
+        year: 'Feb – Mar 2024',
+        rating: 'Part-Time',
+        duration: 'Front-of-House & Ops',
+        roleLabel: 'Role',
+        roleValue: 'Restaurant Operations & Customer Service',
+        affiliationLabel: 'Workplace',
+        affiliationValue: 'Jentayu Stesen, Pekan Pasir Mas, Kelantan',
+        stackLabel: 'Operational Skills',
+        listHeading: 'Key Responsibilities & Impact:',
+        imageUrl: imgPrefix + 'previews/jentayu-stesen.webp',
+        fallbackImageUrl: imgPrefix + 'previews/jentayu-stesen.jpg',
+        description: 'Fast-paced evening hospitality and service operations near Pekan Pasir Mas during university semester break, balancing peak dinner crowds with consistent quality and teamwork.',
+        technologies: ['Customer Service', 'Order Fulfillment', 'Inventory Restocking', 'Peak-Hour Pacing', 'Hygiene Standards'],
+        features: [
+            'Managed welcoming front-of-house customer seating, table orders, and accurate order handoffs to kitchen staff.',
+            'Maintained dining floor cleanliness, beverage station readiness, and nightly closing restock checklists.',
+            'Strengthened calm communication under peak evening rushes (5:00 PM – midnight shifts).'
+        ]
+    },
+    'nts-printing': {
+        category: 'EXPERIENCE // PRODUCTION',
+        title: 'NTS Printing (Nur Tijari Sdn Bhd)',
+        year: 'Aug – Sep 2023',
+        rating: 'Part-Time',
+        duration: 'Print & Client Ops',
+        roleLabel: 'Role',
+        roleValue: 'Print Production & Operations Assistant',
+        affiliationLabel: 'Company',
+        affiliationValue: 'NTS Printing, Bandar Pasir Mas, Kelantan',
+        stackLabel: 'Production & Design Tools',
+        listHeading: 'Production Workflow & Client Duties:',
+        imageUrl: imgPrefix + 'previews/nts-printing.webp',
+        fallbackImageUrl: imgPrefix + 'previews/nts-printing.jpg',
+        description: 'Hands-on commercial digital, offset, and large-format print production supporting corporate, school, and walk-in clients in Pasir Mas under tight turnaround deadlines.',
+        technologies: ['Digital Printing', 'Print Finishing', 'Pre-Press Formatting', 'Adobe Photoshop', 'Client Support', 'Quality Control'],
+        features: [
+            'Prepared print-ready layouts, color calibration checks, and document sizing prior to high-volume production runs.',
+            'Assisted wide-format inkjet banner/bunting finishing, trimming, lamination, and order packaging.',
+            'Consulted directly with walk-in customers on material options, artwork readiness, and delivery timelines.'
+        ]
+    }
+};
+
 function initNetflixModal() {
     const modalBackdrop = document.getElementById('netflix-modal');
     if (!modalBackdrop) return;
 
     const closeBtn = modalBackdrop.querySelector('.nf-modal-close-btn');
 
-    // Attach trigger listeners
+    // Attach triggers for Selected Work cards
     document.querySelectorAll('[data-netflix-project]').forEach(trigger => {
         trigger.addEventListener('click', (e) => {
             if (e.target.closest('a[href]')) return;
             e.preventDefault();
             const projectKey = trigger.getAttribute('data-netflix-project');
-            openProjectModal(projectKey);
+            openDetailModal('project', projectKey);
         });
+    });
+
+    // Attach triggers for Journey & Certificate cards + inspect buttons
+    document.querySelectorAll('[data-detail-id]').forEach(trigger => {
+        const detailType = trigger.getAttribute('data-detail-type') || 'detail';
+        const detailKey = trigger.getAttribute('data-detail-id');
+
+        trigger.addEventListener('click', (e) => {
+            if (e.target.closest('a[href]')) return;
+            e.preventDefault();
+            openDetailModal(detailType, detailKey);
+        });
+
+        if (trigger.matches('.nf-journey-item, .nf-cert-showcase')) {
+            trigger.addEventListener('keydown', (e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a[href], button')) {
+                    e.preventDefault();
+                    openDetailModal(detailType, detailKey);
+                }
+            });
+        }
     });
 
     // Close handlers
@@ -273,23 +454,51 @@ function initNetflixModal() {
         }
     });
 
-    function openProjectModal(key) {
-        const data = projectData[key];
+    function openDetailModal(type, key) {
+        const isProject = type === 'project';
+        const data = isProject ? projectData[key] : detailData[key];
         if (!data) return;
 
+        // Hide floating hover preview cleanly when opening modal
+        if (window.__hideHoverPreview) window.__hideHoverPreview();
+
         const banner = modalBackdrop.querySelector('.nf-modal-banner');
+        const bannerImg = modalBackdrop.querySelector('#nf-modal-banner-img');
+        const eyebrowEl = modalBackdrop.querySelector('.nf-modal-eyebrow');
         const titleEl = modalBackdrop.querySelector('.nf-modal-title');
         const matchEl = modalBackdrop.querySelector('.nf-modal-match');
         const yearEl = modalBackdrop.querySelector('.nf-modal-year');
         const ratingEl = modalBackdrop.querySelector('.nf-modal-rating');
         const durationEl = modalBackdrop.querySelector('.nf-modal-duration');
         const descEl = modalBackdrop.querySelector('.nf-modal-desc');
+        const listTitleEl = modalBackdrop.querySelector('.nf-modal-list-heading');
         const techContainer = modalBackdrop.querySelector('.nf-modal-tech-stack');
-        const playBtn = modalBackdrop.querySelector('.nf-modal-play-btn');
-        const githubBtn = modalBackdrop.querySelector('.nf-modal-github-btn');
         const featuresList = modalBackdrop.querySelector('.nf-modal-features-list');
+        const roleLabelEl = modalBackdrop.querySelector('[data-modal-label="role"]');
+        const roleValueEl = modalBackdrop.querySelector('[data-modal-value="role"]');
+        const affLabelEl = modalBackdrop.querySelector('[data-modal-label="affiliation"]');
+        const affValueEl = modalBackdrop.querySelector('[data-modal-value="affiliation"]');
+        const stackLabelEl = modalBackdrop.querySelector('[data-modal-label="stack"]');
 
-        banner.style.background = `linear-gradient(180deg, rgba(20,20,20,0.2) 0%, rgba(24,24,24,0.95) 100%), url('${data.imageUrl}') center/cover no-repeat`;
+        if (bannerImg) {
+            bannerImg.classList.remove('loaded');
+            bannerImg.alt = data.title;
+            bannerImg.onload = () => bannerImg.classList.add('loaded');
+            bannerImg.onerror = () => {
+                if (data.fallbackImageUrl && bannerImg.src.indexOf(data.fallbackImageUrl) === -1) {
+                    bannerImg.src = data.fallbackImageUrl;
+                }
+            };
+            bannerImg.src = data.imageUrl;
+            if (bannerImg.complete && bannerImg.naturalWidth > 0) {
+                bannerImg.classList.add('loaded');
+            }
+        }
+        banner.style.background = 'linear-gradient(135deg, #2b0e14, #120a10, #141414)';
+
+        if (eyebrowEl) {
+            eyebrowEl.textContent = isProject ? `PROJECT // ${data.year}` : (data.category || 'DETAILS');
+        }
         titleEl.textContent = data.title;
         if (matchEl) matchEl.style.display = 'none';
         yearEl.textContent = data.year;
@@ -297,32 +506,40 @@ function initNetflixModal() {
         durationEl.textContent = data.duration;
         descEl.textContent = data.description;
 
-        // Render Tech Stack
+        if (listTitleEl) {
+            listTitleEl.textContent = data.listHeading || (isProject ? 'Key System Features:' : 'Key Highlights:');
+        }
+        if (roleLabelEl) roleLabelEl.textContent = `${data.roleLabel || 'Lead Architect'}: `;
+        if (roleValueEl) roleValueEl.textContent = data.roleValue || 'Amsyar Irfan';
+        if (affLabelEl) affLabelEl.textContent = `${data.affiliationLabel || 'Affiliation'}: `;
+        if (affValueEl) affValueEl.textContent = data.affiliationValue || 'Universiti Teknologi MARA (UiTM)';
+        if (stackLabelEl) stackLabelEl.textContent = `${data.stackLabel || 'Technologies & Stack'}: `;
+
+        // Render Tech / Skill Stack
         techContainer.innerHTML = '';
-        data.technologies.forEach(tech => {
+        (data.technologies || []).forEach(tech => {
             const pill = document.createElement('span');
             pill.className = 'nf-tag-pill';
             pill.textContent = tech;
             techContainer.appendChild(pill);
         });
 
-        // Render Features
+        // Render Features / Highlights
         if (featuresList) {
             featuresList.innerHTML = '';
-            data.features.forEach(feat => {
+            (data.features || []).forEach(feat => {
                 const li = document.createElement('li');
                 li.textContent = feat;
                 featuresList.appendChild(li);
             });
         }
 
-        // Action links - dynamically render based on what the project actually has
+        // Action links - dynamically render based on item metadata
         const actionsContainer = modalBackdrop.querySelector('.nf-modal-actions');
         if (actionsContainer) {
             actionsContainer.innerHTML = '';
 
             if (data.pdfUrl) {
-                // Photoshop artwork downloadable as PDF
                 const pdfBtn = document.createElement('a');
                 pdfBtn.href = data.pdfUrl;
                 pdfBtn.download = data.pdfDownloadName || 'AI_The_Artist_of_the_Future_Artwork.pdf';
@@ -335,7 +552,6 @@ function initNetflixModal() {
                 `;
                 actionsContainer.appendChild(pdfBtn);
             } else {
-                // Only put Live Demo if project actually has a live demo
                 if (data.liveUrl) {
                     const playBtn = document.createElement('a');
                     playBtn.href = data.liveUrl;
@@ -349,7 +565,6 @@ function initNetflixModal() {
                     actionsContainer.appendChild(playBtn);
                 }
 
-                // Only put View Source if project actually has a repository
                 if (data.githubUrl) {
                     const ghBtn = document.createElement('a');
                     ghBtn.href = data.githubUrl;
@@ -361,6 +576,33 @@ function initNetflixModal() {
                         <span>View Source</span>
                     `;
                     actionsContainer.appendChild(ghBtn);
+                }
+
+                if (data.primaryAction) {
+                    const actionBtn = document.createElement('a');
+                    actionBtn.href = data.primaryAction.url;
+                    actionBtn.className = 'nf-btn nf-btn-play';
+                    if (data.primaryAction.isInternalHash) {
+                        actionBtn.addEventListener('click', (ev) => {
+                            ev.preventDefault();
+                            closeModal();
+                            const targetId = data.primaryAction.url.replace(/^#/, '');
+                            if (window.__openAccordionSection) {
+                                window.__openAccordionSection(targetId, true);
+                            } else {
+                                const targetEl = document.querySelector(data.primaryAction.url);
+                                if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+                            }
+                        });
+                    } else {
+                        actionBtn.target = "_blank";
+                        actionBtn.rel = "noopener noreferrer";
+                    }
+                    actionBtn.innerHTML = `
+                        <span>${data.primaryAction.label}</span>
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    `;
+                    actionsContainer.appendChild(actionBtn);
                 }
             }
         }
@@ -591,6 +833,40 @@ function initStarfieldAndComets() {
         });
     }
 
+    // Painterly Van Gogh Starry Night Brushstrokes & Halos (Full Hero Width in Light Mode)
+    const vgPalette = [
+        'rgba(30, 77, 140, 0.36)',   // Deep Cobalt
+        'rgba(46, 102, 171, 0.32)',  // Cerulean Blue
+        'rgba(91, 148, 202, 0.32)',  // Soft Sky Blue
+        'rgba(255, 255, 255, 0.44)', // White Rim Brush
+        'rgba(212, 148, 26, 0.32)',  // Golden Ochre
+        'rgba(244, 196, 78, 0.40)'   // Butter Yellow
+    ];
+    const brushCount = isMobile ? 65 : 145;
+    const brushes = [];
+    for (let i = 0; i < brushCount; i++) {
+        brushes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            len: Math.random() * 28 + 16,
+            thick: Math.random() * 3.8 + 2.0,
+            speed: Math.random() * 0.42 + 0.18,
+            color: vgPalette[i % vgPalette.length],
+            phase: Math.random() * Math.PI * 2
+        });
+    }
+    const starryHalos = [];
+    const haloCount = isMobile ? 8 : 16;
+    for (let i = 0; i < haloCount; i++) {
+        starryHalos.push({
+            x: (0.12 + Math.random() * 0.78) * width,
+            y: (0.08 + Math.random() * 0.62) * height,
+            r: Math.random() * 14 + 9,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.018 + 0.01
+        });
+    }
+
     let nextCometTime = Date.now() + 2000;
 
     let mouseX = -9999;
@@ -607,10 +883,130 @@ function initStarfieldAndComets() {
         mouseY = -9999;
     });
 
+    let frameTime = 0;
+    function renderLightStarryNight() {
+        frameTime += 0.012;
+        // Double atmospheric curl vortices inspired by The Starry Night
+        const v1x = width * 0.64;
+        const v1y = height * 0.36;
+        const v2x = width * 0.34;
+        const v2y = height * 0.46;
+
+        brushes.forEach((b) => {
+            const dx1 = b.x - v1x;
+            const dy1 = b.y - v1y;
+            const dx2 = b.x - v2x;
+            const dy2 = b.y - v2y;
+            const d1 = Math.max(40, Math.hypot(dx1, dy1));
+            const d2 = Math.max(40, Math.hypot(dx2, dy2));
+
+            // Blend rotational vortex flow + sweeping wind wave
+            const angle1 = Math.atan2(dy1, dx1) + Math.PI / 2;
+            const angle2 = Math.atan2(dy2, dx2) + Math.PI / 2;
+            const w1 = 160 / (d1 + 80);
+            const w2 = 120 / (d2 + 90);
+            const wave = Math.sin(b.x * 0.005 + b.y * 0.004 + frameTime + b.phase) * 0.42;
+
+            let flowAngle = wave + Math.atan2(
+                Math.sin(angle1) * w1 + Math.sin(angle2) * w2 + 0.25,
+                Math.cos(angle1) * w1 + Math.cos(angle2) * w2 + 0.65
+            );
+
+            // Gentle paint-stirring response near mouse
+            if (mouseX > -1000) {
+                const mdx = b.x - mouseX;
+                const mdy = b.y - mouseY;
+                const md = Math.hypot(mdx, mdy);
+                if (md < 140 && md > 1) {
+                    flowAngle += ((140 - md) / 140) * 0.65;
+                }
+            }
+
+            b.x += Math.cos(flowAngle) * b.speed;
+            b.y += Math.sin(flowAngle) * b.speed;
+
+            if (b.x < -30) b.x = width + 25;
+            if (b.x > width + 30) b.x = -25;
+            if (b.y < -30) b.y = height + 25;
+            if (b.y > height + 30) b.y = -25;
+
+            const half = b.len * 0.5;
+            const x0 = b.x - Math.cos(flowAngle) * half;
+            const y0 = b.y - Math.sin(flowAngle) * half;
+            const x1 = b.x + Math.cos(flowAngle) * half;
+            const y1 = b.y + Math.sin(flowAngle) * half;
+            const cx = b.x + Math.cos(flowAngle + 1.57) * 3.5;
+            const cy = b.y + Math.sin(flowAngle + 1.57) * 3.5;
+
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.quadraticCurveTo(cx, cy, x1, y1);
+            ctx.strokeStyle = b.color;
+            ctx.lineWidth = b.thick;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+        });
+
+        starryHalos.forEach((h) => {
+            h.phase += h.speed;
+            const pulse = 0.72 + Math.sin(h.phase) * 0.24;
+            const rad = h.r * (0.94 + Math.sin(h.phase) * 0.08);
+            const grad = ctx.createRadialGradient(h.x, h.y, 1, h.x, h.y, rad);
+            grad.addColorStop(0, `rgba(255, 244, 184, ${0.88 * pulse})`);
+            grad.addColorStop(0.45, `rgba(244, 196, 78, ${0.42 * pulse})`);
+            grad.addColorStop(1, 'rgba(212, 148, 26, 0)');
+            ctx.beginPath();
+            ctx.arc(h.x, h.y, rad, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(h.x, h.y, rad * 0.68, h.phase * 0.6, h.phase * 0.6 + Math.PI * 1.35);
+            ctx.strokeStyle = `rgba(212, 148, 26, ${0.38 * pulse})`;
+            ctx.lineWidth = 1.8;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+        });
+    }
+
+    let spaceAuroraTime = 0;
+    function renderSpaceAuroraCurtains() {
+        spaceAuroraTime += 0.008;
+        const curtains = [
+            { yBase: height * 0.22, amp: 28, freq: 0.0032, speed: 1.0, colors: ['rgba(45, 212, 191, 0)', 'rgba(45, 212, 191, 0.13)', 'rgba(139, 92, 246, 0.09)', 'rgba(45, 212, 191, 0)'], h: height * 0.24 },
+            { yBase: height * 0.30, amp: 22, freq: 0.0044, speed: -0.75, colors: ['rgba(229, 9, 20, 0)', 'rgba(229, 9, 20, 0.11)', 'rgba(139, 92, 246, 0.08)', 'rgba(229, 9, 20, 0)'], h: height * 0.20 }
+        ];
+        curtains.forEach((curtain) => {
+            const step = isMobile ? 28 : 18;
+            for (let x = 0; x <= width; x += step) {
+                const wave = Math.sin(x * curtain.freq + spaceAuroraTime * curtain.speed) * curtain.amp
+                           + Math.cos(x * curtain.freq * 0.6 - spaceAuroraTime * 0.6) * (curtain.amp * 0.55);
+                const topY = curtain.yBase + wave;
+                const botY = topY + curtain.h;
+                const grad = ctx.createLinearGradient(x, topY, x, botY);
+                grad.addColorStop(0, curtain.colors[0]);
+                grad.addColorStop(0.35, curtain.colors[1]);
+                grad.addColorStop(0.68, curtain.colors[2]);
+                grad.addColorStop(1, curtain.colors[3]);
+                ctx.fillStyle = grad;
+                ctx.fillRect(x, topY, step + 1, curtain.h);
+            }
+        });
+    }
+
     function render() {
         ctx.clearRect(0, 0, width, height);
 
-        // 1. Render & Update Stars
+        if (document.documentElement.getAttribute('data-theme') === 'light') {
+            renderLightStarryNight();
+            requestAnimationFrame(render);
+            return;
+        }
+
+        // 0. Subtle Space Aurora Curtains (Dark Outer Space Mode)
+        renderSpaceAuroraCurtains();
+
+        // 1. Render & Update Stars (Dark Outer Space Mode)
         stars.forEach(star => {
             star.x += star.vx;
             star.y += star.vy;
@@ -705,7 +1101,9 @@ function initStarfieldAndComets() {
 function initPlanetParallax() {
     const hero = document.getElementById('hero');
     const planet = document.getElementById('hero-planet-wrap');
-    if (!hero || !planet) return;
+    const moon = document.getElementById('hero-moon-wrap');
+    const backdrop = document.getElementById('hero-starry-backdrop');
+    if (!hero || (!planet && !moon)) return;
 
     hero.addEventListener('mousemove', (e) => {
         const rect = hero.getBoundingClientRect();
@@ -717,11 +1115,27 @@ function initPlanetParallax() {
         const moveX = ((mouseX - centerX) / centerX) * -18;
         const moveY = ((mouseY - centerY) / centerY) * -14;
 
-        planet.style.transform = `translate(${moveX}px, ${moveY}px) rotate(${moveX * 0.08}deg)`;
+        [planet, moon].forEach(el => {
+            if (!el) return;
+            el.style.setProperty('--px', `${moveX.toFixed(1)}px`);
+            el.style.setProperty('--py', `${moveY.toFixed(1)}px`);
+        });
+        if (backdrop) {
+            backdrop.style.setProperty('--bx', `${(moveX * 0.35).toFixed(1)}px`);
+            backdrop.style.setProperty('--by', `${(moveY * 0.35).toFixed(1)}px`);
+        }
     });
 
     hero.addEventListener('mouseleave', () => {
-        planet.style.transform = '';
+        [planet, moon].forEach(el => {
+            if (!el) return;
+            el.style.setProperty('--px', '0px');
+            el.style.setProperty('--py', '0px');
+        });
+        if (backdrop) {
+            backdrop.style.setProperty('--bx', '0px');
+            backdrop.style.setProperty('--by', '0px');
+        }
     });
 }
 
@@ -867,22 +1281,40 @@ function initLayorCursor() {
             const certTarget = target.closest('#certificates .nf-cert-showcase, #certificates .nf-cert-card, #certificates a');
             const socialTarget = target.closest('#socials .nf-standard-card, #socials .nf-social-card, #socials a');
             const workTarget = target.closest('.work-card, .work-card-wrapper, .nf-top10-item, .media-scroll');
+            const journeyTarget = target.closest('.nf-journey-item[data-detail-id]');
+            const accordionTarget = target.closest('.nf-section-trigger');
             const linkTarget = target.closest('a, button, input, textarea, .nf-nav-item, .pill-link, [role="button"]');
 
             if (certTarget) {
                 // Certificates: show VERIFY
                 curRing.classList.add('cursor-verify');
                 curRing.classList.remove('cursor-card', 'cursor-hover');
+                curDot.style.opacity = '0';
                 if (curText) curText.textContent = 'VERIFY';
+            } else if (journeyTarget) {
+                // Journey items: show DETAILS (wide pill)
+                curRing.classList.add('cursor-verify');
+                curRing.classList.remove('cursor-card', 'cursor-hover');
+                curDot.style.opacity = '0';
+                if (curText) curText.textContent = 'DETAILS';
+            } else if (accordionTarget) {
+                const sec = accordionTarget.closest('.nf-accordion-section');
+                const isOpen = sec && sec.classList.contains('is-open');
+                curRing.classList.add('cursor-verify');
+                curRing.classList.remove('cursor-card', 'cursor-hover');
+                curDot.style.opacity = '0';
+                if (curText) curText.textContent = isOpen ? 'CLOSE' : 'OPEN';
             } else if (socialTarget || workTarget) {
                 // Social Media or Selected Work: show VIEW
                 curRing.classList.add('cursor-card');
                 curRing.classList.remove('cursor-verify', 'cursor-hover');
+                curDot.style.opacity = '0';
                 if (curText) curText.textContent = 'VIEW';
             } else if (linkTarget) {
                 // Regular interactive element
                 curRing.classList.add('cursor-hover');
                 curRing.classList.remove('cursor-card', 'cursor-verify');
+                curDot.style.opacity = '0';
                 if (curText) curText.textContent = '';
             } else {
                 // Default small follower
@@ -1010,5 +1442,339 @@ function initTechMarquee() {
             row.classList.toggle('is-paused');
         }
     });
+}
+
+/**
+ * 13. Ease-In / Ease-Out Scroll Reveal Observer (ItuAku style)
+ */
+function initScrollReveals() {
+    const revealEls = Array.from(document.querySelectorAll('.nf-reveal'));
+    if (!revealEls.length) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('visible'));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                obs.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -36px 0px'
+    });
+
+    revealEls.forEach(el => observer.observe(el));
+}
+
+/**
+ * 14. Floating Cursor-Following Hover Image Reveal (Desktop pointer devices)
+ */
+function initHoverImagePreview() {
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!canHover) return;
+
+    let previewEl = document.getElementById('nf-hover-preview');
+    if (!previewEl) {
+        previewEl = document.createElement('div');
+        previewEl.id = 'nf-hover-preview';
+        previewEl.className = 'nf-hover-preview';
+        previewEl.setAttribute('aria-hidden', 'true');
+        previewEl.innerHTML = `
+            <img class="nf-hover-preview-img" alt="" decoding="async">
+            <div class="nf-hover-preview-caption">
+                <div>
+                    <span class="nf-hover-preview-kicker"></span>
+                    <span class="nf-hover-preview-title"></span>
+                </div>
+                <span class="nf-hover-preview-badge"></span>
+            </div>
+        `;
+        document.body.appendChild(previewEl);
+    }
+
+    const previewImg = previewEl.querySelector('.nf-hover-preview-img');
+    const kickerEl = previewEl.querySelector('.nf-hover-preview-kicker');
+    const titleEl = previewEl.querySelector('.nf-hover-preview-title');
+    const badgeEl = previewEl.querySelector('.nf-hover-preview-badge');
+
+    let isHovering = false;
+    let currentTrigger = null;
+    let targetX = -500;
+    let targetY = -500;
+    let curX = -500;
+    let curY = -500;
+    let rafId = null;
+
+    function updatePosition(clientX, clientY) {
+        const previewW = 310;
+        const previewH = 194;
+        const gap = 26;
+        let x = clientX + gap;
+        let y = clientY - previewH * 0.45;
+
+        if (x + previewW > window.innerWidth - 16) {
+            x = clientX - previewW - gap;
+        }
+        if (y < 16) y = 16;
+        if (y + previewH > window.innerHeight - 16) {
+            y = window.innerHeight - previewH - 16;
+        }
+        targetX = x;
+        targetY = y;
+        if (curX < -200) {
+            curX = targetX;
+            curY = targetY;
+        }
+    }
+
+    function tick() {
+        curX += (targetX - curX) * 0.18;
+        curY += (targetY - curY) * 0.18;
+        const scale = isHovering ? 1 : 0.9;
+        previewEl.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) scale(${scale})`;
+
+        if (isHovering || Math.abs(targetX - curX) > 0.4 || Math.abs(targetY - curY) > 0.4) {
+            rafId = requestAnimationFrame(tick);
+        } else {
+            rafId = null;
+        }
+    }
+
+    function showPreview(trigger, clientX, clientY) {
+        const imgUrl = trigger.getAttribute('data-hover-image');
+        if (!imgUrl) return;
+        const modal = document.getElementById('netflix-modal');
+        if (modal && modal.classList.contains('active')) return;
+
+        currentTrigger = trigger;
+        if (previewImg.getAttribute('src') !== imgUrl) {
+            previewImg.src = imgUrl;
+        }
+        kickerEl.textContent = trigger.getAttribute('data-hover-kicker') || 'PREVIEW';
+        titleEl.textContent = trigger.getAttribute('data-hover-title') || '';
+        badgeEl.textContent = trigger.getAttribute('data-hover-badge') || 'VIEW';
+
+        updatePosition(clientX, clientY);
+        isHovering = true;
+        previewEl.classList.add('active');
+        if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    function hidePreview() {
+        isHovering = false;
+        currentTrigger = null;
+        previewEl.classList.remove('active');
+    }
+
+    window.__hideHoverPreview = hidePreview;
+
+    document.addEventListener('pointerover', (e) => {
+        if (e.pointerType === 'touch') return;
+        const trigger = e.target.closest('[data-hover-image]');
+        if (!trigger || trigger === currentTrigger) return;
+        const parentSec = trigger.classList.contains('nf-section-trigger') ? trigger.closest('.nf-accordion-section') : null;
+        if (parentSec && parentSec.classList.contains('is-open')) return;
+        showPreview(trigger, e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener('pointermove', (e) => {
+        if (!isHovering || e.pointerType === 'touch') return;
+        updatePosition(e.clientX, e.clientY);
+        if (!rafId) rafId = requestAnimationFrame(tick);
+    }, { passive: true });
+
+    document.addEventListener('pointerout', (e) => {
+        if (!currentTrigger) return;
+        const next = e.relatedTarget;
+        if (!next || !currentTrigger.contains(next)) {
+            const nextTrigger = next ? next.closest('[data-hover-image]') : null;
+            if (!nextTrigger) hidePreview();
+        }
+    }, { passive: true });
+
+    window.addEventListener('scroll', hidePreview, { passive: true });
+}
+
+/**
+ * 15. Theme Switcher (Outer Space Dark <-> Van Gogh Starry Night Light, System Default)
+ */
+function initThemeSwitcher() {
+    const toggleBtn = document.getElementById('theme-toggle-btn');
+    const planetBtn = document.getElementById('hero-planet-wrap');
+    const moonBtn = document.getElementById('hero-moon-wrap');
+    const metaTheme = document.getElementById('meta-theme-color');
+    const mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+
+    function getActiveTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    }
+
+    function applyTheme(theme, persistManual) {
+        const normalized = theme === 'light' ? 'light' : 'dark';
+        const isLight = normalized === 'light';
+        document.documentElement.setAttribute('data-theme', normalized);
+        if (persistManual) {
+            try { localStorage.setItem('mechaa_theme', normalized); } catch (e) {}
+        }
+        if (metaTheme) {
+            metaTheme.setAttribute('content', isLight ? '#F3EFE2' : '#060606');
+        }
+        if (toggleBtn) {
+            toggleBtn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+            const label = toggleBtn.querySelector('.nf-theme-toggle-label');
+            if (label) label.textContent = isLight ? 'Light' : 'Dark';
+            toggleBtn.title = isLight
+                ? 'Light theme active — Click for Dark'
+                : 'Dark theme active — Click for Light';
+        }
+        if (planetBtn) {
+            planetBtn.setAttribute('aria-hidden', isLight ? 'true' : 'false');
+            planetBtn.setAttribute('tabindex', isLight ? '-1' : '0');
+        }
+        if (moonBtn) {
+            moonBtn.setAttribute('aria-hidden', isLight ? 'false' : 'true');
+            moonBtn.setAttribute('tabindex', isLight ? '0' : '-1');
+        }
+    }
+
+    function toggleTheme() {
+        const next = getActiveTheme() === 'light' ? 'dark' : 'light';
+        applyTheme(next, true);
+    }
+
+    // Sync button UI with initial hydrated theme (which respected system preference if unsaved)
+    applyTheme(getActiveTheme(), false);
+
+    [toggleBtn, planetBtn, moonBtn].forEach(el => {
+        if (!el) return;
+        el.addEventListener('click', toggleTheme);
+        if (el !== toggleBtn) {
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleTheme();
+                }
+            });
+        }
+    });
+
+    if (mql && typeof mql.addEventListener === 'function') {
+        mql.addEventListener('change', (e) => {
+            let saved = null;
+            try { saved = localStorage.getItem('mechaa_theme'); } catch (err) {}
+            if (!saved) {
+                applyTheme(e.matches ? 'light' : 'dark', false);
+            }
+        });
+    }
+}
+
+/**
+ * 16. Strict Single-Open Indexed Accordion Sections + Auto-Expand Navigation
+ */
+function initSectionAccordions() {
+    const sections = Array.from(document.querySelectorAll('.nf-accordion-section'));
+    if (!sections.length) return;
+
+    function closeSection(sec) {
+        sec.classList.remove('is-overflow-visible');
+        sec.classList.remove('is-open');
+        const trigger = sec.querySelector('.nf-section-trigger');
+        const pill = sec.querySelector('.nf-section-state-pill');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        if (pill) pill.textContent = 'Hover summary • Open';
+    }
+
+    function openSection(sec) {
+        // Strict single-open: collapse every sibling first
+        sections.forEach(other => {
+            if (other !== sec && other.classList.contains('is-open')) {
+                closeSection(other);
+            }
+        });
+
+        sec.classList.add('is-open');
+        const trigger = sec.querySelector('.nf-section-trigger');
+        const pill = sec.querySelector('.nf-section-state-pill');
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        if (pill) pill.textContent = 'Click to collapse';
+
+        if (window.__hideHoverPreview) window.__hideHoverPreview();
+
+        // Mark any nested .nf-reveal cards inside the newly expanded section visible smoothly
+        sec.querySelectorAll('.nf-reveal').forEach(r => r.classList.add('visible'));
+
+        if (window.__refreshCarousels) {
+            requestAnimationFrame(() => window.__refreshCarousels());
+            setTimeout(() => { if (window.__refreshCarousels) window.__refreshCarousels(); }, 350);
+            setTimeout(() => { if (window.__refreshCarousels) window.__refreshCarousels(); }, 650);
+        }
+
+        clearTimeout(sec.__overflowTimer);
+        sec.__overflowTimer = setTimeout(() => {
+            if (sec.classList.contains('is-open')) {
+                sec.classList.add('is-overflow-visible');
+            }
+        }, 620);
+    }
+
+    sections.forEach(sec => {
+        const trigger = sec.querySelector('.nf-section-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', () => {
+            if (sec.classList.contains('is-open')) {
+                closeSection(sec);
+            } else {
+                openSection(sec);
+            }
+        });
+    });
+
+    function openById(id, shouldScroll) {
+        if (!id) return false;
+        const targetSec = document.getElementById(id);
+        if (!targetSec) return false;
+        if (targetSec.classList.contains('nf-accordion-section')) {
+            openSection(targetSec);
+        }
+        if (shouldScroll) {
+            requestAnimationFrame(() => {
+                const top = targetSec.getBoundingClientRect().top + window.scrollY - 82;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            });
+        }
+        return true;
+    }
+
+    window.__openAccordionSection = openById;
+
+    // Auto-expand target section whenever user clicks navbar, mobile nav, or hero/footer anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        const href = link.getAttribute('href');
+        if (!href || href === '#') return;
+        const targetId = href.slice(1);
+        const sec = document.getElementById(targetId);
+        if (sec && sec.classList.contains('nf-accordion-section')) {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                openById(targetId, true);
+                if (history && history.replaceState) {
+                    history.replaceState(null, '', href);
+                }
+            });
+        }
+    });
+
+    // Respect URL hash on initial load if linking directly to a section
+    if (window.location.hash && window.location.hash.length > 1) {
+        openById(window.location.hash.slice(1), false);
+    }
 }
 

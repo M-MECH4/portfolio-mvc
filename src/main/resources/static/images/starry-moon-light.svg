@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none" role="img" aria-label="Van Gogh Starry Night glowing crescent moon">
+  <defs>
+    <radialGradient id="vgCelestialAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5B8" stop-opacity="0.96"/>
+      <stop offset="34%" stop-color="#F4C44E" stop-opacity="0.68"/>
+      <stop offset="68%" stop-color="#E09F1F" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E09F1F" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="vgMoonFill" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFF5C0"/>
+      <stop offset="55%" stop-color="#FCE07A"/>
+      <stop offset="100%" stop-color="#EAB028"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Glowing Radiant Aura -->
+  <circle cx="180" cy="180" r="168" fill="url(#vgCelestialAura)"/>
+
+  <!-- Concentric Van Gogh Impasto Brushwork Rings -->
+  <g stroke-linecap="round" fill="none">
+    <circle cx="180" cy="180" r="142" stroke="#D9981C" stroke-width="5" stroke-dasharray="28 16 14 12" opacity="0.48"/>
+    <circle cx="180" cy="180" r="118" stroke="#F4C44E" stroke-width="6.5" stroke-dasharray="24 12 16 10" opacity="0.68"/>
+    <circle cx="180" cy="180" r="95" stroke="#FCE588" stroke-width="5" stroke-dasharray="18 10 10 8" opacity="0.82"/>
+    <circle cx="180" cy="180" r="74" stroke="#FFF8D6" stroke-width="3.5" stroke-dasharray="14 9" opacity="0.92"/>
+  </g>
+
+  <!-- Swirling Crescent Moon in Bold Oil Paint Strokes -->
+  <path d="M208 118
+           C166 122, 134 156, 134 196
+           C134 236, 168 264, 212 254
+           C180 248, 162 220, 166 188
+           C170 156, 188 134, 208 118 Z"
+        fill="url(#vgMoonFill)"
+        stroke="#C88A16"
+        stroke-width="3.2"
+        stroke-linejoin="round"/>
+  <!-- Inner Painterly Highlight Crescent Stroke -->
+  <path d="M188 138 C164 154, 154 184, 158 214 C162 232, 174 244, 190 248"
+        stroke="#FFFBE6" stroke-width="4" stroke-dasharray="18 10" stroke-linecap="round" opacity="0.88"/>
+</svg>

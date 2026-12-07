@@ -5,7 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${ownerName} + ' | ' + ${brandName}">Amsyar Irfan | MECHAA — System &amp; Full-Stack Developer</title>
     <meta name="description" content="Personal portfolio of Muhamad Amsyar Irfan (MECHAA), Software Engineering student (CS266) at UiTM and IREB CPRE certified developer showcasing Java, Python AI, Flutter, Firebase, and database systems.">
-    <meta name="theme-color" content="#060606">
+    <meta name="theme-color" content="#060606" id="meta-theme-color">
+    <script>
+    (function(){
+        try {
+            var saved = localStorage.getItem('mechaa_theme');
+            var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+            var theme = (saved === 'light' || saved === 'dark') ? saved : (prefersLight ? 'light' : 'dark');
+            document.documentElement.setAttribute('data-theme', theme);
+            var mc = document.getElementById('meta-theme-color');
+            if (mc) mc.setAttribute('content', theme === 'light' ? '#F3EFE2' : '#060606');
+        } catch (e) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    })();
+    </script>
 
     <!-- Favicons -->
     <link rel="icon" th:href="@{/favicon.svg}" type="image/svg+xml">
@@ -13,10 +27,10 @@
     <link rel="icon" th:href="@{/favicon.ico}" sizes="any">
     <link rel="apple-touch-icon" th:href="@{/apple-touch-icon.png}" sizes="180x180">
 
-    <!-- Google Fonts: Bebas Neue & Inter -->
+    <!-- Google Fonts: Bebas Neue, Manrope & DM Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Netflix Design System Stylesheet -->
     <link rel="stylesheet" th:href="@{/css/netflix-theme.css}">
@@ -137,6 +151,7 @@
         </svg>
         <span class="anon-cursor-tag">Anonymous</span>
     </div>
+    <div class="nf-page-noise" aria-hidden="true"></div>
 
 
     <!-- ====================================================================
@@ -186,6 +201,7 @@
 
         if (alreadySeen || reducedMotion) {
             loader.remove();
+            document.documentElement.classList.add('nf-hero-entered');
             return;
         }
 
@@ -194,6 +210,7 @@
             loader.dataset.dismissed = '1';
             try { sessionStorage.setItem('mechaa_intro_seen', '1'); } catch (e) {}
             loader.classList.add('loader-hidden');
+            document.documentElement.classList.add('nf-hero-entered');
             setTimeout(function(){ if (loader && loader.parentNode) loader.remove(); }, 750);
         }
 
@@ -257,7 +274,12 @@
             </ul>
         </div>
         <div class="nf-nav-right">
-            <a th:href="@{/docs/Muhamad_Amsyar_Irfan_Resume.pdf}" href="src/main/resources/static/docs/Muhamad_Amsyar_Irfan_Resume.pdf" download="Muhamad_Amsyar_Irfan_Resume.pdf" class="nf-nav-resume-btn" title="Download Official Resume (PDF)">
+                        <button type="button" id="theme-toggle-btn" class="nf-theme-toggle-btn" aria-label="Switch color theme" aria-pressed="false" title="Switch Theme (Dark / Light)">
+                <span class="nf-theme-icon nf-theme-icon-moon" aria-hidden="true">✦</span>
+                <span class="nf-theme-icon nf-theme-icon-sun" aria-hidden="true">☀</span>
+                <span class="nf-theme-toggle-label">Dark</span>
+            </button>
+<a th:href="@{/docs/Muhamad_Amsyar_Irfan_Resume.pdf}" href="src/main/resources/static/docs/Muhamad_Amsyar_Irfan_Resume.pdf" download="Muhamad_Amsyar_Irfan_Resume.pdf" class="nf-nav-resume-btn" title="Download Official Resume (PDF)">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
                 <span>Resume</span>
             </a>
@@ -276,19 +298,34 @@
          2. HERO BILLBOARD SPOTLIGHT (DEVELOPER PROFILE INTRO)
          ==================================================================== -->
     <header id="hero" class="nf-billboard">
-        <!-- Interactive Starfield & Comet Canvas (Squidward-style) -->
+        <!-- Ethereal Outer Space Aurora Borealis (Dark Mode only) -->
+        <div class="nf-hero-aurora" id="hero-aurora" aria-hidden="true">
+            <span class="nf-aurora-band nf-aurora-band--1"></span>
+            <span class="nf-aurora-band nf-aurora-band--2"></span>
+            <span class="nf-aurora-band nf-aurora-band--3"></span>
+        </div>
+
+        <!-- Full-Bleed Van Gogh Starry Night Sky Backdrop (Light Mode fades in across entire Hero before Selected Work) -->
+        <div class="nf-hero-starry-backdrop" id="hero-starry-backdrop" aria-hidden="true">
+            <img src="/images/starry-night-backdrop.svg" alt="" class="nf-hero-starry-backdrop-img">
+        </div>
+
+        <!-- Interactive Starfield & Comet / Painterly Brush Canvas -->
         <canvas id="particles-canvas" class="nf-billboard-canvas"></canvas>
         <div class="nf-billboard-stars"></div>
 
-        <!-- Saturn Planet Graphic in Celestial Space -->
-        <div class="nf-hero-planet-wrap" id="hero-planet-wrap">
-            <img th:src="@{/images/saturn-planet.svg}" src="src/main/resources/static/images/saturn-planet.svg" alt="Saturn Celestial Planet" class="nf-hero-planet-img">
+        <!-- Saturn Planet (Dark Mode) <-> Van Gogh Crescent Moon (Light Mode) — click either to switch theme -->
+        <div class="nf-hero-planet-wrap nf-planet-space" id="hero-planet-wrap" role="button" tabindex="0" aria-label="Switch to Light theme" title="Click Saturn to switch to Light theme">
+            <img src="/images/saturn-planet.svg" alt="Saturn Celestial Planet" class="nf-hero-planet-img">
+        </div>
+        <div class="nf-hero-planet-wrap nf-moon-light" id="hero-moon-wrap" role="button" tabindex="-1" aria-hidden="true" aria-label="Switch to Dark theme" title="Click Moon to switch to Dark theme">
+            <img src="/images/starry-moon-light.svg" alt="Van Gogh Starry Night Moon" class="nf-hero-planet-img nf-hero-moon-img">
         </div>
 
         <!-- Left Column: Developer Hero Intro -->
         <div class="nf-hero-intro">
             <!-- 1. Heading -->
-            <div class="nf-hero-greeting">
+            <div class="nf-hero-greeting nf-hero-stagger" style="--hero-delay: 40ms;">
                 <h1 class="nf-hero-title">
                     Hi, I'm <span class="nf-hero-title-accent">Amsyar</span><br>
                     Aspiring System Developer
@@ -296,7 +333,7 @@
             </div>
 
             <!-- 2. Profile Avatar & Affiliation Group (CGPA removed as requested) -->
-            <div class="nf-hero-profile-group">
+            <div class="nf-hero-profile-group nf-hero-stagger" style="--hero-delay: 140ms;">
                 <div class="nf-hero-avatar-wrap">
                     <img th:src="@{/images/avatar-circle.jpg}" src="src/main/resources/static/images/avatar-circle.jpg" alt="Muhamad Amsyar Irfan Bin Mohd Azmi" class="nf-hero-avatar-img">
                 </div>
@@ -307,7 +344,7 @@
             </div>
 
             <!-- 3. Tech Stack: Things I've Learnt (Real Official Vector Icons Marquee) -->
-            <div class="nf-hero-tech-row" aria-label="Technologies & Core Competencies Learnt">
+            <div class="nf-hero-tech-row nf-hero-stagger" style="--hero-delay: 240ms;" aria-label="Technologies & Core Competencies Learnt">
                 <div class="nf-tech-marquee-track">
                     <!-- Java (Servlets, JSP, DAO, MVC) -->
                     <div class="nf-tech-tile" title="Java: Enterprise Programming, Servlets, JSP, DAO & MVC">
@@ -369,7 +406,7 @@
             </div>
 
             <!-- Hero Action Buttons: Download Resume & Contact -->
-            <div class="nf-hero-actions-row">
+            <div class="nf-hero-actions-row nf-hero-stagger" style="--hero-delay: 320ms;">
                 <a th:href="@{/docs/Muhamad_Amsyar_Irfan_Resume.pdf}" href="src/main/resources/static/docs/Muhamad_Amsyar_Irfan_Resume.pdf" download="Muhamad_Amsyar_Irfan_Resume.pdf" class="nf-hero-resume-btn" title="Download Official FlowCV Resume (PDF)">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
                     <span>Download Resume (PDF)</span>
@@ -444,19 +481,32 @@
     <main class="nf-content-container">
 
         <!-- ROW 1: PROJECTS -->
-                <!-- Projects Section (Layor Salami Inspired Work Grid) -->
-                <!-- Projects Section (Layor Salami Inspired Horizontal Work Carousel) -->
-        <section id="projects" class="nf-row nf-work-section">
-            <div class="nf-row-header">
-                <h2 class="nf-row-title">
-                    <span>Selected Work</span>
-                    <span class="nf-row-title-pill">▸</span>
-                </h2>
-                <div class="work-header-subtitle">PRODUCTION SYSTEMS &bull; ARCHITECTURE &bull; CASE STUDIES</div>
-            </div>
+        <section id="projects" class="nf-row nf-work-section nf-accordion-section nf-reveal" data-accordion-id="projects">
+            <button type="button" class="nf-row-header nf-section-trigger" aria-expanded="false" aria-controls="section-body-projects" data-hover-image="/images/nulldirection-ui.webp" data-hover-kicker="01 / SELECTED WORK" data-hover-title="6 Software & AI Systems" data-hover-badge="CLICK TO OPEN">
+                <div class="nf-section-trigger-top">
+                    <span class="nf-section-index">01 / Selected Work</span>
+                    <span class="nf-section-state-pill">Hover summary • Open</span>
+                </div>
+                <div class="nf-section-trigger-main">
+                    <h2 class="nf-row-title">
+                        <span>Selected Work</span>
+                        <span class="nf-row-title-pill">▸</span>
+                    </h2>
+                    <span class="nf-section-chevron" aria-hidden="true">+</span>
+                </div>
+                <div class="nf-section-summary">
+                    <div class="nf-section-summary-inner">
+                        <p>6 builds across distributed systems, Edge AI, Oracle PL/SQL &amp; Flutter/Firebase — PeerPrints, HearMeOut Kiosk, MUSTANG AutoSpa, FitCore, AI Future &amp; NullDirection.</p>
+                    </div>
+                </div>
+            </button>
 
-            <!-- Horizontal Work Carousel with Left & Right Buttons -->
-            <div class="nf-carousel-wrapper">
+            <div id="section-body-projects" class="nf-section-collapsible">
+                <div class="nf-section-collapsible-inner">
+                    <div class="work-header-subtitle">PRODUCTION SYSTEMS &bull; ARCHITECTURE &bull; CASE STUDIES</div>
+
+                    <!-- Horizontal Work Carousel with Left & Right Buttons -->
+                    <div class="nf-carousel-wrapper">
                 <button class="nf-slider-arrow nf-slider-prev" aria-label="Scroll Left">‹</button>
                 <div class="nf-carousel-track work-carousel-track">
                     
@@ -464,7 +514,7 @@
                     <div class="work-card-wrapper" data-netflix-project="peerprints">
                         <div class="work-card work-card--link">
                             <div class="work-card-preview">
-                                <img src="images/peerprints-storyboard.svg" alt="PeerPrints Campus P2P" class="work-card-img" />
+                                <img src="/images/peerprints-storyboard.svg" alt="PeerPrints Campus P2P" class="work-card-img" decoding="async" />
                                 <div class="work-card-pill-tag">CAMPUS NETWORK</div>
                             </div>
                             <div class="work-card-body">
@@ -493,7 +543,7 @@
                     <div class="work-card-wrapper" data-netflix-project="hearmeout">
                         <div class="work-card work-card--link">
                             <div class="work-card-preview">
-                                <img src="images/hearmeout-storyboard.svg" alt="HearMeOut AI Kiosk" class="work-card-img" />
+                                <img src="/images/hearmeout-storyboard.svg" alt="HearMeOut AI Kiosk" class="work-card-img" decoding="async" />
                                 <div class="work-card-pill-tag">ACCESSIBLE AI</div>
                             </div>
                             <div class="work-card-body">
@@ -522,7 +572,10 @@
                     <div class="work-card-wrapper" data-netflix-project="mustang">
                         <div class="work-card work-card--link">
                             <div class="work-card-preview">
-                                <img src="images/car-autospa-ui.jpg" alt="MUSTANG Car AutoSpa" class="work-card-img" />
+                                <picture style="display:contents;">
+                                    <source srcset="/images/car-autospa-ui.webp" type="image/webp">
+                                    <img src="/images/car-autospa-ui.jpg" alt="MUSTANG Car AutoSpa" class="work-card-img" decoding="async" />
+                                </picture>
                                 <div class="work-card-pill-tag">ENTERPRISE DB</div>
                             </div>
                             <div class="work-card-body">
@@ -551,7 +604,10 @@
                     <div class="work-card-wrapper" data-netflix-project="gym">
                         <div class="work-card work-card--link">
                             <div class="work-card-preview">
-                                <img src="images/fitcore-gym-ui.jpg" alt="FitCore Gym System" class="work-card-img" />
+                                <picture style="display:contents;">
+                                    <source srcset="/images/fitcore-gym-ui.webp" type="image/webp">
+                                    <img src="/images/fitcore-gym-ui.jpg" alt="FitCore Gym System" class="work-card-img" decoding="async" />
+                                </picture>
                                 <div class="work-card-pill-tag">MANAGEMENT SYSTEM</div>
                             </div>
                             <div class="work-card-body">
@@ -580,7 +636,10 @@
                     <div class="work-card-wrapper" data-netflix-project="ai-artist">
                         <div class="work-card work-card--link">
                             <div class="work-card-preview">
-                                <img src="images/ai-artist-future.jpg" alt="AI: The Artist of the Future" class="work-card-img" />
+                                <picture style="display:contents;">
+                                    <source srcset="/images/ai-artist-future.webp" type="image/webp">
+                                    <img src="/images/ai-artist-future.jpg" alt="AI: The Artist of the Future" class="work-card-img" decoding="async" />
+                                </picture>
                                 <div class="work-card-pill-tag">DIGITAL ARTWORK</div>
                             </div>
                             <div class="work-card-body">
@@ -594,7 +653,7 @@
                                     Complex digital composition exploring the philosophical intersection between biological human creativity and artificial intelligence. Multi-layered lightning blending and spatial depth.
                                 </p>
                                 <div class="work-card-actions">
-                                    <a href="docs/AI_The_Artist_of_the_Future_Artwork.pdf" download="AI_The_Artist_of_the_Future_Artwork.pdf" class="pill-link pill-link--solid" onclick="event.stopPropagation()" title="Download High-Res Artwork (PDF)">
+                                    <a href="/docs/AI_The_Artist_of_the_Future_Artwork.pdf" download="AI_The_Artist_of_the_Future_Artwork.pdf" class="pill-link pill-link--solid" onclick="event.stopPropagation()" title="Download High-Res Artwork (PDF)">
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
                                         <span>Download PDF</span>
                                     </a>
@@ -610,7 +669,10 @@
                     <div class="work-card-wrapper" data-netflix-project="nulldirection">
                         <div class="work-card work-card--link">
                             <div class="work-card-preview">
-                                <img src="images/nulldirection-ui.jpg" alt="NullDirection Mobile &amp; Web Hazard Telemetry" class="work-card-img" />
+                                <picture style="display:contents;">
+                                    <source srcset="/images/nulldirection-ui.webp" type="image/webp">
+                                    <img src="/images/nulldirection-ui.jpg" alt="NullDirection Mobile &amp; Web Hazard Telemetry" class="work-card-img" decoding="async" />
+                                </picture>
                                 <div class="work-card-pill-tag">FLUTTER &amp; FIREBASE</div>
                             </div>
                             <div class="work-card-body">
@@ -645,22 +707,38 @@
                 <div class="nf-carousel-dots" aria-label="Selected Work slide pagination"></div>
                 <div class="nf-carousel-counter">1 / 6</div>
             </div>
+                </div>
+            </div>
         </section>
 
         <!-- ROW 2: SOCIAL MEDIA -->
-        <section id="socials" class="nf-row">
-            <div class="nf-row-header">
-                <h2 class="nf-row-title">
-                    <span>Social Media</span>
-                    <span class="nf-row-title-pill">▸</span>
-                </h2>
-            </div>
-            <div class="nf-carousel-wrapper">
+        <section id="socials" class="nf-row nf-accordion-section nf-reveal" data-accordion-id="socials">
+            <button type="button" class="nf-row-header nf-section-trigger" aria-expanded="false" aria-controls="section-body-socials" data-hover-image="/images/previews/social-github.webp" data-hover-kicker="02 / CHANNELS" data-hover-title="GitHub, LinkedIn, Instagram & Email" data-hover-badge="CLICK TO OPEN">
+                <div class="nf-section-trigger-top">
+                    <span class="nf-section-index">02 / Channels</span>
+                    <span class="nf-section-state-pill">Hover summary • Open</span>
+                </div>
+                <div class="nf-section-trigger-main">
+                    <h2 class="nf-row-title">
+                        <span>Social Media</span>
+                        <span class="nf-row-title-pill">▸</span>
+                    </h2>
+                    <span class="nf-section-chevron" aria-hidden="true">+</span>
+                </div>
+                <div class="nf-section-summary">
+                    <div class="nf-section-summary-inner">
+                        <p>4 direct developer &amp; career profiles — GitHub (@M-MECH4), LinkedIn (@mechaa), Instagram (@m.mecha._) &amp; direct email dispatch.</p>
+                    </div>
+                </div>
+            </button>
+            <div id="section-body-socials" class="nf-section-collapsible">
+                <div class="nf-section-collapsible-inner">
+                    <div class="nf-carousel-wrapper">
                 <button class="nf-slider-arrow nf-slider-prev" aria-label="Scroll Left">‹</button>
                 <div class="nf-carousel-track">
 
                     <!-- GitHub -->
-                    <a th:href="${ownerGithub}" target="_blank" rel="noopener noreferrer" class="nf-standard-card social-github">
+                    <a href="https://github.com/M-MECH4" target="_blank" rel="noopener noreferrer" class="nf-standard-card social-github" data-hover-image="/images/previews/social-github.webp" data-hover-kicker="GITHUB PROFILE" data-hover-title="@M-MECH4 • Repositories & Code" data-hover-badge="OPEN ↗">
                         <div class="nf-social-card">
                             <div class="nf-social-header">
                                 <div class="nf-social-icon">
@@ -677,7 +755,7 @@
                     </a>
 
                     <!-- LinkedIn -->
-                    <a th:href="${ownerLinkedin}" target="_blank" rel="noopener noreferrer" class="nf-standard-card social-linkedin">
+                    <a href="https://linkedin.com/in/mechaa" target="_blank" rel="noopener noreferrer" class="nf-standard-card social-linkedin" data-hover-image="/images/previews/social-linkedin.webp" data-hover-kicker="LINKEDIN CAREER" data-hover-title="@mechaa • Credentials & Resume" data-hover-badge="OPEN ↗">
                         <div class="nf-social-card">
                             <div class="nf-social-header">
                                 <div class="nf-social-icon">
@@ -694,7 +772,7 @@
                     </a>
 
                     <!-- Instagram -->
-                    <a th:href="${ownerInstagram}" target="_blank" rel="noopener noreferrer" class="nf-standard-card social-instagram">
+                    <a href="https://instagram.com/m.mecha._" target="_blank" rel="noopener noreferrer" class="nf-standard-card social-instagram" data-hover-image="/images/previews/social-instagram.webp" data-hover-kicker="INSTAGRAM" data-hover-title="@m.mecha._ • Design & Campus Life" data-hover-badge="OPEN ↗">
                         <div class="nf-social-card">
                             <div class="nf-social-header">
                                 <div class="nf-social-icon">
@@ -711,7 +789,7 @@
                     </a>
 
                     <!-- Email -->
-                    <a th:href="'mailto:' + ${ownerEmail}" class="nf-standard-card social-email">
+                    <a href="mailto:amsyarirfan2005@gmail.com" class="nf-standard-card social-email" data-hover-image="/images/previews/social-email.webp" data-hover-kicker="DIRECT EMAIL" data-hover-title="amsyarirfan2005@gmail.com" data-hover-badge="MAIL ✉">
                         <div class="nf-social-card">
                             <div class="nf-social-header">
                                 <div class="nf-social-icon">
@@ -730,51 +808,66 @@
                 </div>
                 <button class="nf-slider-arrow nf-slider-next" aria-label="Scroll Right">›</button>
             </div>
-            <div class="nf-work-controls-meta">
-                <div class="nf-carousel-dots" aria-label="Selected Work slide pagination"></div>
-                <div class="nf-carousel-counter">1 / 6</div>
+                </div>
             </div>
         </section>
 
         <!-- ROW 3: CERTIFICATES -->
-        <section id="certificates" class="nf-row">
-            <div class="nf-row-header">
-                <h2 class="nf-row-title">
-                    <span>Certificates</span>
-                    <span class="nf-row-title-pill">▸</span>
-                </h2>
-            </div>
-            
-            <div class="nf-cert-showcase">
+        <section id="certificates" class="nf-row nf-accordion-section nf-reveal" data-accordion-id="certificates">
+            <button type="button" class="nf-row-header nf-section-trigger" aria-expanded="false" aria-controls="section-body-certificates" data-hover-image="/images/cpre-insignia.webp" data-hover-kicker="03 / CREDENTIALS" data-hover-title="IREB CPRE Foundation #20033" data-hover-badge="CLICK TO OPEN">
+                <div class="nf-section-trigger-top">
+                    <span class="nf-section-index">03 / Credentials</span>
+                    <span class="nf-section-state-pill">Hover summary • Open</span>
+                </div>
+                <div class="nf-section-trigger-main">
+                    <h2 class="nf-row-title">
+                        <span>Certificates</span>
+                        <span class="nf-row-title-pill">▸</span>
+                    </h2>
+                    <span class="nf-section-chevron" aria-hidden="true">+</span>
+                </div>
+                <div class="nf-section-summary">
+                    <div class="nf-section-summary-inner">
+                        <p>Officially registered IREB CPRE Foundation Level credential (#20033) covering UML modeling, requirements elicitation &amp; verification.</p>
+                    </div>
+                </div>
+            </button>
+
+            <div id="section-body-certificates" class="nf-section-collapsible">
+                <div class="nf-section-collapsible-inner">
+                    <div class="nf-cert-showcase" data-detail-type="certificate" data-detail-id="ireb-cpre" data-hover-image="/images/cpre-insignia.webp" data-hover-kicker="IREB GLOBAL REGISTRY" data-hover-title="CPRE Foundation Level #20033" data-hover-badge="DETAILS ↗" tabindex="0">
                 <div class="nf-cert-showcase-insignia">
                     <a href="https://cpre.ireb.org/service/cpre-registry-list/20033" target="_blank" rel="noopener noreferrer" title="View Official IREB Registry Entry #20033">
-                        <img th:src="@{/images/cpre-insignia.jpg}" src="src/main/resources/static/images/cpre-insignia.jpg" alt="CPRE Foundation Level Insignia - Muhamad Amsyar Irfan Bin Mohd Azmi">
+                        <picture style="display:contents;">
+                            <source srcset="/images/cpre-insignia.webp" type="image/webp">
+                            <img src="/images/cpre-insignia.jpg" alt="CPRE Foundation Level Insignia - Muhamad Amsyar Irfan Bin Mohd Azmi" loading="lazy" decoding="async">
+                        </picture>
                     </a>
                 </div>
                 <div class="nf-cert-showcase-content">
                     <div class="nf-cert-header">
-                        <span class="nf-cert-badge" style="background: rgba(229, 9, 20, 0.2); color: #ff4d4d; border: 1px solid rgba(229, 9, 20, 0.4); font-size: 0.75rem;">
+                        <span class="nf-cert-badge">
                             IREB GLOBAL CREDENTIAL • FOUNDATION LEVEL
                         </span>
-                        <span class="nf-cert-verify" style="font-size: 0.85rem;">
+                        <span class="nf-cert-verify">
                             <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                             Officially Registered
                         </span>
                     </div>
 
-                    <h3 class="nf-cert-title" style="font-size: 1.5rem; margin-top: 6px; margin-bottom: 4px;">
+                    <h3 class="nf-cert-title">
                         Certified Professional for Requirements Engineering (CPRE)
                     </h3>
                     
-                    <div class="nf-cert-issuer" style="font-size: 0.95rem; color: #f3f4f6; margin-bottom: 12px;">
+                    <div class="nf-cert-issuer">
                         <strong>International Requirements Engineering Board (IREB)</strong>
                     </div>
 
-                    <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; font-size: 0.85rem; color: var(--nf-gray-300);">
-                        <div><span style="color: var(--nf-gray-400);">Certificate ID:</span> <strong style="color: #fff;">MY-CPREFL-2026-00056</strong></div>
-                        <div><span style="color: var(--nf-gray-400);">Insignia ID:</span> <strong style="color: #fff;">20033</strong></div>
-                        <div><span style="color: var(--nf-gray-400);">Candidate:</span> <strong style="color: #fff;">MUHAMAD AMSYAR IRFAN BIN MOHD AZMI</strong></div>
-                        <div><span style="color: var(--nf-gray-400);">Exam Date:</span> <strong style="color: #fff;">23.09.2026</strong></div>
+                    <div class="nf-cert-meta-grid">
+                        <div><span>Certificate ID:</span> <strong>MY-CPREFL-2026-00056</strong></div>
+                        <div><span>Insignia ID:</span> <strong>20033</strong></div>
+                        <div><span>Candidate:</span> <strong>MUHAMAD AMSYAR IRFAN BIN MOHD AZMI</strong></div>
+                        <div><span>Exam Date:</span> <strong>23.09.2026</strong></div>
                     </div>
 
                     <p class="nf-cert-desc" style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 14px;">
@@ -790,27 +883,46 @@
                         <span class="nf-tag-pill">IREB Standards</span>
                     </div>
 
-                    <div>
+                    <div class="nf-cert-actions-row">
                         <a href="https://cpre.ireb.org/service/cpre-registry-list/20033" target="_blank" rel="noopener noreferrer" class="nf-btn nf-btn-play" style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; padding: 8px 18px;">
                             <span>Verify on Official IREB Registry</span>
                             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                         </a>
+                        <button type="button" class="nf-cert-detail-trigger" data-detail-type="certificate" data-detail-id="ireb-cpre">
+                            <span>View Credential Details</span>
+                            <span>↗</span>
+                        </button>
                     </div>
+                </div>
+            </div>
                 </div>
             </div>
         </section>
 
         <!-- ROW 4: STUDY BACKGROUND (LATEST FIRST) -->
-                <!-- Journey & Study Background Section (Fikri-Ilham Inspired Two-Column Timeline) -->
-        <section id="study" class="nf-row nf-journey-section">
-            <div class="nf-row-header">
-                <h2 class="nf-row-title">
-                    <span>Journey & Background</span>
-                    <span class="nf-row-title-pill">▸</span>
-                </h2>
-            </div>
+        <section id="study" class="nf-row nf-journey-section nf-accordion-section nf-reveal" data-accordion-id="study">
+            <button type="button" class="nf-row-header nf-section-trigger" aria-expanded="false" aria-controls="section-body-study" data-hover-image="/images/previews/uitm-jasin.webp" data-hover-kicker="04 / JOURNEY & BACKGROUND" data-hover-title="UiTM CS266, KMKP & Industry Roles" data-hover-badge="CLICK TO OPEN">
+                <div class="nf-section-trigger-top">
+                    <span class="nf-section-index">04 / Education &amp; Experience</span>
+                    <span class="nf-section-state-pill">Hover summary • Open</span>
+                </div>
+                <div class="nf-section-trigger-main">
+                    <h2 class="nf-row-title">
+                        <span>Journey &amp; Background</span>
+                        <span class="nf-row-title-pill">▸</span>
+                    </h2>
+                    <span class="nf-section-chevron" aria-hidden="true">+</span>
+                </div>
+                <div class="nf-section-summary">
+                    <div class="nf-section-summary-inner">
+                        <p>3 academic milestones (UiTM Jasin CS266, KMKP CGPA 3.50, Maahad Muhammadi) &amp; 2 operations roles (Jentayu Stesen, NTS Printing).</p>
+                    </div>
+                </div>
+            </button>
 
-            <div class="nf-journey-container">
+            <div id="section-body-study" class="nf-section-collapsible">
+                <div class="nf-section-collapsible-inner">
+                    <div class="nf-journey-container">
                 <!-- Left Column: Education -->
                 <div class="nf-journey-col">
                     <h3 class="nf-journey-col-header">
@@ -822,11 +934,17 @@
                     
                     <div class="nf-journey-timeline">
                         <!-- Education Item 1: UiTM Jasin -->
-                        <div class="nf-journey-item">
+                        <div class="nf-journey-item nf-reveal" style="--reveal-delay: 0ms;" tabindex="0" role="button" data-detail-type="journey" data-detail-id="uitm-cs266" data-hover-image="/images/previews/uitm-jasin.webp" data-hover-kicker="EDUCATION • CS266" data-hover-title="UiTM Kampus Jasin, Melaka" data-hover-badge="DETAILS ↗">
                             <div class="nf-journey-dot"></div>
-                            <small class="nf-journey-date">2023 – Present • Degree (Current)</small>
+                            <div class="nf-journey-head-row">
+                                <small class="nf-journey-date">2023 – Present • Degree (Current)</small>
+                                <span class="nf-journey-inspect-hint">Inspect ↗</span>
+                            </div>
                             <b class="nf-journey-title">Universiti Teknologi MARA (UiTM) Kampus Jasin</b>
                             <div class="nf-journey-sub">Bachelor of Information Systems Engineering (Hons.) CS266</div>
+                            <div class="nf-journey-mobile-preview">
+                                <picture><source srcset="/images/previews/uitm-jasin.webp" type="image/webp"><img src="/images/previews/uitm-jasin.jpg" alt="UiTM Kampus Jasin" loading="lazy" decoding="async"></picture>
+                            </div>
                             <p class="nf-journey-desc">
                                 Specializing in Enterprise Systems, Database Architecture, and Software Engineering. Architected the MUSTANG Car AutoSpa Management System (Oracle PL/SQL & Spring Boot).
                             </p>
@@ -837,11 +955,17 @@
                         </div>
 
                         <!-- Education Item 2: KMKP -->
-                        <div class="nf-journey-item">
+                        <div class="nf-journey-item nf-reveal" style="--reveal-delay: 90ms;" tabindex="0" role="button" data-detail-type="journey" data-detail-id="kmkp" data-hover-image="/images/previews/kmkp.webp" data-hover-kicker="MATRICULATION • KPM" data-hover-title="Kolej Matrikulasi Kejuruteraan Pahang" data-hover-badge="DETAILS ↗">
                             <div class="nf-journey-dot"></div>
-                            <small class="nf-journey-date">2022 – 2023 • Pre-U Engineering</small>
+                            <div class="nf-journey-head-row">
+                                <small class="nf-journey-date">2022 – 2023 • Pre-U Engineering</small>
+                                <span class="nf-journey-inspect-hint">Inspect ↗</span>
+                            </div>
                             <b class="nf-journey-title">Kolej Matrikulasi Kejuruteraan Pahang (KMKP)</b>
                             <div class="nf-journey-sub">Program Matrikulasi Kejuruteraan KPM</div>
+                            <div class="nf-journey-mobile-preview">
+                                <picture><source srcset="/images/previews/kmkp.webp" type="image/webp"><img src="/images/previews/kmkp.jpg" alt="Kolej Matrikulasi Kejuruteraan Pahang" loading="lazy" decoding="async"></picture>
+                            </div>
                             <p class="nf-journey-desc">
                                 Rigorous foundation in Advanced Mathematics, Engineering Physics, and Computational Problem Solving. Completed matriculation with high standing to pursue CS266.
                             </p>
@@ -852,11 +976,17 @@
                         </div>
 
                         <!-- Education Item 3: Maahad Muhammadi -->
-                        <div class="nf-journey-item">
+                        <div class="nf-journey-item nf-reveal" style="--reveal-delay: 180ms;" tabindex="0" role="button" data-detail-type="journey" data-detail-id="maahad" data-hover-image="/images/previews/maahad-muhammadi.webp" data-hover-kicker="SECONDARY • YIK" data-hover-title="Maahad Muhammadi Pasir Mas" data-hover-badge="DETAILS ↗">
                             <div class="nf-journey-dot"></div>
-                            <small class="nf-journey-date">2018 – 2022 • Secondary Education</small>
+                            <div class="nf-journey-head-row">
+                                <small class="nf-journey-date">2018 – 2022 • Secondary Education</small>
+                                <span class="nf-journey-inspect-hint">Inspect ↗</span>
+                            </div>
                             <b class="nf-journey-title">Maahad Muhammadi Pasir Mas</b>
                             <div class="nf-journey-sub">Sijil Pelajaran Malaysia (SPM) & SMU</div>
+                            <div class="nf-journey-mobile-preview">
+                                <picture><source srcset="/images/previews/maahad-muhammadi.webp" type="image/webp"><img src="/images/previews/maahad-muhammadi.jpg" alt="Maahad Muhammadi Pasir Mas" loading="lazy" decoding="async"></picture>
+                            </div>
                             <p class="nf-journey-desc">
                                 Strong academic foundation in STEM, leadership, and scholastic excellence with active participation in student societies and technology clubs.
                             </p>
@@ -879,11 +1009,17 @@
                     
                     <div class="nf-journey-timeline">
                         <!-- Experience Item 1: Jentayu Stesen -->
-                        <div class="nf-journey-item">
+                        <div class="nf-journey-item nf-reveal" style="--reveal-delay: 60ms;" tabindex="0" role="button" data-detail-type="journey" data-detail-id="jentayu" data-hover-image="/images/previews/jentayu-stesen.webp" data-hover-kicker="EXPERIENCE • HOSPITALITY" data-hover-title="Jentayu Stesen Restaurant" data-hover-badge="DETAILS ↗">
                             <div class="nf-journey-dot"></div>
-                            <small class="nf-journey-date">Feb 2024 – Mar 2024 • Semester Break</small>
+                            <div class="nf-journey-head-row">
+                                <small class="nf-journey-date">Feb 2024 – Mar 2024 • Semester Break</small>
+                                <span class="nf-journey-inspect-hint">Inspect ↗</span>
+                            </div>
                             <b class="nf-journey-title">Jentayu Stesen Restaurant</b>
                             <div class="nf-journey-sub">Restaurant Operations & Customer Service (Part-Time)</div>
+                            <div class="nf-journey-mobile-preview">
+                                <picture><source srcset="/images/previews/jentayu-stesen.webp" type="image/webp"><img src="/images/previews/jentayu-stesen.jpg" alt="Jentayu Stesen Restaurant" loading="lazy" decoding="async"></picture>
+                            </div>
                             <p class="nf-journey-desc">
                                 Delivered welcoming front-of-house customer service, table order fulfillment, dining area hygiene maintenance, inventory restocking, and team operations during university semester break.
                             </p>
@@ -895,11 +1031,17 @@
                         </div>
 
                         <!-- Experience Item 2: NTS Printing -->
-                        <div class="nf-journey-item">
+                        <div class="nf-journey-item nf-reveal" style="--reveal-delay: 150ms;" tabindex="0" role="button" data-detail-type="journey" data-detail-id="nts-printing" data-hover-image="/images/previews/nts-printing.webp" data-hover-kicker="EXPERIENCE • PRODUCTION" data-hover-title="NTS Printing, Pasir Mas" data-hover-badge="DETAILS ↗">
                             <div class="nf-journey-dot"></div>
-                            <small class="nf-journey-date">Aug 2023 – Sep 2023 • Pre-University</small>
+                            <div class="nf-journey-head-row">
+                                <small class="nf-journey-date">Aug 2023 – Sep 2023 • Pre-University</small>
+                                <span class="nf-journey-inspect-hint">Inspect ↗</span>
+                            </div>
                             <b class="nf-journey-title">NTS Printing</b>
                             <div class="nf-journey-sub">Print Production & Operations Assistant (Part-Time)</div>
+                            <div class="nf-journey-mobile-preview">
+                                <picture><source srcset="/images/previews/nts-printing.webp" type="image/webp"><img src="/images/previews/nts-printing.jpg" alt="NTS Printing" loading="lazy" decoding="async"></picture>
+                            </div>
                             <p class="nf-journey-desc">
                                 Assisted in high-volume digital printing, document formatting, wide-format finishing, client consultations, order review, and daily production maintenance under tight deadlines.
                             </p>
@@ -912,28 +1054,57 @@
                     </div>
                 </div>
             </div>
+                </div>
+            </div>
         </section>
 
         <!-- CONTACT SECTION -->
-        <section id="contact" class="nf-row" style="margin-top: 20px;">
-            <div style="background-color: var(--nf-card-bg); border-radius: var(--netflix-radius); padding: 36px; border: 1px solid var(--nf-border); max-width: 800px; margin: 0 auto;">
-                <span class="nf-card-tag">SEND DISPATCH</span>
-                <h2 class="nf-billboard-title" style="font-size: 2.4rem; margin-top: 8px; margin-bottom: 8px;">GET IN TOUCH</h2>
-                <p style="color: var(--nf-gray-mid); margin-bottom: 24px; font-size: 0.95rem;">
-                    Have an opportunity, collaboration, or software project? Drop a direct dispatch below:
-                </p>
-                <form th:action="@{/contact}" method="POST" style="display: flex; flex-direction: column; gap: 14px;">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-                        <input type="text" name="name" placeholder="Your Name" required style="background: #222; border: 1px solid #333; padding: 12px; color: #fff; border-radius: 4px; font-family: inherit;">
-                        <input type="email" name="email" placeholder="Your Email" required style="background: #222; border: 1px solid #333; padding: 12px; color: #fff; border-radius: 4px; font-family: inherit;">
+        <section id="contact" class="nf-row nf-accordion-section nf-reveal" data-accordion-id="contact" style="margin-top: 20px;">
+            <button type="button" class="nf-row-header nf-section-trigger" aria-expanded="false" aria-controls="section-body-contact" data-hover-image="/images/previews/social-email.webp" data-hover-kicker="05 / DIRECT DISPATCH" data-hover-title="Send Message via Verified Relay" data-hover-badge="CLICK TO OPEN">
+                <div class="nf-section-trigger-top">
+                    <span class="nf-section-index">05 / Direct Dispatch</span>
+                    <span class="nf-section-state-pill">Hover summary • Open</span>
+                </div>
+                <div class="nf-section-trigger-main">
+                    <h2 class="nf-row-title">
+                        <span>Get In Touch</span>
+                        <span class="nf-row-title-pill">▸</span>
+                    </h2>
+                    <span class="nf-section-chevron" aria-hidden="true">+</span>
+                </div>
+                <div class="nf-section-summary">
+                    <div class="nf-section-summary-inner">
+                        <p>Send a direct internship inquiry, software project proposal, or collaboration dispatch via Resend API.</p>
                     </div>
-                    <input type="text" name="subject" placeholder="Subject" required style="background: #222; border: 1px solid #333; padding: 12px; color: #fff; border-radius: 4px; font-family: inherit;">
-                    <textarea name="message" rows="4" placeholder="Your Message" required style="background: #222; border: 1px solid #333; padding: 12px; color: #fff; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
-                    <button type="submit" class="nf-btn" style="background-color: var(--nf-red); color: #fff; align-self: flex-start;">
-                        <span>Transmit Message</span>
-                        <span>✈</span>
-                    </button>
-                </form>
+                </div>
+            </button>
+
+            <div id="section-body-contact" class="nf-section-collapsible">
+                <div class="nf-section-collapsible-inner">
+                    <div class="nf-contact-shell">
+                        <h3 class="nf-billboard-title nf-contact-card-heading">GET IN TOUCH</h3>
+                        <p class="nf-contact-card-subtitle">
+                            Have an opportunity, collaboration, or software project? Drop a direct dispatch below:
+                        </p>
+                        <form id="contact-form" style="display: flex; flex-direction: column; gap: 14px; position: relative;">
+                            <div class="nf-honeypot-field" aria-hidden="true">
+                                <label for="contact-website">Website</label>
+                                <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+                            </div>
+                            <div class="nf-contact-grid">
+                                <input type="text" name="name" placeholder="Your Name" minlength="2" maxlength="100" autocomplete="name" required class="nf-contact-input">
+                                <input type="email" name="email" placeholder="Your Email" maxlength="150" autocomplete="email" required class="nf-contact-input">
+                            </div>
+                            <input type="text" name="subject" placeholder="Subject" minlength="2" maxlength="150" required class="nf-contact-input">
+                            <textarea name="message" rows="4" placeholder="Your Message" minlength="5" maxlength="3000" required class="nf-contact-input" style="resize: vertical;"></textarea>
+                            <div id="contact-status" class="nf-contact-status" role="status" aria-live="polite"></div>
+                            <button type="submit" id="contact-submit-btn" class="nf-btn nf-contact-submit">
+                                <span class="nf-contact-submit-label">Transmit Message</span>
+                                <span>✈</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -946,7 +1117,9 @@
         <div class="nf-modal-dialog" role="dialog" aria-modal="true">
             <button class="nf-modal-close-btn" aria-label="Close details">✕</button>
             <div class="nf-modal-banner">
+                <img id="nf-modal-banner-img" class="nf-modal-banner-img" src="" alt="" decoding="async">
                 <div class="nf-modal-header-content">
+                    <span class="nf-modal-eyebrow">PROJECT</span>
                     <h3 class="nf-modal-title">Project Title</h3>
                     <div class="nf-modal-actions">
                         <a href="#" class="nf-btn nf-btn-play nf-modal-play-btn" target="_blank" rel="noopener noreferrer">
@@ -969,7 +1142,7 @@
                     </div>
                     <p class="nf-modal-desc">Project comprehensive breakdown and background description.</p>
                     <div>
-                        <h4 style="font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 8px;">Key System Features:</h4>
+                        <h4 class="nf-modal-list-heading">Key System Features:</h4>
                         <ul class="nf-episode-bullets nf-modal-features-list">
                             <!-- Injected dynamically -->
                         </ul>
@@ -985,7 +1158,7 @@
                         <strong th:text="${ownerInstitution}">UiTM</strong>
                     </div>
                     <div class="nf-sidebar-item">
-                        <span>Technologies & Stack: </span>
+                        <span data-modal-label="stack">Technologies & Stack: </span>
                         <div class="nf-modal-tech-stack">
                             <!-- Injected dynamically -->
                         </div>

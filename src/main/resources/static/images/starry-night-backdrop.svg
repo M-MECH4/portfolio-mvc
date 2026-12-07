@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" fill="none" role="img" aria-label="Full-bleed Van Gogh Starry Night painted sky backdrop">
+  <defs>
+    <!-- Soft morning gallery parchment sky melting across full width before Selected Work -->
+    <linearGradient id="vgFullSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DCE8F6"/>
+      <stop offset="38%" stop-color="#CBDEF2"/>
+      <stop offset="72%" stop-color="#B9D3EE"/>
+      <stop offset="100%" stop-color="#EDE7D5"/>
+    </linearGradient>
+
+    <radialGradient id="vgLeftReadabilityVeil" cx="24%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#F6F2E7" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#F3EFE2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F3EFE2" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="vgRightMoonAura" cx="84%" cy="28%" r="30%">
+      <stop offset="0%" stop-color="#FCE085" stop-opacity="0.56"/>
+      <stop offset="48%" stop-color="#F4C44E" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F4C44E" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="vgStarAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF6C9" stop-opacity="1"/>
+      <stop offset="36%" stop-color="#F4C44E" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#E3A322" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="vgBrushCobalt" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E4D8C" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#3B74B8" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#7EB1DC" stop-opacity="0.48"/>
+    </linearGradient>
+
+    <linearGradient id="vgAlpilles" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5B88BA" stop-opacity="0.48"/>
+      <stop offset="45%" stop-color="#2D5B99" stop-opacity="0.64"/>
+      <stop offset="80%" stop-color="#1E467D" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#3C6CA6" stop-opacity="0.5"/>
+    </linearGradient>
+
+    <linearGradient id="vgCypressTall" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#14223B"/>
+      <stop offset="55%" stop-color="#1A304C"/>
+      <stop offset="100%" stop-color="#1F3B52" stop-opacity="0.92"/>
+    </linearGradient>
+
+    <linearGradient id="vgBottomDissolve" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F3EFE2" stop-opacity="0"/>
+      <stop offset="68%" stop-color="#F3EFE2" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#F3EFE2" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full Sky Canvas -->
+  <rect width="1440" height="860" fill="url(#vgFullSky)"/>
+  <rect width="1440" height="860" fill="url(#vgRightMoonAura)"/>
+
+  <!-- Sweeping Full-Width Starry Night Atmospheric Brush Ribbons -->
+  <g stroke-linecap="round" fill="none">
+    <!-- Upper-Left Horizon Sweeps -->
+    <path d="M-40 170 C180 110, 390 215, 610 155 C780 108, 910 210, 1085 162"
+          stroke="url(#vgBrushCobalt)" stroke-width="11" stroke-dasharray="34 14 18 10" opacity="0.42"/>
+    <path d="M20 205 C220 140, 410 245, 645 182 C815 135, 955 235, 1135 190"
+          stroke="#FFFFFF" stroke-width="4" stroke-dasharray="22 14" opacity="0.55"/>
+
+    <!-- Great Central Sky Spiral Eddy -->
+    <path d="M510 300 C590 190, 745 178, 822 262 C875 320, 818 400, 748 378 C695 362, 688 302, 736 276 C772 256, 804 282, 790 314"
+          stroke="#255A9E" stroke-width="12" stroke-dasharray="34 12 20 10" opacity="0.56"/>
+    <path d="M480 326 C575 168, 768 158, 855 256 C918 326, 842 426, 742 398 C672 378, 666 294, 732 258"
+          stroke="#6CA3D6" stroke-width="6.5" stroke-dasharray="24 11 12 9" opacity="0.55"/>
+    <path d="M540 278 C616 212, 725 215, 788 272"
+          stroke="#EEF5FC" stroke-width="4" stroke-dasharray="16 14" opacity="0.72"/>
+
+    <!-- Secondary Curl Eddy bridging toward Right Moon -->
+    <path d="M842 232 C916 178, 1015 198, 1062 268 C1088 306, 1046 350, 1002 330 C970 315, 974 274, 1006 266"
+          stroke="#2E65AA" stroke-width="10" stroke-dasharray="26 11 16 9" opacity="0.5"/>
+    <path d="M862 212 C942 162, 1044 186, 1094 268"
+          stroke="#9AC6EB" stroke-width="5" stroke-dasharray="18 12" opacity="0.6"/>
+
+    <!-- Lower-Left-to-Right Sweeping Sky Current -->
+    <path d="M60 495 C260 442, 460 518, 675 462 C865 412, 1045 488, 1340 422"
+          stroke="#3E77BA" stroke-width="8" stroke-dasharray="26 12 14 10" opacity="0.34"/>
+    <path d="M90 525 C295 472, 490 542, 710 490 C905 445, 1085 512, 1385 455"
+          stroke="#F7E4A6" stroke-width="4.5" stroke-dasharray="16 14" opacity="0.5"/>
+  </g>
+
+  <!-- Scattered Van Gogh Morning Stars Across Whole Canvas -->
+  <g>
+    <g transform="translate(220, 135)">
+      <circle cx="0" cy="0" r="28" fill="url(#vgStarAura)"/>
+      <circle cx="0" cy="0" r="18" stroke="#F4C44E" stroke-width="2.5" stroke-dasharray="7 6" opacity="0.72"/>
+      <circle cx="0" cy="0" r="6" fill="#FFF8D6"/>
+    </g>
+    <g transform="translate(495, 118)">
+      <circle cx="0" cy="0" r="32" fill="url(#vgStarAura)"/>
+      <circle cx="0" cy="0" r="21" stroke="#EAB32E" stroke-width="2.8" stroke-dasharray="8 6" opacity="0.78"/>
+      <circle cx="0" cy="0" r="7.5" fill="#FFF9DC"/>
+    </g>
+    <g transform="translate(665, 428)">
+      <circle cx="0" cy="0" r="40" fill="url(#vgStarAura)"/>
+      <circle cx="0" cy="0" r="27" stroke="#F4C44E" stroke-width="3.6" stroke-dasharray="10 7" opacity="0.82"/>
+      <circle cx="0" cy="0" r="10.5" fill="#FFF7CC" stroke="#E09B1A" stroke-width="2"/>
+    </g>
+    <g transform="translate(888, 146)">
+      <circle cx="0" cy="0" r="28" fill="url(#vgStarAura)"/>
+      <circle cx="0" cy="0" r="18" stroke="#F4C44E" stroke-width="2.6" stroke-dasharray="7 6" opacity="0.75"/>
+      <circle cx="0" cy="0" r="7" fill="#FFF8D6"/>
+    </g>
+    <g transform="translate(1038, 368)">
+      <circle cx="0" cy="0" r="24" fill="url(#vgStarAura)"/>
+      <circle cx="0" cy="0" r="15" stroke="#F2BC3D" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.72"/>
+      <circle cx="0" cy="0" r="5.5" fill="#FFF8D6"/>
+    </g>
+    <circle cx="365" cy="240" r="5" fill="#F4C44E" opacity="0.78"/>
+    <circle cx="768" cy="128" r="5.5" fill="#FFE898" opacity="0.85"/>
+    <circle cx="1142" cy="112" r="4.5" fill="#F4C44E" opacity="0.82"/>
+  </g>
+
+  <!-- Alpilles Hills & Saint-Rémy Steeple Horizon Across Bottom Width -->
+  <path d="M0 710 Q220 658 430 692 T850 660 T1240 676 T1440 662 L1440 860 L0 860 Z"
+        fill="url(#vgAlpilles)"/>
+  <path d="M180 688 Q380 660 610 686 T1050 656 T1380 672"
+        stroke="#1E4D8C" stroke-width="4.5" stroke-dasharray="20 10" opacity="0.32"/>
+
+  <!-- Skyline Horizon Silhouettes -->
+  <g opacity="0.62">
+    <rect x="920" y="672" width="22" height="22" rx="2" fill="#1D3D6E"/>
+    <rect x="926" y="678" width="4" height="5" fill="#F5C954"/>
+    <rect x="933" y="678" width="4" height="5" fill="#FFE68D"/>
+    <rect x="954" y="656" width="18" height="36" rx="2" fill="#18335E"/>
+    <rect x="960" y="663" width="4" height="5" fill="#F5C954"/>
+    <rect x="980" y="644" width="20" height="48" rx="2" fill="#1A3764"/>
+    <rect x="986" y="652" width="5" height="6" fill="#FFE68D"/>
+    <rect x="1012" y="668" width="26" height="24" rx="2" fill="#1D3D6E"/>
+    <rect x="1020" y="674" width="5" height="6" fill="#F5C954"/>
+    <rect x="1052" y="674" width="20" height="18" rx="2" fill="#23487E"/>
+    <rect x="1058" y="679" width="4" height="5" fill="#FFE68D"/>
+  </g>
+
+  <!-- Right-Foreground Burj Khalifa Inspired Stepped Spire in Painterly Van Gogh Cobalt -->
+  <g transform="translate(830, 155)" opacity="0.92">
+    <!-- Stepped spiraling setbacks rising symmetrically into slender needle -->
+    <path d="M22 575
+             L26 495 L34 495
+             L36 440 L42 440
+             L44 385 L49 385
+             L51 330 L55 330
+             L57 278 L60 278
+             L62 226 L64 226
+             L65 176 L67 176
+             L68 122 L69 24 L71 24 L72 122
+             L73 176 L75 176
+             L76 226 L78 226
+             L80 278 L83 278
+             L85 330 L89 330
+             L91 385 L96 385
+             L98 440 L104 440
+             L106 495 L114 495
+             L118 575 Z"
+          fill="url(#vgCypressTall)"/>
+    <!-- Painterly Cobalt & Gold Starry Reflections along vertical glass fins -->
+    <path d="M70 42 L70 560" stroke="#7EB2DF" stroke-width="2.2" stroke-dasharray="18 8" stroke-linecap="round" opacity="0.62"/>
+    <path d="M58 290 L55 560" stroke="#4D85C2" stroke-width="2.6" stroke-dasharray="16 9" stroke-linecap="round" opacity="0.58"/>
+    <path d="M82 290 L85 560" stroke="#F4C44E" stroke-width="2.2" stroke-dasharray="14 11" stroke-linecap="round" opacity="0.52"/>
+    <path d="M44 405 L40 560" stroke="#2D609E" stroke-width="2.5" stroke-dasharray="14 8" stroke-linecap="round" opacity="0.65"/>
+    <path d="M96 405 L100 560" stroke="#0F1D35" stroke-width="2.5" stroke-dasharray="14 8" stroke-linecap="round" opacity="0.72"/>
+  </g>
+
+  <!-- Soft Left Readability Wash (keeps Hero copy razor-sharp) & Bottom Canvas Fade -->
+  <rect width="1440" height="860" fill="url(#vgLeftReadabilityVeil)"/>
+  <rect y="540" width="1440" height="320" fill="url(#vgBottomDissolve)"/>
+</svg>

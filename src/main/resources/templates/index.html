@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${ownerName} + ' | ' + ${brandName}">Amsyar Irfan | MECHAA</title>
+    <title th:text="${ownerName} + ' | ' + ${brandName}">Amsyar Irfan | MECHAA — System &amp; Full-Stack Developer</title>
+    <meta name="description" content="Personal portfolio of Muhamad Amsyar Irfan (MECHAA), Software Engineering student (CS266) at UiTM and IREB CPRE certified developer showcasing Java, Python AI, Flutter, Firebase, and database systems.">
     <meta name="theme-color" content="#060606">
 
     <!-- Favicons -->
@@ -178,10 +179,29 @@
     <script>
     (function(){
         var loader = document.getElementById('mechaa-loader');
-        setTimeout(function(){
+        if (!loader) return;
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var alreadySeen = false;
+        try { alreadySeen = sessionStorage.getItem('mechaa_intro_seen') === '1'; } catch (e) {}
+
+        if (alreadySeen || reducedMotion) {
+            loader.remove();
+            return;
+        }
+
+        function dismissLoader() {
+            if (!loader || loader.dataset.dismissed === '1') return;
+            loader.dataset.dismissed = '1';
+            try { sessionStorage.setItem('mechaa_intro_seen', '1'); } catch (e) {}
             loader.classList.add('loader-hidden');
-            setTimeout(function(){ loader.remove(); }, 800);
-        }, 3500);
+            setTimeout(function(){ if (loader && loader.parentNode) loader.remove(); }, 750);
+        }
+
+        var timer = setTimeout(dismissLoader, 2100);
+        loader.addEventListener('click', function(){
+            clearTimeout(timer);
+            dismissLoader();
+        });
     })();
     </script>
 
@@ -366,7 +386,7 @@
                     <span>Listening to</span>
                 </div>
                 <div class="nf-hero-music-card" id="hero-music-card">
-                    <audio id="audio-player" preload="metadata" th:src="@{/audio/chase-atlantic-intro.m4a}" src="src/main/resources/static/audio/chase-atlantic-intro.m4a">
+                    <audio id="audio-player" preload="none" th:src="@{/audio/chase-atlantic-intro.m4a}" src="src/main/resources/static/audio/chase-atlantic-intro.m4a">
                         <source th:src="@{/audio/chase-atlantic-intro.m4a}" src="src/main/resources/static/audio/chase-atlantic-intro.m4a" type="audio/mp4">
                         <source th:src="@{/audio/chase-atlantic-intro.webm}" src="src/main/resources/static/audio/chase-atlantic-intro.webm" type="audio/webm">
                     </audio>
@@ -389,16 +409,12 @@
                         <button type="button" class="nf-music-ctrl-btn" id="music-btn-vol" title="Mute / Unmute" aria-label="Volume">
                             <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
                         </button>
-                        <button type="button" class="nf-music-ctrl-btn" id="music-btn-prev" title="Previous / Replay Track" aria-label="Previous">
-                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-                        </button>
+                        <button type="button" class="nf-music-ctrl-btn nf-music-seek-btn" id="music-btn-prev" title="Rewind 10 seconds" aria-label="Rewind 10 seconds">-10s</button>
                         <button type="button" class="nf-music-ctrl-btn nf-music-ctrl-play" id="music-btn-play" title="Play Intro by Chase Atlantic" aria-label="Play">
                             <svg id="music-play-svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                             <svg id="music-pause-svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
                         </button>
-                        <button type="button" class="nf-music-ctrl-btn" id="music-btn-next" title="Next Track" aria-label="Next">
-                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-                        </button>
+                        <button type="button" class="nf-music-ctrl-btn nf-music-seek-btn" id="music-btn-next" title="Forward 10 seconds" aria-label="Forward 10 seconds">+10s</button>
                         <button type="button" class="nf-music-ctrl-btn nf-music-ctrl-heart" id="music-btn-heart" title="Favorite Track" aria-label="Like">
                             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
                         </button>
@@ -406,16 +422,20 @@
 
                     <div class="nf-music-progress-wrap">
                         <div class="nf-music-progress-bar" id="music-progress-bar" title="Seek Audio">
-                            <div class="nf-music-progress-fill" id="music-progress-fill" style="width: 22%;"></div>
+                            <div class="nf-music-progress-fill" id="music-progress-fill" style="width: 0%;"></div>
                         </div>
                         <div class="nf-music-timestamps">
-                            <span id="music-curr-time">0:27</span>
+                            <span id="music-curr-time">0:00</span>
                             <span id="music-total-time">2:03</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+        <a href="#projects" class="nf-hero-scroll-cue">
+            <span>Explore Selected Work</span>
+            <span class="nf-hero-scroll-arrow" aria-hidden="true">↓</span>
+        </a>
     </header>
 
     <!-- ====================================================================
@@ -621,6 +641,10 @@
                 </div>
                 <button class="nf-slider-arrow nf-slider-next" aria-label="Scroll Right">›</button>
             </div>
+            <div class="nf-work-controls-meta">
+                <div class="nf-carousel-dots" aria-label="Selected Work slide pagination"></div>
+                <div class="nf-carousel-counter">1 / 6</div>
+            </div>
         </section>
 
         <!-- ROW 2: SOCIAL MEDIA -->
@@ -705,6 +729,10 @@
 
                 </div>
                 <button class="nf-slider-arrow nf-slider-next" aria-label="Scroll Right">›</button>
+            </div>
+            <div class="nf-work-controls-meta">
+                <div class="nf-carousel-dots" aria-label="Selected Work slide pagination"></div>
+                <div class="nf-carousel-counter">1 / 6</div>
             </div>
         </section>
 
@@ -971,14 +999,20 @@
          5. FOOTER
          ==================================================================== -->
     <footer class="nf-footer">
-        <ul class="nf-footer-links">
-            <li><a th:href="${ownerGithub}" target="_blank">GitHub</a></li>
-            <li><a th:href="${ownerLinkedin}" target="_blank">LinkedIn</a></li>
-            <li><a th:href="${ownerInstagram}" target="_blank">Instagram</a></li>
-            <li><a th:href="'mailto:' + ${ownerEmail}">Email</a></li>
-        </ul>
+        <div class="nf-footer-top-row">
+            <ul class="nf-footer-links">
+                <li><a th:href="${ownerGithub}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a th:href="${ownerLinkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a th:href="${ownerInstagram}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <li><a th:href="'mailto:' + ${ownerEmail}">Email</a></li>
+            </ul>
+            <a href="#hero" class="nf-back-to-top" aria-label="Scroll back to top">
+                <span>↑</span>
+                <span>Back to Top</span>
+            </a>
+        </div>
         <p class="nf-footer-copy">
-            © 2026 <span th:text="${ownerName}">Amsyar Irfan</span> (MECHAA / M-MECH4). Built with Spring Boot 3 & Netflix Design System. All rights reserved.
+            © 2026 <span th:text="${ownerName}">Amsyar Irfan</span> (MECHAA / M-MECH4). All rights reserved.
         </p>
     </footer>
 
@@ -987,7 +1021,7 @@
 
     <!-- Netflix Mobile Bottom Navigation Bar -->
     <nav class="nf-mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
-        <a href="#hero-billboard" class="nf-mobile-nav-item active" data-nav="home">
+        <a href="#hero" class="nf-mobile-nav-item active" data-nav="home">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
             <span>Home</span>
         </a>

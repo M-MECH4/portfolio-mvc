@@ -12,7 +12,7 @@ function initAllNetflixApp() {
     initStarfieldAndComets();
     initPlanetParallax();
     initMobileNav();
-    initAmbientCursorGlow();
+    initDesktopNavSpy();
     initLayorCursor();
     initContactForm();
     initTechMarquee();
@@ -53,15 +53,66 @@ function initCarousels() {
 
         if (!track || !prevBtn || !nextBtn) return;
 
-        const scrollAmount = 600;
+        const cards = Array.from(track.children);
+        const section = carousel.closest('section');
+        const dotsWrap = section ? section.querySelector('.nf-carousel-dots') : null;
+        const counterEl = section ? section.querySelector('.nf-carousel-counter') : null;
+        let dots = [];
+
+        function getStepSize() {
+            const firstCard = cards[0];
+            if (!firstCard) return 420;
+            const style = window.getComputedStyle(track);
+            const gap = parseFloat(style.columnGap || style.gap) || 24;
+            return Math.round(firstCard.getBoundingClientRect().width + gap);
+        }
+
+        function updateControls() {
+            const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+            prevBtn.disabled = track.scrollLeft <= 8;
+            nextBtn.disabled = track.scrollLeft >= maxScroll - 8;
+
+            if (cards.length > 0 && (dots.length || counterEl)) {
+                const step = getStepSize();
+                const activeIdx = Math.min(
+                    cards.length - 1,
+                    Math.max(0, Math.round(track.scrollLeft / Math.max(1, step)))
+                );
+                if (counterEl) {
+                    counterEl.textContent = `${activeIdx + 1} / ${cards.length}`;
+                }
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx === activeIdx);
+                });
+            }
+        }
+
+        if (dotsWrap && cards.length > 1) {
+            dotsWrap.innerHTML = '';
+            dots = cards.map((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'nf-carousel-dot' + (idx === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', `Go to item ${idx + 1}`);
+                dot.addEventListener('click', () => {
+                    track.scrollTo({ left: idx * getStepSize(), behavior: 'smooth' });
+                });
+                dotsWrap.appendChild(dot);
+                return dot;
+            });
+        }
 
         prevBtn.addEventListener('click', () => {
-            track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            track.scrollBy({ left: -getStepSize(), behavior: 'smooth' });
         });
 
         nextBtn.addEventListener('click', () => {
-            track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            track.scrollBy({ left: getStepSize(), behavior: 'smooth' });
         });
+
+        track.addEventListener('scroll', updateControls, { passive: true });
+        window.addEventListener('resize', updateControls, { passive: true });
+        updateControls();
     });
 }
 
@@ -119,7 +170,7 @@ const projectData = {
         rating: "UiTM CSC584",
         duration: "7 Tables • PL/SQL Triggers",
         category: "Enterprise Java & Relational Database Architecture",
-        imageUrl: imgPrefix + "car-autospa-ui.jpg",
+        imageUrl: imgPrefix + "car-autospa-ui.webp",
         description: "UiTM CSC584 Enterprise Programming Project: Comprehensive Car AutoSpa & Detailing workshop booking management architecture with a 7-entity relational schema (STAFF hierarchy, CUSTOMER, VEHICLE, and PACKAGE specialization for ROUTINE and FESTIVE discounts). Implemented Oracle PL/SQL triggers for automated human-friendly ID generation ('C001', 'S001', 'P001', 'B001'), composite-key transaction integrity, multi-RDBMS compatibility (Oracle, MySQL, PostgreSQL), and a companion Heroku OTP verification microservice.",
         features: [
             "7-Table normalized schema: STAFF (hierarchical owner-staff relation), CUSTOMER, VEHICLE, PACKAGE, ROUTINE, FESTIVE, BOOKING.",
@@ -140,28 +191,7 @@ const projectData = {
         rating: "UiTM Melaka Kampus Jasin",
         duration: "Full MVC Web App • JSP & Servlets",
         category: "Enterprise Java MVC & Gym Operations Management",
-        imageUrl: imgPrefix + "fitcore-gym-ui.jpg",
-        description: "UiTM Melaka Kampus Jasin CSC584 Enterprise Programming Project: A comprehensive Gym Management Web System built with Java MVC architecture. Engineered for complete gym operational workflows: member onboarding (120+ active members), equipment inventory management (32+ equipment records), membership payment processing, dynamic promotional discount codes (15% member specials), and staff administrative reporting.",
-        features: [
-            "Full MVC architecture separating Java Servlets, Data Access Objects (DAO), Beans, and dynamic JSP frontends.",
-            "Member management module handling registration, profile management, active subscriptions, and renewals.",
-            "Equipment tracking & maintenance log tracking availability, condition, and service scheduling.",
-            "Promotions and payment checkout with automatic discount computation and transaction reporting.",
-            "Hosted on GitHub at https://github.com/2024679988-sys/CSC584."
-        ],
-        technologies: ["Java Servlet", "JSP", "DAO Pattern", "MVC Architecture", "PostgreSQL / MySQL", "Apache Tomcat"],
-        githubUrl: "https://github.com/2024679988-sys/CSC584",
-        liveUrl: null,
-        bgGradient: "linear-gradient(135deg, #0b1a30, #081220, #141414)"
-    },
-    "flutter": {
-        title: "FitCore - CSC584 Gym Management System",
-        badge: "CSC584 ENTERPRISE PROJECT",
-        year: "2024",
-        rating: "UiTM Melaka Kampus Jasin",
-        duration: "Full MVC Web App • JSP & Servlets",
-        category: "Enterprise Java MVC & Gym Operations Management",
-        imageUrl: imgPrefix + "fitcore-gym-ui.jpg",
+        imageUrl: imgPrefix + "fitcore-gym-ui.webp",
         description: "UiTM Melaka Kampus Jasin CSC584 Enterprise Programming Project: A comprehensive Gym Management Web System built with Java MVC architecture. Engineered for complete gym operational workflows: member onboarding (120+ active members), equipment inventory management (32+ equipment records), membership payment processing, dynamic promotional discount codes (15% member specials), and staff administrative reporting.",
         features: [
             "Full MVC architecture separating Java Servlets, Data Access Objects (DAO), Beans, and dynamic JSP frontends.",
@@ -182,7 +212,7 @@ const projectData = {
         rating: "Creative Direction",
         duration: "Digital Concept Artwork (PSD)",
         category: "Creative AI, Digital Compositing & Visual Design",
-        imageUrl: imgPrefix + "ai-artist-future.jpg",
+        imageUrl: imgPrefix + "ai-artist-future.webp",
         description: "A digital visual artwork and concept design project exploring the evolving role of Artificial Intelligence in contemporary creative expression. Authored and designed by Muhamad Amsyar Irfan bin Mohd Azmi in Adobe Photoshop (2700x3600 Ultra HD), exploring visual compositing, prompt architecture, color grading, neural aesthetics, and the relationship between autonomous generative algorithms and human intent.",
         features: [
             "2700x3600 Ultra HD master Photoshop (PSD) compositing with specialized layer styling and atmospheric lighting.",
@@ -204,7 +234,7 @@ const projectData = {
         rating: "UiTM ICT602 • CS266",
         duration: "Android + Web Ops",
         category: "Flutter Mobile Architecture & Cloud Firestore",
-        imageUrl: imgPrefix + "nulldirection-ui.jpg",
+        imageUrl: imgPrefix + "nulldirection-ui.webp",
         description: "ICT602 Mobile Technology Group Project (Group NULL): Crowdsourced road hazard reporting Android application paired with a Firebase Web Operations Console. Built with Flutter, Firebase Authentication, Cloud Firestore, and OpenStreetMap (flutter_map) for real-time GPS telemetry, reverse-geocoded location tracking, and live safety advisories.",
         features: [
             "Flutter & OpenStreetMap (flutter_map) interactive hazard map with category filters, reporter metadata, and marker deletion.",
@@ -336,13 +366,38 @@ function initNetflixModal() {
         }
 
         modalBackdrop.classList.add('active');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        window.__nfModalLastFocus = document.activeElement;
+        if (closeBtn) closeBtn.focus();
     }
 
     function closeModal() {
         modalBackdrop.classList.remove('active');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        if (window.__nfModalLastFocus && typeof window.__nfModalLastFocus.focus === 'function') {
+            window.__nfModalLastFocus.focus();
+            window.__nfModalLastFocus = null;
+        }
     }
+
+    modalBackdrop.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab' || !modalBackdrop.classList.contains('active')) return;
+        const focusable = Array.from(
+            modalBackdrop.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    });
 
     // Expose close to window for external calls
     window.closeNetflixModal = closeModal;
@@ -383,204 +438,79 @@ function initHeroMusicPlayer() {
 
     if (!playBtn || !titleEl) return;
 
-    // Chase Atlantic Playlist
-    const playlist = [
-        { title: "Intro", artist: "Chase Atlantic", album: "PHASES", duration: 123 }, // 2:03
-        { title: "Swim", artist: "Chase Atlantic", album: "Chase Atlantic", duration: 228 }, // 3:48
-        { title: "Friends", artist: "Chase Atlantic", album: "Nostalgia", duration: 223 }, // 3:43
-        { title: "Slow Down", artist: "Chase Atlantic", album: "Part Three", duration: 202 }  // 3:22
-    ];
-
-    let currentTrackIdx = 0;
+    const DEFAULT_DURATION = 123; // 2:03 ("Intro" by Chase Atlantic)
     let isPlaying = false;
-    let currentTime = 27; // initial progress
-    let timerInterval = null;
     let isMuted = false;
 
-    // Web Audio ambient synthesis for Chase Atlantic aesthetic
-    let audioCtx = null;
-    let synthInterval = null;
-
-    function startChaseAtlanticSynth() {
-        try {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-
-            const notes = [
-                [146.83, 220.00, 261.63], // Dm
-                [116.54, 174.61, 233.08], // Bb
-                [130.81, 174.61, 261.63], // F
-                [130.81, 164.81, 196.00]  // C
-            ];
-            let chordIdx = 0;
-
-            function playChord() {
-                if (!isPlaying || !audioCtx || isMuted) return;
-                const now = audioCtx.currentTime;
-                const chord = notes[chordIdx % notes.length];
-                chordIdx++;
-
-                chord.forEach((freq, i) => {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    const filter = audioCtx.createBiquadFilter();
-
-                    osc.type = i === 0 ? 'triangle' : 'sine';
-                    osc.frequency.setValueAtTime(freq, now);
-
-                    filter.type = 'lowpass';
-                    filter.frequency.setValueAtTime(750, now);
-
-                    gain.gain.setValueAtTime(0, now);
-                    gain.gain.linearRampToValueAtTime(0.04, now + 0.35);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 2.7);
-
-                    osc.connect(filter);
-                    filter.connect(gain);
-                    gain.connect(audioCtx.destination);
-
-                    osc.start(now);
-                    osc.stop(now + 2.8);
-                });
-            }
-
-            playChord();
-            synthInterval = setInterval(playChord, 2800);
-        } catch (e) {
-            // AudioContext silent fallback
-        }
-    }
-
-    function stopChaseAtlanticSynth() {
-        if (synthInterval) {
-            clearInterval(synthInterval);
-            synthInterval = null;
-        }
+    function getDuration() {
+        return audioElement && audioElement.duration && !isNaN(audioElement.duration)
+            ? audioElement.duration
+            : DEFAULT_DURATION;
     }
 
     function formatTime(seconds) {
-        const m = Math.floor(seconds / 60);
-        const s = Math.floor(seconds % 60);
+        const sTotal = Math.max(0, Math.floor(seconds));
+        const m = Math.floor(sTotal / 60);
+        const s = sTotal % 60;
         return `${m}:${s.toString().padStart(2, '0')}`;
     }
 
-    function updateTrackDisplay() {
-        const track = playlist[currentTrackIdx];
-        titleEl.textContent = track.title;
-        artistEl.textContent = track.artist;
-        totalTimeEl.textContent = formatTime(track.duration);
-        updateProgress();
-    }
-
-    function updateProgress() {
-        const track = playlist[currentTrackIdx];
-        if (currentTime > track.duration) {
-            currentTime = 0;
-            nextTrack();
-            return;
+    function renderProgress() {
+        const dur = getDuration();
+        const curr = audioElement ? audioElement.currentTime : 0;
+        if (currTimeEl) currTimeEl.textContent = formatTime(curr);
+        if (totalTimeEl) totalTimeEl.textContent = formatTime(dur);
+        if (progressFill) {
+            const percent = dur > 0 ? Math.min(100, Math.max(0, (curr / dur) * 100)) : 0;
+            progressFill.style.width = `${percent}%`;
         }
-        currTimeEl.textContent = formatTime(currentTime);
-        const percent = (currentTime / track.duration) * 100;
-        progressFill.style.width = `${percent}%`;
     }
 
-    // Connect native HTML5 audio events for the real song
+    function setPlayingUI(playing) {
+        isPlaying = playing;
+        if (playSvg) playSvg.style.display = playing ? 'none' : 'block';
+        if (pauseSvg) pauseSvg.style.display = playing ? 'block' : 'none';
+        if (soundBars) soundBars.classList.toggle('paused', !playing);
+    }
+
     if (audioElement) {
-        audioElement.addEventListener('loadedmetadata', () => {
-            if (audioElement.duration && !isNaN(audioElement.duration)) {
-                playlist[0].duration = Math.floor(audioElement.duration);
-                if (currentTrackIdx === 0) {
-                    totalTimeEl.textContent = formatTime(Math.floor(audioElement.duration));
-                }
-            }
-        });
-
-        audioElement.addEventListener('timeupdate', () => {
-            if (currentTrackIdx === 0 && audioElement.duration && !isNaN(audioElement.duration)) {
-                currentTime = Math.floor(audioElement.currentTime);
-                currTimeEl.textContent = formatTime(currentTime);
-                const percent = (audioElement.currentTime / audioElement.duration) * 100;
-                progressFill.style.width = `${percent}%`;
-            }
-        });
-
+        audioElement.addEventListener('loadedmetadata', renderProgress);
+        audioElement.addEventListener('timeupdate', renderProgress);
         audioElement.addEventListener('ended', () => {
-            isPlaying = false;
-            playSvg.style.display = 'block';
-            pauseSvg.style.display = 'none';
-            if (soundBars) soundBars.classList.add('paused');
-            progressFill.style.width = '0%';
-            currTimeEl.textContent = '0:00';
-            if (timerInterval) clearInterval(timerInterval);
+            setPlayingUI(false);
+            audioElement.currentTime = 0;
+            renderProgress();
         });
     }
 
     function togglePlay() {
-        isPlaying = !isPlaying;
-        if (isPlaying) {
-            playSvg.style.display = 'none';
-            pauseSvg.style.display = 'block';
-            if (soundBars) soundBars.classList.remove('paused');
-
-            // Play the real song (Intro by Chase Atlantic)
-            if (audioElement) {
-                const playPromise = audioElement.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch((err) => {
-                        console.warn("Audio autoplay fallback:", err);
-                        startChaseAtlanticSynth();
-                    });
-                }
-            } else {
-                startChaseAtlanticSynth();
-            }
-
-            timerInterval = setInterval(() => {
-                if (!audioElement || !audioElement.duration || isNaN(audioElement.duration)) {
-                    currentTime++;
-                    updateProgress();
-                }
-            }, 1000);
+        if (!audioElement) return;
+        if (audioElement.paused) {
+            setPlayingUI(true);
+            audioElement.play().catch((err) => {
+                console.warn('Audio playback blocked:', err);
+                setPlayingUI(false);
+            });
         } else {
-            playSvg.style.display = 'block';
-            pauseSvg.style.display = 'none';
-            if (soundBars) soundBars.classList.add('paused');
-
-            if (audioElement) {
-                audioElement.pause();
-            }
-            stopChaseAtlanticSynth();
-            clearInterval(timerInterval);
+            audioElement.pause();
+            setPlayingUI(false);
         }
     }
 
-    function nextTrack() {
-        currentTrackIdx = (currentTrackIdx + 1) % playlist.length;
-        currentTime = 0;
-        updateTrackDisplay();
-        if (isPlaying) {
-            stopChaseAtlanticSynth();
-            startChaseAtlanticSynth();
-        }
+    function seekRelative(deltaSeconds) {
+        if (!audioElement) return;
+        const dur = getDuration();
+        const nextTime = Math.min(dur, Math.max(0, audioElement.currentTime + deltaSeconds));
+        audioElement.currentTime = nextTime;
+        renderProgress();
     }
 
-    function prevTrack() {
-        currentTrackIdx = (currentTrackIdx - 1 + playlist.length) % playlist.length;
-        currentTime = 0;
-        updateTrackDisplay();
-        if (isPlaying) {
-            stopChaseAtlanticSynth();
-            startChaseAtlanticSynth();
-        }
-    }
+    titleEl.textContent = 'Intro';
+    if (artistEl) artistEl.textContent = 'Chase Atlantic';
 
     playBtn.addEventListener('click', togglePlay);
-    if (nextBtn) nextBtn.addEventListener('click', nextTrack);
-    if (prevBtn) prevBtn.addEventListener('click', prevTrack);
+    if (prevBtn) prevBtn.addEventListener('click', () => seekRelative(-10));
+    if (nextBtn) nextBtn.addEventListener('click', () => seekRelative(10));
 
     if (heartBtn) {
         heartBtn.addEventListener('click', () => {
@@ -598,21 +528,16 @@ function initHeroMusicPlayer() {
 
     if (progressBar) {
         progressBar.addEventListener('click', (e) => {
+            if (!audioElement) return;
             const rect = progressBar.getBoundingClientRect();
-            const clickX = e.clientX - rect.left;
-            const fraction = Math.max(0, Math.min(1, clickX / rect.width));
-            const track = playlist[currentTrackIdx];
-            currentTime = Math.floor(fraction * track.duration);
-            if (audioElement && audioElement.duration) {
-                audioElement.currentTime = fraction * audioElement.duration;
-            }
-            updateProgress();
+            const fraction = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            audioElement.currentTime = fraction * getDuration();
+            renderProgress();
         });
     }
 
-    // Set initial state paused
-    if (soundBars) soundBars.classList.add('paused');
-    updateTrackDisplay();
+    setPlayingUI(false);
+    renderProgress();
 }
 
 /**
@@ -812,7 +737,7 @@ function initMobileNav() {
         { id: 'study', nav: 'study' },
         { id: 'certificates', nav: 'certs' },
         { id: 'projects', nav: 'projects' },
-        { id: 'hero-billboard', nav: 'home' }
+        { id: 'hero', nav: 'home' }
     ];
 
     window.addEventListener('scroll', () => {
@@ -820,9 +745,12 @@ function initMobileNav() {
         let current = 'home';
         for (const sec of sections) {
             const el = document.getElementById(sec.id);
-            if (el && scrollPos >= el.offsetTop) {
-                current = sec.nav;
-                break;
+            if (el) {
+                const top = el.getBoundingClientRect().top + window.scrollY;
+                if (scrollPos >= top) {
+                    current = sec.nav;
+                    break;
+                }
             }
         }
         mobileNavItems.forEach(item => {
@@ -837,17 +765,36 @@ function initMobileNav() {
 
 
 /**
- * 10. Ambient Cursor Radial Glow (Fikri-Ilham Inspired)
+ * 10. Desktop Navbar Active Section Highlight
  */
-function initAmbientCursorGlow() {
-    const cur = document.getElementById('cur') || document.querySelector('.nf-cursor-glow');
-    if (!cur) return;
+function initDesktopNavSpy() {
+    const navLinks = Array.from(document.querySelectorAll('.nf-navbar .nf-nav-item a[href^="#"]'));
+    if (!navLinks.length) return;
 
-    if (window.matchMedia('(hover: hover)').matches) {
-        window.addEventListener('pointermove', (e) => {
-            cur.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-        }, { passive: true });
+    const targets = navLinks
+        .map((link) => {
+            const id = link.getAttribute('href').slice(1);
+            const el = id ? document.getElementById(id) : null;
+            return el ? { link, el } : null;
+        })
+        .filter(Boolean);
+
+    function updateActive() {
+        const scrollPos = window.scrollY + 220;
+        let current = targets[0];
+        for (const t of targets) {
+            const top = t.el.getBoundingClientRect().top + window.scrollY;
+            if (scrollPos >= top) {
+                current = t;
+            }
+        }
+        targets.forEach((t) => {
+            t.link.classList.toggle('active', t === current);
+        });
     }
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
 }
 
 
@@ -918,7 +865,7 @@ function initLayorCursor() {
             // Check hover target
             const target = e.target;
             const certTarget = target.closest('#certificates .nf-cert-showcase, #certificates .nf-cert-card, #certificates a');
-            const socialTarget = target.closest('#socials .nf-standard-card, #socials .nf-social-card, #socials a, #socials .nf-hanging-id-card');
+            const socialTarget = target.closest('#socials .nf-standard-card, #socials .nf-social-card, #socials a');
             const workTarget = target.closest('.work-card, .work-card-wrapper, .nf-top10-item, .media-scroll');
             const linkTarget = target.closest('a, button, input, textarea, .nf-nav-item, .pill-link, [role="button"]');
 

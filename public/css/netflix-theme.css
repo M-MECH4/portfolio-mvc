@@ -151,10 +151,27 @@ a {
   transition: color 0.2s ease;
 }
 
+.nf-nav-item a {
+  position: relative;
+}
+
 .nf-nav-item a:hover,
+.nf-nav-item a.active,
 .nf-nav-item.active a {
   color: var(--nf-white);
   font-weight: 700;
+}
+
+.nf-nav-item a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nf-red);
+  box-shadow: 0 0 8px rgba(229, 9, 20, 0.7);
 }
 
 .nf-nav-right {
@@ -303,10 +320,10 @@ a {
 /* Saturn Planet in Celestial Space */
 .nf-hero-planet-wrap {
   position: absolute;
-  right: 140px;
-  top: 14%;
-  width: 460px;
-  max-width: 42vw;
+  right: 8%;
+  top: 16%;
+  width: clamp(320px, 34vw, 470px);
+  max-width: 44vw;
   pointer-events: none;
   z-index: 2;
   animation: planetFloat 12s ease-in-out infinite;
@@ -331,7 +348,7 @@ a {
 .nf-hero-intro {
   position: relative;
   z-index: 10;
-  max-width: 620px;
+  max-width: 720px;
 }
 
 /* Greeting Heading */
@@ -471,6 +488,56 @@ a {
   object-fit: contain;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
   pointer-events: none;
+}
+
+/* Hero Action Buttons (Download Resume & Get in Touch) */
+.nf-hero-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0 18px;
+}
+
+.nf-hero-resume-btn,
+.nf-hero-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nf-hero-resume-btn {
+  background: var(--nf-red);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 16px rgba(229, 9, 20, 0.45);
+}
+
+.nf-hero-resume-btn:hover {
+  background: #f40612;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(229, 9, 20, 0.65);
+}
+
+.nf-hero-contact-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+}
+
+.nf-hero-contact-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-2px);
 }
 
 /* Music Player Widget ("Listening to") */
@@ -813,812 +880,6 @@ a {
   background-color: rgba(109, 109, 110, 0.4);
 }
 
-/* Ambient Billboard Background Visual */
-.nf-billboard-backdrop {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 60%;
-  height: 100%;
-  opacity: 0.28;
-  pointer-events: none;
-  background: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-  mask-image: radial-gradient(circle at 60% 40%, black 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(circle at 60% 40%, black 20%, transparent 75%);
-}
-
-/* ==========================================================================
-   2.1 HANGING 3D IDENTIFICATION CARD & LANYARD
-   ========================================================================== */
-.nf-hanging-id-wrapper {
-  position: relative;
-  align-self: flex-start;
-  margin-top: -110px; /* Reaches straight to the top ceiling of the window */
-  flex: 0 0 320px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  z-index: 25;
-  perspective: 1400px;
-  user-select: none;
-  margin-right: 2%;
-  pointer-events: none;
-}
-
-/* Ceiling Mount Anchor Grommet */
-.nf-lanyard-ceiling-anchor {
-  width: 48px;
-  height: 5px;
-  background: linear-gradient(90deg, #333, #e50914, #333);
-  box-shadow: 0 2px 10px rgba(229, 9, 20, 0.7);
-  border-radius: 0 0 4px 4px;
-  z-index: 30;
-}
-
-/* Unified Lanyard Pendulum System (Pivots from top ceiling anchor 50% 0) */
-.nf-lanyard-pendulum {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform-origin: 50% 0; /* Pinned directly at top ceiling anchor */
-  pointer-events: none;
-  will-change: transform;
-}
-
-/* Natural idle breeze sway */
-.nf-lanyard-pendulum.nf-idle-sway {
-  animation: lanyardPendulum 6.5s ease-in-out infinite;
-}
-
-@keyframes lanyardPendulum {
-  0% { transform: rotate(0deg); }
-  25% { transform: rotate(1.8deg); }
-  75% { transform: rotate(-1.8deg); }
-  100% { transform: rotate(0deg); }
-}
-
-/* Full Hanging Lanyard Strap (Extends straight to the top) */
-.nf-lanyard-strap-full {
-  width: 34px;
-  height: 220px; /* Long continuous strap going straight to the top */
-  background: repeating-linear-gradient(
-    180deg,
-    #111115 0px,
-    #111115 6px,
-    #1d1d24 6px,
-    #1d1d24 12px
-  );
-  position: relative;
-  border-left: 3.5px solid #e50914;
-  border-right: 3.5px solid #e50914;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.9), inset 0 0 6px rgba(0, 0, 0, 0.9);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  pointer-events: auto;
-  cursor: grab;
-}
-
-.nf-lanyard-strap-full:active {
-  cursor: grabbing;
-}
-
-.nf-lanyard-strap-full::after {
-  content: 'UiTM • CS266 • MALAYSIA • UiTM • CS266';
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.52rem;
-  font-weight: 800;
-  letter-spacing: 3.5px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
-}
-
-/* Metal Clasp & Swivel Hook Hardware */
-.nf-lanyard-hardware {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  z-index: 27;
-  margin-top: -3px;
-  pointer-events: none;
-}
-
-.nf-lanyard-ring {
-  width: 24px;
-  height: 10px;
-  border: 3px solid #b8b8b8;
-  border-radius: 5px;
-  background: linear-gradient(90deg, #666, #e8e8e8, #777);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
-}
-
-.nf-lanyard-clip {
-  width: 15px;
-  height: 30px;
-  background: linear-gradient(135deg, #ffffff 0%, #999 50%, #d4d4d4 100%);
-  border-radius: 4px 4px 8px 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.75);
-  position: relative;
-  margin-top: -2px;
-}
-
-.nf-lanyard-clip::before {
-  content: '';
-  position: absolute;
-  top: 6px;
-  left: 3px;
-  width: 9px;
-  height: 14px;
-  border: 2px solid #555;
-  border-radius: 2px;
-  background: #2b2b2b;
-}
-
-/* Card Assembly (Swivels seamlessly from the hardware clip) */
-.nf-id-card-assembly {
-  position: relative;
-  width: 320px;
-  pointer-events: auto;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-  margin-top: -8px;
-  z-index: 28;
-  transition: transform 0.08s ease-out;
-  will-change: transform;
-}
-
-.nf-id-card-assembly:active {
-  cursor: grabbing;
-}
-
-/* Floating Control Pills Container */
-.nf-id-pills-row {
-  position: absolute;
-  top: -38px;
-  right: 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  z-index: 35;
-  pointer-events: auto;
-}
-
-/* Floating "Click to Flip" Pill Button */
-.nf-id-flip-pill {
-  background: rgba(18, 18, 24, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1.5px solid rgba(229, 9, 20, 0.55);
-  color: #ffffff;
-  padding: 5px 12px;
-  border-radius: 9999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
-  pointer-events: auto;
-}
-
-.nf-id-flip-pill:hover {
-  background: #e50914;
-  border-color: #ff3338;
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 6px 18px rgba(229, 9, 20, 0.45);
-}
-
-.nf-id-flip-pill:active {
-  transform: translateY(0) scale(0.98);
-}
-
-/* Floating "Resume PDF" Pill Button */
-.nf-id-cv-pill {
-  background: rgba(229, 9, 20, 0.88);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-  padding: 5px 12px;
-  border-radius: 9999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-  box-shadow: 0 4px 14px rgba(229, 9, 20, 0.5);
-  pointer-events: auto;
-}
-
-.nf-id-cv-pill:hover {
-  background: #ff1f2d;
-  border-color: #ffffff;
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 6px 18px rgba(229, 9, 20, 0.7);
-  color: #ffffff;
-}
-
-.nf-id-cv-pill:active {
-  transform: translateY(0) scale(0.98);
-}
-
-.nf-id-back-download {
-  color: #ff4d4d;
-  text-decoration: underline;
-  font-weight: 700;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.nf-id-back-download:hover {
-  color: #ffffff;
-}
-
-/* Hero Action Buttons */
-.nf-hero-actions-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 14px;
-  margin-bottom: 18px;
-}
-
-.nf-hero-resume-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: linear-gradient(135deg, #e50914 0%, #b80c16 100%);
-  color: #ffffff;
-  padding: 8px 18px;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-decoration: none;
-  letter-spacing: 0.03em;
-  box-shadow: 0 4px 16px rgba(229, 9, 20, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.nf-hero-resume-btn:hover {
-  background: linear-gradient(135deg, #ff2330 0%, #d80c18 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(229, 9, 20, 0.65);
-  color: #ffffff;
-}
-
-.nf-hero-resume-btn svg {
-  transition: transform 0.25s ease;
-}
-
-.nf-hero-resume-btn:hover svg {
-  transform: translateY(1px);
-}
-
-.nf-hero-contact-btn {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: all 0.25s ease;
-}
-
-.nf-hero-contact-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.35);
-  transform: translateY(-2px);
-  color: #ffffff;
-}
-
-/* 3D Card Flipper Container */
-.nf-id-card-flipper {
-  position: relative;
-  width: 100%;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.nf-id-card-flipper.flipped {
-  transform: rotateY(180deg);
-}
-
-/* Card Faces (Front & Back) */
-.nf-id-card-face {
-  position: relative;
-  width: 100%;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-}
-
-.nf-id-card-front {
-  z-index: 2;
-  transform: rotateY(0deg);
-}
-
-.nf-id-card-back {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1;
-  transform: rotateY(180deg);
-}
-
-/* Acrylic / Poly Card Holder */
-.nf-id-card-holder {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1.5px solid rgba(255, 255, 255, 0.24);
-  border-radius: 18px;
-  padding: 10px;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85),
-              0 0 25px rgba(229, 9, 20, 0.2),
-              inset 0 1px 1.5px rgba(255, 255, 255, 0.45);
-}
-
-/* Top cutout slot where the clip passes */
-.nf-id-card-slot {
-  width: 44px;
-  height: 10px;
-  background: #0f0f11;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  border-radius: 5px;
-  margin: 0 auto 10px auto;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
-}
-
-/* Card Body */
-.nf-id-card-inner {
-  background: linear-gradient(150deg, #1e1e24 0%, #121215 55%, #0a0a0c 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  padding: 18px 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 485px;
-}
-
-/* Interactive Shimmer Overlay */
-.nf-id-shimmer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, transparent 35%, rgba(255, 255, 255, 0.08) 50%, transparent 65%);
-  pointer-events: none;
-  z-index: 6;
-  transition: opacity 0.3s;
-}
-
-/* Front Header */
-.nf-id-header {
-  border-bottom: 1.5px solid rgba(229, 9, 20, 0.45);
-  padding-bottom: 10px;
-}
-
-.nf-id-logo-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.nf-id-emblem {
-  background: var(--nf-red);
-  color: white;
-  font-family: var(--font-netflix-title);
-  font-size: 1.35rem;
-  letter-spacing: 1.5px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-weight: 900;
-  box-shadow: 0 2px 8px rgba(229, 9, 20, 0.5);
-}
-
-.nf-id-institution {
-  display: flex;
-  flex-direction: column;
-}
-
-.nf-id-inst-name {
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #fff;
-}
-
-.nf-id-faculty {
-  font-size: 0.52rem;
-  color: #9ca3af;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-
-.nf-id-badge-type {
-  margin-top: 6px;
-  font-size: 0.54rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: #e50914;
-  text-transform: uppercase;
-}
-
-/* Front Body */
-.nf-id-body {
-  display: flex;
-  gap: 14px;
-  margin-top: 12px;
-  align-items: flex-start;
-}
-
-.nf-id-photo-container {
-  position: relative;
-  width: 105px;
-  height: 142px;
-  flex: 0 0 105px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
-  background: #000;
-}
-
-.nf-id-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-}
-
-.nf-id-photo-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 75%, rgba(0,0,0,0.6) 100%);
-  pointer-events: none;
-}
-
-.nf-id-status-dot {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 8px;
-  height: 8px;
-  background: #10b981;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #10b981;
-}
-
-.nf-id-details {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  flex: 1 1 auto;
-}
-
-.nf-id-field {
-  display: flex;
-  flex-direction: column;
-}
-
-.nf-id-label {
-  font-size: 0.52rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #9ca3af;
-  text-transform: uppercase;
-}
-
-.nf-id-value {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #fff;
-  line-height: 1.25;
-}
-
-.nf-id-name {
-  font-size: 0.88rem;
-  font-weight: 900;
-  color: #ffffff;
-  letter-spacing: 0.02em;
-}
-
-.nf-id-cred {
-  color: #38bdf8;
-  font-size: 0.66rem;
-  font-weight: 800;
-}
-
-/* Hologram Strip */
-.nf-id-hologram-strip {
-  width: 100%;
-  height: 22px;
-  margin: 10px 0;
-  border-radius: 4px;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 0, 128, 0.35),
-    rgba(0, 255, 255, 0.35),
-    rgba(255, 215, 0, 0.35),
-    rgba(0, 255, 128, 0.35),
-    rgba(255, 0, 128, 0.35)
-  );
-  background-size: 200% 100%;
-  animation: holoShift 4s ease infinite;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 8px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-}
-
-@keyframes holoShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.nf-id-holo-text {
-  font-size: 0.56rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: #ffffff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-}
-
-/* Front Footer */
-.nf-id-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.nf-id-barcode-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.nf-id-barcode {
-  height: 26px;
-  width: 190px;
-  background: repeating-linear-gradient(
-    90deg,
-    #ffffff,
-    #ffffff 2px,
-    transparent 2px,
-    transparent 4px,
-    #ffffff 4px,
-    #ffffff 5px,
-    transparent 5px,
-    transparent 8px,
-    #ffffff 8px,
-    #ffffff 11px,
-    transparent 11px,
-    transparent 13px,
-    #ffffff 13px,
-    #ffffff 16px,
-    transparent 16px,
-    transparent 17px
-  );
-  opacity: 0.9;
-}
-
-.nf-id-barcode-num {
-  font-family: monospace;
-  font-size: 0.54rem;
-  color: #9ca3af;
-  letter-spacing: 1.5px;
-}
-
-.nf-id-rfid-chip {
-  color: #9ca3af;
-}
-
-/* ==========================================================================
-   2.2 IDENTIFICATION CARD - BACK FACE STYLES
-   ========================================================================== */
-.nf-id-back-inner {
-  min-height: 485px;
-  background: linear-gradient(150deg, #181820 0%, #101015 55%, #08080b 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  padding: 16px 14px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-/* Authentic Magnetic Stripe */
-.nf-id-magstripe {
-  width: calc(100% + 28px);
-  height: 44px;
-  margin-left: -14px;
-  margin-top: 2px;
-  margin-bottom: 12px;
-  background: linear-gradient(180deg, #19191e 0%, #0d0d10 50%, #1a1a20 100%);
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.95), 0 2px 4px rgba(0, 0, 0, 0.5);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.nf-id-magstripe-sheen {
-  position: absolute;
-  top: 0;
-  left: -50%;
-  width: 200%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
-  animation: magSheen 7s infinite linear;
-}
-
-@keyframes magSheen {
-  0% { transform: translateX(-30%); }
-  100% { transform: translateX(30%); }
-}
-
-/* Institutional Disclaimer & Return Notice */
-.nf-id-back-notice {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
-  padding: 10px 11px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.nf-id-back-emblem-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(229, 9, 20, 0.35);
-  padding-bottom: 4px;
-}
-
-.nf-id-back-logo {
-  color: #e50914;
-  font-weight: 900;
-  font-size: 0.95rem;
-  letter-spacing: 1px;
-}
-
-.nf-id-back-campus {
-  font-size: 0.52rem;
-  color: #9ca3af;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
-.nf-id-back-text {
-  font-size: 0.54rem;
-  line-height: 1.4;
-  color: #d1d5db;
-  margin: 0;
-}
-
-.nf-id-back-return {
-  font-size: 0.52rem;
-  color: #9ca3af;
-  line-height: 1.35;
-  display: flex;
-  flex-direction: column;
-}
-
-.nf-id-back-return strong {
-  color: #ffffff;
-  font-size: 0.56rem;
-}
-
-/* Authorized Signature Strip */
-.nf-id-sig-container {
-  margin-top: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.nf-id-sig-label {
-  font-size: 0.5rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #9ca3af;
-}
-
-.nf-id-sig-strip {
-  height: 38px;
-  background: #eaeaea;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 12px;
-  position: relative;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
-  border: 1px solid #bbb;
-}
-
-.nf-id-signature {
-  font-family: 'Brush Script MT', 'Dancing Script', cursive, serif;
-  font-size: 1.25rem;
-  color: #0b1a2e;
-  font-style: italic;
-  transform: rotate(-3deg);
-  letter-spacing: 1px;
-  user-select: none;
-}
-
-.nf-id-sig-code {
-  font-family: monospace;
-  font-size: 0.58rem;
-  color: #555;
-  font-weight: bold;
-}
-
-/* Back Security, Smart Chip & QR */
-.nf-id-back-security {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.nf-id-qr-box {
-  background: #ffffff;
-  padding: 4px;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
-}
-
-.nf-id-back-meta {
-  font-size: 0.54rem;
-  color: #9ca3af;
-  line-height: 1.5;
-  display: flex;
-  flex-direction: column;
-}
-
-.nf-id-back-meta strong {
-  color: #ffffff;
-}
-
 @media (max-width: 1024px) {
   .nf-billboard {
     flex-direction: column;
@@ -1634,14 +895,7 @@ a {
     right: -40px;
     top: 25%;
   }
-  .nf-hanging-id-wrapper {
-    align-self: center;
-    margin: 40px auto 0 auto;
-    flex: 0 0 auto;
-  }
-  .nf-lanyard-strap-full {
-    height: 120px;
-  }
+
 }
 
 @media (max-width: 768px) {
@@ -1723,8 +977,8 @@ a {
   transform: translateY(-50%);
   width: 44px;
   height: 100px;
-  background: rgba(20, 20, 20, 0.7);
-  border: none;
+  background: rgba(16, 16, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   color: #fff;
   font-size: 1.5rem;
   cursor: pointer;
@@ -1732,18 +986,26 @@ a {
   align-items: center;
   justify-content: center;
   z-index: 30;
-  opacity: 0;
-  transition: opacity 0.2s ease, background-color 0.2s ease;
+  opacity: 0.78;
+  transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   border-radius: var(--netflix-radius);
+  backdrop-filter: blur(6px);
 }
 
 .nf-carousel-wrapper:hover .nf-slider-arrow {
   opacity: 1;
 }
 
-.nf-slider-arrow:hover {
+.nf-slider-arrow:hover:not(:disabled) {
   background: rgba(20, 20, 20, 0.95);
+  border-color: rgba(229, 9, 20, 0.65);
   color: var(--nf-red);
+}
+
+.nf-slider-arrow:disabled {
+  opacity: 0.16 !important;
+  cursor: default;
+  pointer-events: none;
 }
 
 .nf-slider-prev {
@@ -2709,82 +1971,6 @@ html, body {
   }
 }
 
-/* 4. Hanging ID Card on Mobile */
-@media (max-width: 768px) {
-  .nf-hanging-id-wrapper {
-    align-self: center;
-    margin: 20px auto 0 auto;
-    width: 100%;
-    max-width: 295px;
-    flex: 0 0 auto;
-    perspective: 1000px;
-  }
-  .nf-lanyard-ceiling-anchor {
-    width: 72px;
-    height: 12px;
-  }
-  .nf-lanyard-strap-full {
-    height: 70px;
-  }
-  .nf-id-card-assembly {
-    width: min(285px, 86vw);
-    margin: 0 auto;
-    touch-action: pan-y;
-  }
-  .nf-id-card-holder {
-    padding: 14px 12px;
-    border-radius: 16px;
-    overflow: hidden;
-  }
-  .nf-id-card-face {
-    overflow: hidden;
-  }
-  .nf-id-card-slot {
-    width: 46px;
-    height: 9px;
-    margin-bottom: 8px;
-  }
-  .nf-id-photo-container {
-    width: 86px;
-    height: 118px;
-    flex: 0 0 86px;
-  }
-  .nf-id-photo-img {
-    width: 100%;
-    height: 100%;
-  }
-  .nf-id-name {
-    font-size: 0.9rem;
-    line-height: 1.2;
-  }
-  .nf-id-role {
-    font-size: 0.65rem;
-  }
-  .nf-id-details-col {
-    gap: 4px;
-  }
-  .nf-id-meta-item {
-    font-size: 0.68rem;
-  }
-  .nf-id-pills-row {
-    top: -30px;
-    right: 0;
-  }
-  .nf-id-pill-btn {
-    padding: 4px 9px;
-    font-size: 0.7rem;
-  }
-  .nf-id-magstripe {
-    width: 100% !important;
-    margin-left: 0 !important;
-    overflow: hidden !important;
-  }
-  .nf-id-magstripe-sheen {
-    max-width: 100% !important;
-    overflow: hidden !important;
-  }
-}
-
 /* 5. Carousel Rows, Cards & Slider Controls */
 @media (max-width: 768px) {
   .nf-row {
@@ -3664,8 +2850,9 @@ body::after {
 
 /* 2. Substantially Bigger Titles Across All Sections */
 .nf-hero-title {
-  font-size: clamp(3.2rem, 6.5vw, 5.2rem) !important;
+  font-size: clamp(2.5rem, 4.4vw, 3.85rem) !important;
   line-height: 1.08 !important;
+  margin-bottom: 16px !important;
 }
 
 .nf-row-title {
@@ -3989,4 +3176,145 @@ html.custom-cursor-active * {
 .nf-contact-status a {
   color: #fff;
   text-decoration: underline;
+}
+
+/* ==========================================================================
+   HERO SCROLL CUE, MUSIC SEEK LABELS, CAROUSEL DOTS & FOOTER TOP LINK
+   ========================================================================== */
+
+.nf-hero-scroll-cue {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d4d4d8;
+  font-family: monospace, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  z-index: 12;
+  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.nf-hero-scroll-cue:hover {
+  transform: translateX(-50%) translateY(2px);
+  border-color: rgba(229, 9, 20, 0.65);
+  color: #ffffff;
+  background: rgba(229, 9, 20, 0.14);
+}
+
+.nf-hero-scroll-arrow {
+  display: inline-block;
+  color: var(--nf-red);
+  animation: heroCueBob 1.8s ease-in-out infinite;
+}
+
+@keyframes heroCueBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+@media (max-width: 768px) {
+  .nf-hero-scroll-cue {
+    display: none;
+  }
+}
+
+.nf-music-seek-btn {
+  font-family: monospace, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #d4d4d8;
+  width: auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nf-music-seek-btn:hover {
+  background: rgba(229, 9, 20, 0.18);
+  border-color: rgba(229, 9, 20, 0.55);
+  color: #ffffff;
+}
+
+.nf-work-controls-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: -10px;
+  padding: 0 6px;
+}
+
+.nf-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nf-carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.nf-carousel-dot.active {
+  width: 24px;
+  background: var(--nf-red);
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.65);
+}
+
+.nf-carousel-counter {
+  font-family: 'DM Mono', monospace, sans-serif;
+  font-size: 0.78rem;
+  color: #9ca3af;
+  letter-spacing: 0.06em;
+}
+
+.nf-footer-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.nf-footer-top-row .nf-footer-links {
+  margin-bottom: 0;
+}
+
+.nf-back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e5e7eb;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.nf-back-to-top:hover {
+  border-color: var(--nf-red);
+  background: rgba(229, 9, 20, 0.15);
+  color: #ffffff;
+  transform: translateY(-2px);
 }

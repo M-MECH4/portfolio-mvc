@@ -1,76 +1,151 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="100%" height="100%" role="img" aria-label="Redesigned Saturn celestial body with tilted Cassini rings and moons">
   <defs>
-    <!-- Background planetary glow -->
-    <filter id="planetGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="14" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
+    <radialGradient id="saturnDeepAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="45%" stop-color="#E50914" stop-opacity="0.11"/>
+      <stop offset="78%" stop-color="#8B5CF6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#060606" stop-opacity="0"/>
+    </radialGradient>
 
-    <!-- Planet Spherical Gradient with Bands -->
-    <linearGradient id="planetBands" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#9d7882" />
-      <stop offset="12%" stop-color="#c49a95" />
-      <stop offset="24%" stop-color="#ddb3a4" />
-      <stop offset="38%" stop-color="#be8f89" />
-      <stop offset="50%" stop-color="#a4757c" />
-      <stop offset="62%" stop-color="#cf9e96" />
-      <stop offset="75%" stop-color="#e2b9aa" />
-      <stop offset="88%" stop-color="#c1938d" />
-      <stop offset="100%" stop-color="#8a616d" />
+    <!-- Gas Giant Layered Atmospheric Bands -->
+    <linearGradient id="saturnAtmosphere" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#4A5568"/>
+      <stop offset="11%" stop-color="#9A7B78"/>
+      <stop offset="22%" stop-color="#C89F8D"/>
+      <stop offset="32%" stop-color="#E6C5AE"/>
+      <stop offset="42%" stop-color="#D4A690"/>
+      <stop offset="53%" stop-color="#B08178"/>
+      <stop offset="64%" stop-color="#DEC0AB"/>
+      <stop offset="76%" stop-color="#C29182"/>
+      <stop offset="88%" stop-color="#7B5861"/>
+      <stop offset="100%" stop-color="#2D2330"/>
     </linearGradient>
 
-    <!-- Spherical 3D Shading (Lighting from top-left, deep shadow on bottom-right) -->
-    <radialGradient id="sphereShade" cx="38%" cy="32%" r="65%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
-      <stop offset="45%" stop-color="#000000" stop-opacity="0" />
-      <stop offset="80%" stop-color="#000000" stop-opacity="0.65" />
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    <!-- Volumetric Crescent Spherical Shading + Warm Sunlit Rim -->
+    <radialGradient id="saturnVolumetricShade" cx="30%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFF4E6" stop-opacity="0.38"/>
+      <stop offset="38%" stop-color="#E5B99E" stop-opacity="0.06"/>
+      <stop offset="68%" stop-color="#0B0B12" stop-opacity="0.58"/>
+      <stop offset="92%" stop-color="#040407" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#020204" stop-opacity="0.98"/>
     </radialGradient>
 
-    <!-- Ring Gradient (Multiband Cassini Division) -->
-    <radialGradient id="ringBands" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0" />
-      <stop offset="56%" stop-color="#000000" stop-opacity="0" />
-      <stop offset="58%" stop-color="#d6b0a2" stop-opacity="0.35" />
-      <stop offset="64%" stop-color="#e9c8bc" stop-opacity="0.8" />
-      <stop offset="72%" stop-color="#c2988c" stop-opacity="0.85" />
-      <stop offset="74%" stop-color="#2a1f24" stop-opacity="0.9" />
-      <stop offset="77%" stop-color="#e4bfb3" stop-opacity="0.75" />
-      <stop offset="88%" stop-color="#caa095" stop-opacity="0.6" />
-      <stop offset="96%" stop-color="#9e776e" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    <!-- Subtle Space Aurora Polar & Limb Reflection -->
+    <linearGradient id="saturnAuroraRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.55"/>
+      <stop offset="35%" stop-color="#FDE68A" stop-opacity="0.28"/>
+      <stop offset="75%" stop-color="#E50914" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- Multiband Icy Ring System with Cassini & Encke Divisions -->
+    <radialGradient id="saturnRingsFull" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="52%" stop-color="#000" stop-opacity="0"/>
+      <!-- C Ring (faint inner crepe ring) -->
+      <stop offset="53%" stop-color="#9A898E" stop-opacity="0.18"/>
+      <stop offset="57%" stop-color="#B7A19B" stop-opacity="0.28"/>
+      <!-- B Ring (dense bright amber-cream ice) -->
+      <stop offset="58.5%" stop-color="#E6C9B8" stop-opacity="0.82"/>
+      <stop offset="64%" stop-color="#F3DFD0" stop-opacity="0.92"/>
+      <stop offset="69%" stop-color="#C9A393" stop-opacity="0.85"/>
+      <stop offset="72%" stop-color="#9E796F" stop-opacity="0.72"/>
+      <!-- Cassini Division (sharp dark orbital gap) -->
+      <stop offset="73.2%" stop-color="#09090F" stop-opacity="0.94"/>
+      <stop offset="76.2%" stop-color="#09090F" stop-opacity="0.92"/>
+      <!-- A Ring (outer crisp ringlet + Encke gap) -->
+      <stop offset="77.2%" stop-color="#DFC4B5" stop-opacity="0.76"/>
+      <stop offset="84.5%" stop-color="#C7A69B" stop-opacity="0.68"/>
+      <stop offset="86%" stop-color="#1A1620" stop-opacity="0.55"/>
+      <stop offset="87.2%" stop-color="#D6BBB0" stop-opacity="0.62"/>
+      <stop offset="93%" stop-color="#8C7780" stop-opacity="0.28"/>
+      <stop offset="97.5%" stop-color="#38BDF8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Clip Path for Front Ring (only shows the lower half in front of the planet) -->
-    <clipPath id="frontRingClip">
-      <rect x="0" y="250" width="600" height="250" />
+    <radialGradient id="titanMoonGrad" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="55%" stop-color="#D99B4E"/>
+      <stop offset="100%" stop-color="#271D28"/>
+    </radialGradient>
+
+    <filter id="softGlowBlur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <filter id="planetRingClipBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+
+    <!-- Mask rotated WITH the ring plane: reveals ONLY bottom/front half (y >= 0 in ring-local space!) -->
+    <clipPath id="ringFrontLocalClip">
+      <rect x="-320" y="0" width="640" height="120"/>
+    </clipPath>
+
+    <!-- Mask rotated WITH ring plane: hides lower front overlap, shows upper/back half cleanly -->
+    <clipPath id="ringBackLocalClip">
+      <rect x="-320" y="-120" width="640" height="120"/>
+    </clipPath>
+
+    <!-- Sphere shadow cast backward onto back ring -->
+    <clipPath id="sphereBoundsClip">
+      <circle cx="320" cy="260" r="128"/>
     </clipPath>
   </defs>
 
-  <!-- Ambient Space Atmosphere Haze -->
-  <circle cx="340" cy="250" r="180" fill="rgba(196, 154, 149, 0.08)" filter="url(#planetGlow)" />
+  <!-- Deep Space Nebula & Aurora Ambient Halo -->
+  <circle cx="320" cy="260" r="245" fill="url(#saturnDeepAura)"/>
 
-  <!-- 1. BACK RING (Layer behind planet) -->
-  <g transform="translate(340, 250) rotate(-26)">
-    <ellipse cx="0" cy="0" rx="270" ry="68" fill="url(#ringBands)" />
-    <!-- Planetary shadow on back ring -->
-    <ellipse cx="20" cy="-8" rx="140" ry="40" fill="#050508" opacity="0.85" filter="url(#planetGlow)" />
+  <!-- 1. BACK RING HALF (True -24deg Local Clip — Zero Horizontal Seam!) -->
+  <g transform="translate(320, 260) rotate(-24)">
+    <g clip-path="url(#ringBackLocalClip)">
+      <ellipse cx="0" cy="0" rx="285" ry="74" fill="url(#saturnRingsFull)"/>
+      <!-- Fine hairline ringlet accents -->
+      <ellipse cx="0" cy="0" rx="185" ry="48" stroke="rgba(255,244,230,0.22)" stroke-width="1" fill="none"/>
+      <ellipse cx="0" cy="0" rx="242" ry="62.8" stroke="rgba(56,189,248,0.16)" stroke-width="0.9" fill="none"/>
+    </g>
+    <!-- Shadow cast by Saturn onto upper-right back ring -->
+    <g clip-path="url(#ringBackLocalClip)">
+      <ellipse cx="52" cy="-28" rx="122" ry="44" fill="#040408" opacity="0.88" filter="url(#planetRingClipBlur)"/>
+    </g>
   </g>
 
   <!-- 2. PLANET SPHERE -->
-  <g id="planetSphere">
-    <!-- Base textured sphere with bands -->
-    <circle cx="340" cy="250" r="130" fill="url(#planetBands)" />
-    <!-- 3D spherical lighting & shadow -->
-    <circle cx="340" cy="250" r="130" fill="url(#sphereShade)" />
-    <!-- Limb rim glow -->
-    <circle cx="340" cy="250" r="130" fill="none" stroke="rgba(255, 230, 220, 0.25)" stroke-width="2.5" />
+  <g>
+    <circle cx="320" cy="260" r="128" fill="url(#saturnAtmosphere)"/>
+    <!-- Subtle Jet Stream & Cloud Swirl Banding -->
+    <g clip-path="url(#sphereBoundsClip)" opacity="0.28">
+      <ellipse cx="305" cy="192" rx="135" ry="18" stroke="#FFF1E0" stroke-width="2" fill="none" transform="rotate(-14 320 260)"/>
+      <ellipse cx="315" cy="236" rx="138" ry="20" stroke="#2DD4BF" stroke-width="1.6" fill="none" transform="rotate(-14 320 260)" opacity="0.45"/>
+      <ellipse cx="325" cy="296" rx="138" ry="18" stroke="#F4C44E" stroke-width="1.8" fill="none" transform="rotate(-14 320 260)" opacity="0.35"/>
+    </g>
+    <!-- Soft Cast Ring Shadow Across Saturn's Lower Equator -->
+    <g clip-path="url(#sphereBoundsClip)">
+      <ellipse cx="320" cy="280" rx="165" ry="26" fill="#05050A" opacity="0.52" transform="rotate(-24 320 260)" filter="url(#planetRingClipBlur)"/>
+    </g>
+    <!-- Deep Volumetric 3D Terminator Shading -->
+    <circle cx="320" cy="260" r="128" fill="url(#saturnVolumetricShade)"/>
+    <!-- Polar & Illuminated Crescent Aurora Rim Light -->
+    <circle cx="320" cy="260" r="127.5" fill="none" stroke="url(#saturnAuroraRim)" stroke-width="2.4" opacity="0.85"/>
   </g>
 
-  <!-- 3. FRONT RING (Layer in front of planet, clipped to lower half) -->
-  <g clip-path="url(#frontRingClip)">
-    <g transform="translate(340, 250) rotate(-26)">
-      <ellipse cx="0" cy="0" rx="270" ry="68" fill="url(#ringBands)" />
+  <!-- 3. FRONT RING HALF (True -24deg Local Clip crossing cleanly over Saturn) -->
+  <g transform="translate(320, 260) rotate(-24)">
+    <g clip-path="url(#ringFrontLocalClip)">
+      <ellipse cx="0" cy="0" rx="285" ry="74" fill="url(#saturnRingsFull)"/>
+      <ellipse cx="0" cy="0" rx="185" ry="48" stroke="rgba(255,244,230,0.34)" stroke-width="1.1" fill="none"/>
+      <ellipse cx="0" cy="0" rx="224" ry="58.2" stroke="rgba(229,9,20,0.16)" stroke-width="1" fill="none"/>
+      <ellipse cx="0" cy="0" rx="262" ry="68" stroke="rgba(186,230,253,0.22)" stroke-width="1" fill="none"/>
     </g>
+  </g>
+
+  <!-- 4. ORBITING MOONS (Titan + Enceladus pinpoints) -->
+  <g>
+    <!-- Titan (upper left amber-haze moon) -->
+    <circle cx="118" cy="142" r="15" fill="rgba(253, 230, 138, 0.22)" filter="url(#softGlowBlur)"/>
+    <circle cx="118" cy="142" r="7.5" fill="url(#titanMoonGrad)"/>
+    <!-- Enceladus (lower right icy pinpoint) -->
+    <circle cx="536" cy="340" r="9" fill="rgba(186, 230, 253, 0.3)" filter="url(#softGlowBlur)"/>
+    <circle cx="536" cy="340" r="3.8" fill="#E0F2FE"/>
   </g>
 </svg>

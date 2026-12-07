@@ -1,41 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none" role="img" aria-label="Van Gogh Starry Night glowing crescent moon">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 380" fill="none" role="img" aria-label="Luminous Crescent Moon with silky Van Gogh corona">
   <defs>
-    <radialGradient id="vgCelestialAura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFF5B8" stop-opacity="0.96"/>
-      <stop offset="34%" stop-color="#F4C44E" stop-opacity="0.68"/>
-      <stop offset="68%" stop-color="#E09F1F" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#E09F1F" stop-opacity="0"/>
+    <radialGradient id="snMoonCorona" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF9D6" stop-opacity="0.96"/>
+      <stop offset="32%" stop-color="#F7CA57" stop-opacity="0.54"/>
+      <stop offset="68%" stop-color="#E5A624" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#E5A624" stop-opacity="0"/>
     </radialGradient>
 
-    <linearGradient id="vgMoonFill" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#FFF5C0"/>
-      <stop offset="55%" stop-color="#FCE07A"/>
-      <stop offset="100%" stop-color="#EAB028"/>
+    <linearGradient id="snMoonRimArc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7CE" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#F4C44E" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#E2A120" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="snMoonGoldBody" x1="15%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#FFFBE0"/>
+      <stop offset="52%" stop-color="#FFE488"/>
+      <stop offset="100%" stop-color="#E5A823"/>
     </linearGradient>
   </defs>
 
-  <!-- Outer Glowing Radiant Aura -->
-  <circle cx="180" cy="180" r="168" fill="url(#vgCelestialAura)"/>
+  <circle cx="190" cy="190" r="172" fill="url(#snMoonCorona)"/>
 
-  <!-- Concentric Van Gogh Impasto Brushwork Rings -->
-  <g stroke-linecap="round" fill="none">
-    <circle cx="180" cy="180" r="142" stroke="#D9981C" stroke-width="5" stroke-dasharray="28 16 14 12" opacity="0.48"/>
-    <circle cx="180" cy="180" r="118" stroke="#F4C44E" stroke-width="6.5" stroke-dasharray="24 12 16 10" opacity="0.68"/>
-    <circle cx="180" cy="180" r="95" stroke="#FCE588" stroke-width="5" stroke-dasharray="18 10 10 8" opacity="0.82"/>
-    <circle cx="180" cy="180" r="74" stroke="#FFF8D6" stroke-width="3.5" stroke-dasharray="14 9" opacity="0.92"/>
-  </g>
+  <!-- 2 Smooth Silky Crescent Corona Swirls + Subtle Impasto Accent -->
+  <path d="M114 112 C152 72, 224 70, 266 112 C304 150, 304 222, 264 264"
+        stroke="url(#snMoonRimArc)" stroke-width="9" stroke-linecap="round" opacity="0.58"/>
+  <path d="M266 266 C226 306, 152 308, 112 268 C78 234, 74 166, 108 124"
+        stroke="url(#snMoonRimArc)" stroke-width="6" stroke-linecap="round" opacity="0.42"/>
+  <circle cx="190" cy="190" r="118" stroke="#FCE588" stroke-width="3.6" stroke-dasharray="24 14 12 12" stroke-linecap="round" opacity="0.54"/>
+  <circle cx="190" cy="190" r="86" stroke="#FFF6C4" stroke-width="3" stroke-dasharray="18 11 10 10" stroke-linecap="round" opacity="0.64"/>
 
-  <!-- Swirling Crescent Moon in Bold Oil Paint Strokes -->
-  <path d="M208 118
-           C166 122, 134 156, 134 196
-           C134 236, 168 264, 212 254
-           C180 248, 162 220, 166 188
-           C170 156, 188 134, 208 118 Z"
-        fill="url(#vgMoonFill)"
-        stroke="#C88A16"
-        stroke-width="3.2"
+  <!-- Luminous Painted Crescent Moon -->
+  <path d="M222 120
+           C174 125, 138 162, 138 205
+           C138 249, 176 278, 226 266
+           C190 259, 170 229, 174 195
+           C178 161, 198 138, 222 120 Z"
+        fill="url(#snMoonGoldBody)"
+        stroke="#C48414"
+        stroke-width="2.5"
         stroke-linejoin="round"/>
-  <!-- Inner Painterly Highlight Crescent Stroke -->
-  <path d="M188 138 C164 154, 154 184, 158 214 C162 232, 174 244, 190 248"
-        stroke="#FFFBE6" stroke-width="4" stroke-dasharray="18 10" stroke-linecap="round" opacity="0.88"/>
+  <!-- Inner Sunlit Rim -->
+  <path d="M200 142 C176 158, 164 190, 168 220"
+        stroke="#FFFDF2" stroke-width="3" stroke-dasharray="16 9" stroke-linecap="round" opacity="0.88"/>
 </svg>

@@ -833,37 +833,37 @@ function initStarfieldAndComets() {
         });
     }
 
-    // Painterly Van Gogh Starry Night Brushstrokes & Halos (Full Hero Width in Light Mode)
-    const vgPalette = [
-        'rgba(30, 77, 140, 0.36)',   // Deep Cobalt
-        'rgba(46, 102, 171, 0.32)',  // Cerulean Blue
-        'rgba(91, 148, 202, 0.32)',  // Soft Sky Blue
-        'rgba(255, 255, 255, 0.44)', // White Rim Brush
-        'rgba(212, 148, 26, 0.32)',  // Golden Ochre
-        'rgba(244, 196, 78, 0.40)'   // Butter Yellow
-    ];
-    const brushCount = isMobile ? 65 : 145;
-    const brushes = [];
-    for (let i = 0; i < brushCount; i++) {
-        brushes.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            len: Math.random() * 28 + 16,
-            thick: Math.random() * 3.8 + 2.0,
-            speed: Math.random() * 0.42 + 0.18,
-            color: vgPalette[i % vgPalette.length],
-            phase: Math.random() * Math.PI * 2
+    // Silky Continuous Starry Night Sky Ribbons, Gentle Golden Motes & Subtle Flowing Wisps (Light Mode)
+    const moteCount = isMobile ? 10 : 18;
+    const lightMotes = [];
+    for (let i = 0; i < moteCount; i++) {
+        lightMotes.push({
+            x: (0.08 + Math.random() * 0.86) * width,
+            y: (0.08 + Math.random() * 0.56) * height,
+            r: Math.random() * 11 + 6,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.014 + 0.008,
+            driftX: (Math.random() - 0.5) * 0.14
         });
     }
-    const starryHalos = [];
-    const haloCount = isMobile ? 8 : 16;
-    for (let i = 0; i < haloCount; i++) {
-        starryHalos.push({
-            x: (0.12 + Math.random() * 0.78) * width,
-            y: (0.08 + Math.random() * 0.62) * height,
-            r: Math.random() * 14 + 9,
-            phase: Math.random() * Math.PI * 2,
-            speed: Math.random() * 0.018 + 0.01
+
+    const wispPalette = [
+        'rgba(46, 102, 171, 0.24)',
+        'rgba(91, 148, 202, 0.26)',
+        'rgba(255, 250, 232, 0.36)',
+        'rgba(244, 196, 78, 0.24)'
+    ];
+    const wispCount = isMobile ? 12 : 24;
+    const skyWisps = [];
+    for (let i = 0; i < wispCount; i++) {
+        skyWisps.push({
+            x: Math.random() * width,
+            y: (0.14 + Math.random() * 0.50) * height,
+            len: Math.random() * 16 + 22,
+            thick: Math.random() * 1.4 + 2.4,
+            speed: Math.random() * 0.18 + 0.14,
+            color: wispPalette[i % wispPalette.length],
+            phase: Math.random() * Math.PI * 2
         });
     }
 
@@ -885,113 +885,248 @@ function initStarfieldAndComets() {
 
     let frameTime = 0;
     function renderLightStarryNight() {
-        frameTime += 0.012;
-        // Double atmospheric curl vortices inspired by The Starry Night
-        const v1x = width * 0.64;
-        const v1y = height * 0.36;
-        const v2x = width * 0.34;
-        const v2y = height * 0.46;
+        frameTime += 0.0075;
+        ctx.save();
 
-        brushes.forEach((b) => {
-            const dx1 = b.x - v1x;
-            const dy1 = b.y - v1y;
-            const dx2 = b.x - v2x;
-            const dy2 = b.y - v2y;
-            const d1 = Math.max(40, Math.hypot(dx1, dy1));
-            const d2 = Math.max(40, Math.hypot(dx2, dy2));
+        const skyStreams = [
+            {
+                yRatio: 0.27,
+                amp: 30,
+                lift: 110,
+                freq: 0.0026,
+                speed: 0.92,
+                rim: [
+                    'rgba(30, 77, 140, 0)',
+                    'rgba(46, 102, 171, 0.24)',
+                    'rgba(91, 148, 202, 0.26)',
+                    'rgba(244, 196, 78, 0.22)',
+                    'rgba(244, 196, 78, 0)'
+                ],
+                veilTop: 'rgba(91, 148, 202, 0)',
+                veilMid: 'rgba(91, 148, 202, 0.08)',
+                veilRim: 'rgba(46, 102, 171, 0.14)'
+            },
+            {
+                yRatio: 0.41,
+                amp: 24,
+                lift: 95,
+                freq: 0.0033,
+                speed: -0.74,
+                rim: [
+                    'rgba(212, 148, 26, 0)',
+                    'rgba(244, 196, 78, 0.26)',
+                    'rgba(255, 250, 232, 0.34)',
+                    'rgba(46, 102, 171, 0.22)',
+                    'rgba(30, 77, 140, 0)'
+                ],
+                veilTop: 'rgba(244, 196, 78, 0)',
+                veilMid: 'rgba(244, 196, 78, 0.07)',
+                veilRim: 'rgba(91, 148, 202, 0.11)'
+            }
+        ];
 
-            // Blend rotational vortex flow + sweeping wind wave
-            const angle1 = Math.atan2(dy1, dx1) + Math.PI / 2;
-            const angle2 = Math.atan2(dy2, dx2) + Math.PI / 2;
-            const w1 = 160 / (d1 + 80);
-            const w2 = 120 / (d2 + 90);
-            const wave = Math.sin(b.x * 0.005 + b.y * 0.004 + frameTime + b.phase) * 0.42;
-
-            let flowAngle = wave + Math.atan2(
-                Math.sin(angle1) * w1 + Math.sin(angle2) * w2 + 0.25,
-                Math.cos(angle1) * w1 + Math.cos(angle2) * w2 + 0.65
-            );
-
-            // Gentle paint-stirring response near mouse
-            if (mouseX > -1000) {
-                const mdx = b.x - mouseX;
-                const mdy = b.y - mouseY;
-                const md = Math.hypot(mdx, mdy);
-                if (md < 140 && md > 1) {
-                    flowAngle += ((140 - md) / 140) * 0.65;
+        const segs = isMobile ? 16 : 28;
+        skyStreams.forEach((stream) => {
+            const baseY = height * stream.yRatio;
+            const pts = [];
+            for (let i = 0; i <= segs; i++) {
+                const px = (i / segs) * width;
+                let py = baseY
+                    + Math.sin(px * stream.freq + frameTime * stream.speed) * stream.amp
+                    + Math.cos(px * stream.freq * 0.58 - frameTime * 0.6) * (stream.amp * 0.48);
+                if (mouseX > -1000) {
+                    const md = Math.hypot(px - mouseX, py - mouseY);
+                    if (md < 180) {
+                        py -= ((180 - md) / 180) * 14;
+                    }
                 }
+                pts.push({ x: px, y: py });
             }
 
-            b.x += Math.cos(flowAngle) * b.speed;
-            b.y += Math.sin(flowAngle) * b.speed;
+            // 1. Soft painterly sky ribbon veil (continuous polygon, zero dashes)
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            for (let i = 0; i < pts.length - 1; i++) {
+                const mx = (pts[i].x + pts[i + 1].x) * 0.5;
+                const my = (pts[i].y + pts[i + 1].y) * 0.5;
+                ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+            }
+            ctx.lineTo(width, pts[pts.length - 1].y);
+            ctx.lineTo(width, Math.max(0, baseY - stream.lift));
+            ctx.lineTo(0, Math.max(0, baseY - stream.lift));
+            ctx.closePath();
 
-            if (b.x < -30) b.x = width + 25;
-            if (b.x > width + 30) b.x = -25;
-            if (b.y < -30) b.y = height + 25;
-            if (b.y > height + 30) b.y = -25;
+            const veilGrad = ctx.createLinearGradient(0, Math.max(0, baseY - stream.lift), 0, baseY + stream.amp);
+            veilGrad.addColorStop(0, stream.veilTop);
+            veilGrad.addColorStop(0.55, stream.veilMid);
+            veilGrad.addColorStop(1, stream.veilRim);
+            ctx.fillStyle = veilGrad;
+            ctx.fill();
 
-            const half = b.len * 0.5;
-            const x0 = b.x - Math.cos(flowAngle) * half;
-            const y0 = b.y - Math.sin(flowAngle) * half;
-            const x1 = b.x + Math.cos(flowAngle) * half;
-            const y1 = b.y + Math.sin(flowAngle) * half;
-            const cx = b.x + Math.cos(flowAngle + 1.57) * 3.5;
-            const cy = b.y + Math.sin(flowAngle + 1.57) * 3.5;
+            // 2. Feathered multi-pass silky brush rim
+            const rimGrad = ctx.createLinearGradient(0, 0, width, 0);
+            rimGrad.addColorStop(0, stream.rim[0]);
+            rimGrad.addColorStop(0.24, stream.rim[1]);
+            rimGrad.addColorStop(0.52, stream.rim[2]);
+            rimGrad.addColorStop(0.78, stream.rim[3]);
+            rimGrad.addColorStop(1, stream.rim[4]);
+
+            [42, 16, 4.5].forEach((lw, idx) => {
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                for (let i = 0; i < pts.length - 1; i++) {
+                    const mx = (pts[i].x + pts[i + 1].x) * 0.5;
+                    const my = (pts[i].y + pts[i + 1].y) * 0.5;
+                    ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+                }
+                ctx.lineTo(width, pts[pts.length - 1].y);
+                ctx.strokeStyle = rimGrad;
+                ctx.lineWidth = lw;
+                ctx.lineCap = 'round';
+                ctx.globalAlpha = idx === 0 ? 0.34 : (idx === 1 ? 0.52 : 0.72);
+                ctx.stroke();
+            });
+            ctx.globalAlpha = 1;
+        });
+
+        // 3. Calm floating Van Gogh sky brushstroke wisps following smooth wind current
+        skyWisps.forEach((w) => {
+            const flow = Math.sin(w.x * 0.0032 + frameTime * 0.8 + w.phase) * 0.24;
+            w.x += Math.cos(flow) * w.speed;
+            w.y += Math.sin(flow) * w.speed * 0.45;
+            if (w.x > width + 40) w.x = -35;
+            if (w.y < 30) w.y = height * 0.55;
+            if (w.y > height * 0.72) w.y = height * 0.16;
+
+            const half = w.len * 0.5;
+            const x0 = w.x - Math.cos(flow) * half;
+            const y0 = w.y - Math.sin(flow) * half;
+            const x1 = w.x + Math.cos(flow) * half;
+            const y1 = w.y + Math.sin(flow) * half;
+            const cx = w.x + Math.cos(flow + 1.57) * 3.0;
+            const cy = w.y + Math.sin(flow + 1.57) * 3.0;
 
             ctx.beginPath();
             ctx.moveTo(x0, y0);
             ctx.quadraticCurveTo(cx, cy, x1, y1);
-            ctx.strokeStyle = b.color;
-            ctx.lineWidth = b.thick;
+            ctx.strokeStyle = w.color;
+            ctx.lineWidth = w.thick;
             ctx.lineCap = 'round';
             ctx.stroke();
         });
 
-        starryHalos.forEach((h) => {
-            h.phase += h.speed;
-            const pulse = 0.72 + Math.sin(h.phase) * 0.24;
-            const rad = h.r * (0.94 + Math.sin(h.phase) * 0.08);
-            const grad = ctx.createRadialGradient(h.x, h.y, 1, h.x, h.y, rad);
-            grad.addColorStop(0, `rgba(255, 244, 184, ${0.88 * pulse})`);
-            grad.addColorStop(0.45, `rgba(244, 196, 78, ${0.42 * pulse})`);
+        // 4. Soft radial golden-cream starlight motes (no stroked rings)
+        lightMotes.forEach((m) => {
+            m.phase += m.speed;
+            m.x += m.driftX;
+            if (m.x < -20) m.x = width + 18;
+            if (m.x > width + 20) m.x = -18;
+
+            const pulse = 0.72 + Math.sin(m.phase) * 0.24;
+            const rad = m.r * (0.94 + Math.sin(m.phase) * 0.08);
+            const grad = ctx.createRadialGradient(m.x, m.y, 0.5, m.x, m.y, rad);
+            grad.addColorStop(0, `rgba(255, 250, 224, ${0.92 * pulse})`);
+            grad.addColorStop(0.42, `rgba(244, 196, 78, ${0.44 * pulse})`);
             grad.addColorStop(1, 'rgba(212, 148, 26, 0)');
             ctx.beginPath();
-            ctx.arc(h.x, h.y, rad, 0, Math.PI * 2);
+            ctx.arc(m.x, m.y, rad, 0, Math.PI * 2);
             ctx.fillStyle = grad;
             ctx.fill();
-
-            ctx.beginPath();
-            ctx.arc(h.x, h.y, rad * 0.68, h.phase * 0.6, h.phase * 0.6 + Math.PI * 1.35);
-            ctx.strokeStyle = `rgba(212, 148, 26, ${0.38 * pulse})`;
-            ctx.lineWidth = 1.8;
-            ctx.lineCap = 'round';
-            ctx.stroke();
         });
+
+        ctx.restore();
     }
 
     let spaceAuroraTime = 0;
     function renderSpaceAuroraCurtains() {
-        spaceAuroraTime += 0.008;
-        const curtains = [
-            { yBase: height * 0.22, amp: 28, freq: 0.0032, speed: 1.0, colors: ['rgba(45, 212, 191, 0)', 'rgba(45, 212, 191, 0.13)', 'rgba(139, 92, 246, 0.09)', 'rgba(45, 212, 191, 0)'], h: height * 0.24 },
-            { yBase: height * 0.30, amp: 22, freq: 0.0044, speed: -0.75, colors: ['rgba(229, 9, 20, 0)', 'rgba(229, 9, 20, 0.11)', 'rgba(139, 92, 246, 0.08)', 'rgba(229, 9, 20, 0)'], h: height * 0.20 }
-        ];
-        curtains.forEach((curtain) => {
-            const step = isMobile ? 28 : 18;
-            for (let x = 0; x <= width; x += step) {
-                const wave = Math.sin(x * curtain.freq + spaceAuroraTime * curtain.speed) * curtain.amp
-                           + Math.cos(x * curtain.freq * 0.6 - spaceAuroraTime * 0.6) * (curtain.amp * 0.55);
-                const topY = curtain.yBase + wave;
-                const botY = topY + curtain.h;
-                const grad = ctx.createLinearGradient(x, topY, x, botY);
-                grad.addColorStop(0, curtain.colors[0]);
-                grad.addColorStop(0.35, curtain.colors[1]);
-                grad.addColorStop(0.68, curtain.colors[2]);
-                grad.addColorStop(1, curtain.colors[3]);
-                ctx.fillStyle = grad;
-                ctx.fillRect(x, topY, step + 1, curtain.h);
+        spaceAuroraTime += 0.0085;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+
+        const ribbons = [
+            {
+                yRatio: 0.24,
+                amp: 34,
+                lift: 135,
+                freq: 0.0028,
+                speed: 1.0,
+                rim: ['rgba(20, 184, 166, 0)', 'rgba(45, 212, 191, 0.28)', 'rgba(56, 189, 248, 0.22)', 'rgba(139, 92, 246, 0.18)', 'rgba(139, 92, 246, 0)'],
+                veilTop: 'rgba(20, 184, 166, 0)',
+                veilMid: 'rgba(45, 212, 191, 0.11)',
+                veilRim: 'rgba(56, 189, 248, 0.18)'
+            },
+            {
+                yRatio: 0.34,
+                amp: 28,
+                lift: 115,
+                freq: 0.0036,
+                speed: -0.78,
+                rim: ['rgba(139, 92, 246, 0)', 'rgba(139, 92, 246, 0.22)', 'rgba(229, 9, 20, 0.24)', 'rgba(244, 63, 94, 0.16)', 'rgba(229, 9, 20, 0)'],
+                veilTop: 'rgba(139, 92, 246, 0)',
+                veilMid: 'rgba(139, 92, 246, 0.09)',
+                veilRim: 'rgba(229, 9, 20, 0.15)'
             }
+        ];
+
+        ribbons.forEach((rib) => {
+            const baseY = height * rib.yRatio;
+            const segs = isMobile ? 16 : 28;
+            const pts = [];
+            for (let i = 0; i <= segs; i++) {
+                const px = (i / segs) * width;
+                const py = baseY
+                    + Math.sin(px * rib.freq + spaceAuroraTime * rib.speed) * rib.amp
+                    + Math.cos(px * rib.freq * 0.55 - spaceAuroraTime * 0.65) * (rib.amp * 0.52);
+                pts.push({ x: px, y: py });
+            }
+
+            // 1. Upward fading curtain veil (smooth continuous polygon, zero vertical stripes)
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            for (let i = 0; i < pts.length - 1; i++) {
+                const mx = (pts[i].x + pts[i + 1].x) * 0.5;
+                const my = (pts[i].y + pts[i + 1].y) * 0.5;
+                ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+            }
+            ctx.lineTo(width, pts[pts.length - 1].y);
+            ctx.lineTo(width, Math.max(0, baseY - rib.lift));
+            ctx.lineTo(0, Math.max(0, baseY - rib.lift));
+            ctx.closePath();
+
+            const veilGrad = ctx.createLinearGradient(0, Math.max(0, baseY - rib.lift), 0, baseY + rib.amp);
+            veilGrad.addColorStop(0, rib.veilTop);
+            veilGrad.addColorStop(0.55, rib.veilMid);
+            veilGrad.addColorStop(1, rib.veilRim);
+            ctx.fillStyle = veilGrad;
+            ctx.fill();
+
+            // 2. Soft feathered glowing wave rim (multi-pass translucent strokes)
+            const rimGrad = ctx.createLinearGradient(0, 0, width, 0);
+            rimGrad.addColorStop(0, rib.rim[0]);
+            rimGrad.addColorStop(0.28, rib.rim[1]);
+            rimGrad.addColorStop(0.55, rib.rim[2]);
+            rimGrad.addColorStop(0.80, rib.rim[3]);
+            rimGrad.addColorStop(1, rib.rim[4]);
+
+            [46, 20, 6].forEach((lw, idx) => {
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                for (let i = 0; i < pts.length - 1; i++) {
+                    const mx = (pts[i].x + pts[i + 1].x) * 0.5;
+                    const my = (pts[i].y + pts[i + 1].y) * 0.5;
+                    ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+                }
+                ctx.lineTo(width, pts[pts.length - 1].y);
+                ctx.strokeStyle = rimGrad;
+                ctx.lineWidth = lw;
+                ctx.lineCap = 'round';
+                ctx.globalAlpha = idx === 0 ? 0.35 : (idx === 1 ? 0.55 : 0.72);
+                ctx.stroke();
+            });
+            ctx.globalAlpha = 1;
         });
+
+        ctx.restore();
     }
 
     function render() {
